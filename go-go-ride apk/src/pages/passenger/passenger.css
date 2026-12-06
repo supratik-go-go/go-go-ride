@@ -95,7 +95,8 @@
 .px-search-stops { display: flex; flex-direction: column; position: relative; }
 .px-search-stops .stop-input-label { margin-left: 30px; }
 .px-search-stops .stop-input-field { font-size: var(--fs-md); }
-.px-search-sep { margin: 9px 0 6px 30px; }
+/* Room for the 34px swap button between the From and To rows, clear of their icons. */
+.px-search-sep { margin: 24px 0 22px 30px; }
 .px-search-sep .swap-btn { left: -37px; right: auto; top: -17px; transform: none; width: 34px; height: 34px; }
 .px-search-sep .swap-btn:hover { transform: rotate(180deg); }
 .px-via-add {

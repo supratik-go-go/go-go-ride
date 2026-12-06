@@ -1,7 +1,7 @@
 {
   "version": "1.14",
-  "versionCode": 14,
+  "versionCode": 15,
   "notes": "You stay signed in, a fresh front page (Quick Service, add missing bus info), and a clearer Bus Details page with + Add Alarm and the stops on the way.",
   "sizeMB": 6.8,
-  "builtAt": "2026-12-06T17:38:36.468Z"
+  "builtAt": "2026-12-06T19:52:16.861Z"
 }
