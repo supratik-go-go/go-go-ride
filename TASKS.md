@@ -43,6 +43,15 @@ Auto-deploy is connected to `supratik-go-go/go-go-ride`, branch **main**, root d
 - [ ] iPhone launch: the project is ready, see `go-go-ride apk\IOS.md`. Needs a Mac and an Apple Developer account (US$99 per year)
 - [x] OTP: decided 2026-11-28: no phone of the owner's may be involved and it must be free, so Forgot password sends a code by **email** (v1.13). An SMS OTP to the user's number always costs the sender (receiving is free in India), so it would need a paid SMS company; Truecaller (free missed-call check) is the option if many users have no email. The v1.12 SMS check (user texts the owner's phone) stays built but switched off
 
+## App v1.14 — staying signed in (2026-12-06)
+
+- People were signed out the next day. Cause: Hostinger stops the idle server; the first call of the morning got "starting" (503) and the app took that as signed out. Not related to email (email has been required since v1.13). Fixed on the server (calls wait for the database while it wakes) and in the app (only a sign-in the server rejects signs out)
+- [ ] Owner: after updating, stay signed in overnight and check the app is still signed in the next morning
+- Search with only "To" filled in showed every bus; now only buses that stop there. "Only one bus" for a place is usually two stop names for one place: join them with Same place (e.g. Chandrakona into Chandrakona Town)
+- Home: "Use my location" (target) moved to the left of From, in place of the blue pin
+- Home: "From" / "To" beside the boxes ("Enter Start Point" / "Enter End Point"), a "Quick Service :-" heading, a new box (আপনার দেওয়া তথ্য সাহায্য করবে হাজারো যাত্রীকে।, Missing Bus Info.. / Missing Bus Route Info.. with green + Add, Just Upload your Ticket photo); the Local Vehicle section removed from Home (the bottom tab stays)
+- Bus Details: the bus name in the badge and its number as a number plate under the route (nothing when it has none); the six-square facts box and the owner notice removed; "+ Add Alarm" (red bell, এখন যাত্রা হবে নিশ্চিন্তে) in the contact card; a "ভায়া :-" box with every stop on the way; User Rating moved under it
+
 ## App v1.13 — Forgot password by email (2026-11-28)
 
 - [ ] Owner: set up the mailbox that sends the codes, then add `SMTP_HOST`, `SMTP_PORT` (465), `SMTP_USER`, `SMTP_PASSWORD` in hPanel (Claude gives the steps: a go-goride.com mailbox from hPanel > Emails if the plan has one, else a Gmail with 2-Step Verification and an app password). `/api/health` then shows `"mail":"ok"`

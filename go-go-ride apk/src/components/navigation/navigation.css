@@ -233,6 +233,8 @@
 /* ---------------- stop autocomplete + search bar ---------------- */
 .stop-input { position: relative; flex: 1; min-width: 0; }
 .stop-input-label { display: block; font-size: var(--fs-sm); color: var(--muted); margin-left: 30px; }
+/* Home: "From" / "To" beside the box instead of above it (owner's design). */
+.stop-input-inline-label { flex-shrink: 0; width: 60px; font-size: 1.2rem; font-weight: 700; color: var(--text); }
 .stop-input-field {
   flex: 1;
   min-width: 0;

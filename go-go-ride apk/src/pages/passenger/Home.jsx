@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
-  ArrowRight,
   ArrowUpDown,
   Bell,
   BusFront,
-  CarFront,
   CaseSensitive,
-  ChevronRight,
+  Crosshair,
   FileText,
   Hash,
   MapPin,
@@ -17,7 +15,7 @@ import {
 } from 'lucide-react'
 import { AddViaButton, StopInput, ViaInput } from '../../components/navigation/SearchBar'
 import { Avatar, Badge, Button, Logo, Spinner, useToast } from '../../components/ui'
-import { LocalVehicleTypes, RecentSearchStrip, firstName, openPicker } from '../../components/passenger'
+import { RecentSearchStrip, firstName, openPicker } from '../../components/passenger'
 import { locationService, stopService } from '../../services'
 import { useAuth } from '../../context/AuthContext'
 import { useUnreadCount } from '../../hooks/useUnreadCount'
@@ -249,11 +247,16 @@ export default function Home() {
               <div className="px-search-stops">
                 <StopInput
                   label="From"
+                  inlineLabel
                   value={from}
                   onChange={setFrom}
-                  placeholder="Enter starting point"
-                  icon={<MapPin size={22} className="px-pin-from" fill="currentColor" stroke="#fff" strokeWidth={1.6} />}
-                  onLocate={locate}
+                  placeholder="Enter Start Point"
+                  icon={
+                    // "Use my location" sits where the From pin was (owner's design): one tap fills the nearest stop.
+                    <button type="button" className="px-locate-from" onClick={locate} disabled={locating} aria-label="Use my location" title="Use my location">
+                      <Crosshair size={22} />
+                    </button>
+                  }
                 />
                 {locating && (
                   <span className="px-locating" role="status">
@@ -278,9 +281,10 @@ export default function Home() {
                 )}
                 <StopInput
                   label="To"
+                  inlineLabel
                   value={to}
                   onChange={setTo}
-                  placeholder="Enter destination"
+                  placeholder="Enter End Point"
                   icon={<MapPin size={22} className="px-pin-to" fill="currentColor" stroke="#fff" strokeWidth={1.6} />}
                 />
               </div>
@@ -371,87 +375,66 @@ export default function Home() {
           </form>
 
           {/* ---------------- quick actions ---------------- */}
-          <nav className="px-quick" aria-label="Quick actions" style={{ order: 2 }}>
-            <Link to="/emergency" className="px-quick-tile">
-              <span className="px-quick-emoji" aria-hidden="true">☎️</span>
-              <span>Emergency Call List</span>
-            </Link>
-            <Link to="/sos" className="px-quick-tile" aria-label="SOS, one click help">
-              <span className="px-quick-emoji" aria-hidden="true">🆘</span>
-              <span>1 Click Help</span>
-            </Link>
-            <Link to="/my-location" className="px-quick-tile">
-              <span className="px-quick-live" aria-hidden="true">
-                <Badge tone="success" square>
-                  <span className="dot dot-pulse" /> Live
-                </Badge>
-              </span>
-              <span>Live Location Track</span>
-            </Link>
-            <Link to="/my-bus" className="px-quick-tile">
-              <span className="px-quick-emoji" aria-hidden="true">🚍</span>
-              <span>My Bus</span>
-            </Link>
-            <Link to="/how-to-use" className="px-quick-tile">
-              <span className="px-quick-emoji" aria-hidden="true">🎬</span>
-              <span>Watch How to Use GO-GO Ride</span>
-            </Link>
-          </nav>
+          <section className="card px-quick-card" aria-labelledby="px-quick-title" style={{ order: 2 }}>
+            <h2 id="px-quick-title" className="px-quick-title">
+              Quick Service :-
+            </h2>
+            <nav className="px-quick" aria-label="Quick actions">
+              <Link to="/emergency" className="px-quick-tile">
+                <span className="px-quick-emoji" aria-hidden="true">☎️</span>
+                <span>Emergency Call List</span>
+              </Link>
+              <Link to="/sos" className="px-quick-tile" aria-label="SOS, one click help">
+                <span className="px-quick-emoji" aria-hidden="true">🆘</span>
+                <span>1 Click Help</span>
+              </Link>
+              <Link to="/my-location" className="px-quick-tile">
+                <span className="px-quick-live" aria-hidden="true">
+                  <Badge tone="success" square>
+                    <span className="dot dot-pulse" /> Live
+                  </Badge>
+                </span>
+                <span>Live Location Track</span>
+              </Link>
+              <Link to="/my-bus" className="px-quick-tile">
+                <span className="px-quick-emoji" aria-hidden="true">🚍</span>
+                <span>My Bus</span>
+              </Link>
+              <Link to="/how-to-use" className="px-quick-tile">
+                <span className="px-quick-emoji" aria-hidden="true">🎬</span>
+                <span>Watch How to Use GO-GO Ride</span>
+              </Link>
+            </nav>
+          </section>
         </div>
 
         <div className="px-home-col">
-          {/* ---------------- running car ---------------- */}
-          <nav className="px-contrib-links" aria-label="Add information" style={{ order: 3 }}>
-            <Link to="/add-bus" className="card px-contrib-link">
-              <span className="icon-tile sm">
-                <BusFront size={20} />
-              </span>
-              <span className="grow px-contrib-text">
-                <span className="px-contrib-tag">+ Add Bus Info...</span>
-                <span className="px-contrib-sub" lang="bn">
-                  আপনিও পারবেন বাসের নাম নথিভুক্ত করতে
-                </span>
-              </span>
-              <ArrowRight size={18} />
+          {/* ---------------- missing information (owner's design) ---------------- */}
+          <section className="card px-help" aria-label="Add missing bus information" style={{ order: 3 }}>
+            <p className="px-help-head" lang="bn">
+              আপনার দেওয়া তথ্য সাহায্য করবে হাজারো যাত্রীকে।
+            </p>
+            <div className="px-help-grid">
+              <Link to="/add-bus" className="px-help-tile">
+                <BusFront size={26} />
+                <span className="px-help-name">Missing Bus Info..</span>
+                <span className="px-help-add">+ Add</span>
+              </Link>
+              <Link to="/add-route" className="px-help-tile">
+                <Route size={26} />
+                <span className="px-help-name">Missing Bus Route Info..</span>
+                <span className="px-help-add">+ Add</span>
+              </Link>
+            </div>
+            <Link to="/add-bus/ticket" className="px-help-ticket">
+              Just Upload your Ticket <span aria-hidden="true">🎫</span> photo
             </Link>
-            <Link to="/add-route" className="card px-contrib-link">
-              <span className="icon-tile sm">
-                <Route size={20} />
-              </span>
-              <span className="grow px-contrib-text">
-                <span className="px-contrib-tag">+ Add Route Info...</span>
-                <span className="px-contrib-sub" lang="bn">
-                  আপনিও পারবেন রুটের তথ্য যোগ করতে
-                </span>
-              </span>
-              <ArrowRight size={18} />
-            </Link>
-          </nav>
+          </section>
 
           {/* ---------------- recent search ---------------- */}
           {ready && <RecentSearchStrip signedIn={isAuthenticated} style={{ order: 5 }} />}
         </div>
 
-        {/* ---------------- local vehicle ---------------- */}
-        <section className="card px-cars-panel" aria-labelledby="px-cars-title" style={{ order: 4 }}>
-          <div className="px-section-head">
-            <div className="row" style={{ '--gap': '12px', minWidth: 0 }}>
-              <span className="icon-tile">
-                <CarFront size={24} />
-              </span>
-              <div style={{ minWidth: 0 }}>
-                <h2 id="px-cars-title" className="px-section-title">
-                  Local Vehicle
-                </h2>
-                <p className="text-sm text-muted">Pick a type and call local drivers directly.</p>
-              </div>
-            </div>
-            <Link to="/local-cars" className="link-btn nowrap">
-              View All <ChevronRight size={16} />
-            </Link>
-          </div>
-          <LocalVehicleTypes />
-        </section>
       </div>
 
     </div>

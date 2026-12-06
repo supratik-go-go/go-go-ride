@@ -236,6 +236,10 @@ export async function searchBuses({
   } else if (fromId) {
     where.push(servesStop)
     params.push(fromId)
+  } else if (toId) {
+    // Only "To" filled in: buses that stop there (before 2026-12-06 this returned every bus).
+    where.push(servesStop)
+    params.push(toId)
   }
 
   const buses = await all(`SELECT b.* FROM buses b WHERE ${where.join(' AND ')} ORDER BY b.created_at, b.id`, ...params)

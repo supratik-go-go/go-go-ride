@@ -121,6 +121,23 @@
 .px-pin-via { color: var(--muted); flex-shrink: 0; }
 .px-results-via { margin: 2px 0 0; color: var(--primary); font-size: var(--fs-sm); font-weight: 600; }
 .px-pin-from { color: var(--primary); flex-shrink: 0; }
+.px-locate-from {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  margin: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--primary);
+  cursor: pointer;
+}
+.px-locate-from:hover { background: var(--primary-50); }
+.px-locate-from:disabled { opacity: 0.5; cursor: default; }
 .px-pin-to { color: var(--accent); flex-shrink: 0; }
 .px-locating { display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 0 30px; font-size: var(--fs-xs); color: var(--primary-600); }
 .px-search-by { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--border); padding-top: 10px; }
@@ -241,6 +258,8 @@
 
 /* quick actions */
 .px-quick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.px-quick-card { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.px-quick-title { font-size: 1.15rem; font-weight: 700; color: var(--text); }
 .px-quick-tile {
   display: flex;
   flex-direction: column;
@@ -582,6 +601,29 @@
 .px-cr-phone:hover { color: var(--primary-600); }
 .px-cr-value { font-size: 1.3rem; font-weight: 700; color: var(--text); line-height: 1.2; }
 .px-cr-chev { color: var(--primary); flex-shrink: 0; }
+/* Bus Details: the number like a real number plate, and "+ Add Alarm" with a red bell (owner's design). */
+.px-bus-plate {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 3px 12px;
+  border: 2px solid #1f2937;
+  border-radius: 6px;
+  background: #fff;
+  color: #111827;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+.px-alarm-bell { background: #e53935; color: #fff; border-radius: 50%; box-shadow: 0 0 0 4px rgba(229, 57, 53, 0.18); }
+.px-cr-alarm .px-cr-value { font-size: 1.4rem; }
+/* "ভায়া :-" every stop on the way, like the board on the bus; 4 lines until "Show all". */
+.px-via { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.px-via p { margin: 0; line-height: 1.55; color: var(--text); font-size: var(--fs-sm); }
+.px-via-label { color: #16a34a; font-weight: 800; font-size: var(--fs-md); }
+.px-via-clamp { display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.px-via-more { align-self: flex-start; font-size: var(--fs-sm); }
 @media (min-width: 560px) {
   .px-cr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .px-cr-cell + .px-cr-cell { border-top: 0; border-left: 1px solid var(--border); }
@@ -1320,6 +1362,36 @@
 .px-contrib-text { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
 .px-contrib-tag { padding: 2px 10px; border-radius: 4px; background: var(--success); color: #fff; }
 .px-contrib-sub { color: var(--muted); font-size: var(--fs-sm); font-weight: 400; }
+/* Home: "Missing Bus Info.. / Missing Bus Route Info.." with green + Add, and the ticket photo line. */
+.px-help { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.px-help-head { margin: 0; text-align: center; color: var(--text-2); font-size: var(--fs-sm); }
+.px-help-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.px-help-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 10px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  text-align: center;
+}
+.px-help-tile svg { color: var(--primary); }
+.px-help-name { font-weight: 600; line-height: 1.3; flex: 1; }
+.px-help-add {
+  align-self: stretch;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #16a34a;
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--fs-md);
+}
+.px-help-tile:hover .px-help-add { background: #15803d; }
+.px-help-ticket { align-self: center; color: var(--muted); font-size: var(--fs-sm); text-align: center; }
+.px-help-ticket:hover { color: var(--primary); }
 .px-contrib-form { display: flex; flex-direction: column; gap: 16px; margin-bottom: 18px; }
 .px-contrib-form .stop-input-label { margin-left: 30px; }
 .px-contrib-stop { margin-right: 0; }

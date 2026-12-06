@@ -1,18 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
-  Armchair,
   ArrowRight,
-  Bell,
   BellRing,
-  BusFront,
   CalendarDays,
   CalendarX,
-  CircleCheck,
   ChevronRight,
+  CircleCheck,
   Gauge,
-  Hash,
-  IndianRupee,
   Landmark,
   Navigation,
   Phone,
@@ -20,7 +15,6 @@ import {
   ShieldAlert,
   Snowflake,
   Star,
-  UserRound,
 } from 'lucide-react'
 import { Button, ErrorState, Modal, PageHeader, Skeleton, Spinner, StarRating, useToast } from '../../components/ui'
 import {
@@ -39,7 +33,7 @@ import { busService } from '../../services'
 import { assetUrl } from '../../api/client'
 import { useAsync } from '../../hooks/useAsync'
 import { useAuth } from '../../context/AuthContext'
-import { LABELS, busBadge, formatContact, formatCurrency, formatDate, formatDateLong, label, relativeDayLabel, splitDays, to12h, todayISO } from '../../utils/format'
+import { LABELS, busBadge, formatContact, formatDate, formatDateLong, label, relativeDayLabel, splitDays, to12h, todayISO } from '../../utils/format'
 import busSideImg from '../../assets/brand/bus-side.jpg'
 import './passenger.css'
 
@@ -57,8 +51,9 @@ export default function BusDetails() {
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
   const toast = useToast()
-  const { user, isAdmin } = useAuth()
   const requireLogin = useRequireLogin()
+  const [reviewsOpen, setReviewsOpen] = useState(false)
+  const [viaOpen, setViaOpen] = useState(false)
 
   const date = safeDate(params.get('date'))
   const fromId = params.get('from') || ''
@@ -66,7 +61,6 @@ export default function BusDetails() {
 
   const q = useAsync(() => busService.get(id, date), [id, date])
   const bus = q.data
-  const [reviewsOpen, setReviewsOpen] = useState(false)
 
   const trip = useMemo(() => {
     const p = new URLSearchParams({ date })
@@ -126,21 +120,11 @@ export default function BusDetails() {
   const running = availability.isRunning !== false
   const days = splitDays(bus.serviceDays)
   const daily = ALL_DAYS.every((d) => days.includes(d))
-  const canManage = Boolean(user && (user.id === bus.ownerId || isAdmin))
   const upcoming = (bus.exceptions ?? []).filter((e) => String(e.date).slice(0, 10) >= todayISO())
   const photo = assetUrl(bus.imageUrl) || busSideImg
   const contactDigits = String(bus.contactNumber || '').replace(/\D/g, '')
 
-  const info = [
-    { icon: <Hash size={20} />, label: 'Bus No.', value: bus.busNumber },
-    { icon: <UserRound size={20} />, label: 'Operator', value: bus.operator || '—' },
-    { icon: <Armchair size={20} />, label: 'Total Seats', value: bus.totalSeats ? `${bus.totalSeats} Seats` : '—' },
-    { icon: <BusFront size={20} />, label: 'Bus Type', value: label('busType', bus.type) },
-    { icon: <Gauge size={20} />, label: 'Bus Category', value: label('busCategory', bus.category) },
-    { icon: <IndianRupee size={20} />, label: 'Fare', value: formatCurrency(bus.fare) },
-  ]
-
-  const Notice = canManage ? Link : 'div'
+  const via = timetable.slice(1, -1).map((t) => t.stop?.name).filter(Boolean)
 
   return (
     <div className="px-page px-bus px-wide">
@@ -171,9 +155,10 @@ export default function BusDetails() {
           {/* hero */}
           <section className="px-bus-hero px-o1">
             <div className="px-bus-hero-text">
-              <span className="px-bus-badge">{busBadge(bus)}</span>
+              <span className="px-bus-badge">{bus.busName || busBadge(bus)}</span>
               <h1>{routeNameOf(bus)}</h1>
-              {bus.busName && <p className="text-sm text-muted">{bus.busName}</p>}
+              {/* The registration number like a number plate; nothing when the bus has none (owner, 2026-12-06). */}
+              {bus.busNumber && bus.busNumber !== bus.busName && <span className="px-bus-plate">{bus.busNumber}</span>}
             </div>
             <img src={photo} alt={`${busBadge(bus)} bus`} className="px-bus-hero-img" />
             <div className="px-chip-row px-bus-chips">
@@ -191,20 +176,7 @@ export default function BusDetails() {
             </div>
           </section>
 
-          {/* key facts */}
-          <section className="card px-info-grid px-o2" aria-label="Bus information">
-            {info.map((it) => (
-              <div key={it.label} className="px-info-cell">
-                <span className="px-info-icon">{it.icon}</span>
-                <div className="px-info-text">
-                  <span className="text-xs text-muted">{it.label}</span>
-                  <span className="fw-600">{it.value}</span>
-                </div>
-              </div>
-            ))}
-          </section>
-
-          {/* contact + rating */}
+          {/* contact + alarm */}
           <section className="card px-cr px-o3">
             <div className="px-cr-cell">
               {/* The icon calls too, not only the number. */}
@@ -233,15 +205,15 @@ export default function BusDetails() {
                 )}
               </div>
             </div>
-            <button type="button" className="px-cr-cell px-cr-rating" onClick={() => setReviewsOpen(true)} aria-label={`User rating ${ratingText(bus.ratingAvg, bus.ratingCount)}, view reviews`}>
-              <span className="px-cr-icon">
-                <Star size={24} fill="currentColor" />
+            <button type="button" className="px-cr-cell px-cr-rating px-cr-alarm" onClick={goAlarm} aria-label="Add an alarm for this bus">
+              <span className="px-cr-icon px-alarm-bell">
+                <BellRing size={24} />
               </span>
               <div className="px-cr-text">
-                <span className="text-sm text-muted">User Rating</span>
-                <span className="px-cr-value">{ratingText(bus.ratingAvg, bus.ratingCount)}</span>
-                <StarRating value={bus.ratingAvg || 0} size={15} />
-                <span className="text-xs text-muted">({bus.ratingCount || 0} Reviews)</span>
+                <span className="px-cr-value">+ Add Alarm</span>
+                <span className="text-sm text-muted" lang="bn">
+                  এখন যাত্রা হবে নিশ্চিন্তে 😀
+                </span>
               </div>
               <ChevronRight size={22} className="px-cr-chev" />
             </button>
@@ -277,6 +249,39 @@ export default function BusDetails() {
             ) : (
               <p className="text-sm text-muted">The timetable for this bus has not been published yet.</p>
             )}
+          </section>
+
+          {/* every stop on the way, in one line like the board on the bus */}
+          {via.length > 0 && (
+            <section className="card px-via px-o6" aria-label="Via">
+              <p className={viaOpen ? '' : 'px-via-clamp'}>
+                <span className="px-via-label" lang="bn">
+                  ভায়া :-
+                </span>{' '}
+                {via.join(', ')}
+              </p>
+              {/* About 4 lines on a phone; shorter lists show whole, without the button. */}
+              {via.join(', ').length > 170 && (
+                <button type="button" className="link-btn px-via-more" onClick={() => setViaOpen((o) => !o)}>
+                  {viaOpen ? 'Show less' : 'Show all'}
+                </button>
+              )}
+            </section>
+          )}
+
+          <section className="card px-cr px-o7">
+            <button type="button" className="px-cr-cell px-cr-rating" onClick={() => setReviewsOpen(true)} aria-label={`User rating ${ratingText(bus.ratingAvg, bus.ratingCount)}, view reviews`}>
+              <span className="px-cr-icon">
+                <Star size={24} fill="currentColor" />
+              </span>
+              <div className="px-cr-text">
+                <span className="text-sm text-muted">User Rating</span>
+                <span className="px-cr-value">{ratingText(bus.ratingAvg, bus.ratingCount)}</span>
+                <StarRating value={bus.ratingAvg || 0} size={15} />
+                <span className="text-xs text-muted">({bus.ratingCount || 0} Reviews)</span>
+              </div>
+              <ChevronRight size={22} className="px-cr-chev" />
+            </button>
           </section>
         </div>
 
@@ -332,26 +337,6 @@ export default function BusDetails() {
             </Button>
           </div>
 
-          {/* alarm row */}
-          <button type="button" className="px-alarm-row px-o7 px-d3" onClick={goAlarm}>
-            <span className="px-alarm-icon">
-              <Bell size={22} />
-            </span>
-            <span className="grow">
-              <span className="fw-600 d-block">Add Alarm</span>
-              <span className="text-xs text-muted d-block">Get notified before your bus arrival</span>
-            </span>
-            <ChevronRight size={20} className="text-muted" />
-          </button>
-
-          {/* owner notice */}
-          <Notice {...(canManage ? { to: '/owner/buses' } : {})} className={`px-notice px-o6 px-d4 ${canManage ? 'is-link' : ''}`}>
-            <span className="px-notice-icon">
-              <BellRing size={20} />
-            </span>
-            <span className="grow">Please update in our app at least 5 days in advance if the bus will not operate on any specific date.</span>
-            {canManage && <ChevronRight size={20} />}
-          </Notice>
         </aside>
       </div>
 

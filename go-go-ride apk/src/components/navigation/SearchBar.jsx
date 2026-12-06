@@ -13,7 +13,7 @@ import { Spinner } from '../ui/LoadingSpinner'
  * `value` is { id, name } | null; typing clears the id until a suggestion is picked
  * (the search API also accepts a free-text name, so an unpicked name still works).
  */
-export function StopInput({ value, onChange, placeholder = 'Enter stop', label, icon, autoFocus, className = '', onLocate }) {
+export function StopInput({ value, onChange, placeholder = 'Enter stop', label, inlineLabel = false, icon, autoFocus, className = '', onLocate }) {
   const [text, setText] = useState(value?.name ?? '')
   const [open, setOpen] = useState(false)
   const [items, setItems] = useState([])
@@ -69,9 +69,10 @@ export function StopInput({ value, onChange, placeholder = 'Enter stop', label, 
 
   return (
     <div className={`stop-input ${className}`} ref={boxRef}>
-      {label && <span className="stop-input-label">{label}</span>}
+      {label && !inlineLabel && <span className="stop-input-label">{label}</span>}
       <div className="row" style={{ '--gap': '8px' }}>
         {icon}
+        {label && inlineLabel && <span className="stop-input-inline-label">{label}</span>}
         <input
           className="stop-input-field"
           value={text}

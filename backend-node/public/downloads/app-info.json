@@ -1,7 +1,7 @@
 {
-  "version": "1.13",
-  "versionCode": 13,
-  "notes": "Forgot password by email (every account now needs an email), clearer search results (your trip in orange, approximate times), tap the phone icon to call, and Recent Searches show stop names again.",
+  "version": "1.14",
+  "versionCode": 14,
+  "notes": "You stay signed in, a fresh front page (Quick Service, add missing bus info), and a clearer Bus Details page with + Add Alarm and the stops on the way.",
   "sizeMB": 6.8,
-  "builtAt": "2026-11-27T20:58:58.116Z"
+  "builtAt": "2026-12-06T17:38:36.468Z"
 }

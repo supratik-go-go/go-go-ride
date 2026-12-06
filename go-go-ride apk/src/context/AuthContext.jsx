@@ -5,32 +5,76 @@ import { isAdminRole } from '../utils/format'
 
 const AuthContext = createContext(null)
 
+// The signed-in user, kept on the phone so the app opens signed in even before (or without) the
+// server answering. Only a sign-in the server rejects ends the session (api/client.js clears the
+// tokens then); no internet, or the server waking up after a quiet night, keeps it. Before v1.14
+// any failed check showed people as signed out the next morning.
+const USER_KEY = 'gogo.user'
+const RETRY_MS = [3000, 6000, 12000, 30000, 60000]
+
+function cachedUser() {
+  try {
+    return JSON.parse(localStorage.getItem(USER_KEY) || 'null')
+  } catch {
+    return null
+  }
+}
+function keepUser(user) {
+  try {
+    if (user) localStorage.setItem(USER_KEY, JSON.stringify(user))
+    else localStorage.removeItem(USER_KEY)
+  } catch {
+    /* storage unavailable: the app just checks with the server each time */
+  }
+}
+
 /**
  * const { user, ready, isAuthenticated, isAdmin, login, loginWithOtp, register, logout, refreshUser, setUser } = useAuth()
  *
- * On start-up, if tokens exist, GET /auth/me restores the user (the API client
- * refreshes an expired access token transparently). `ready` is false until
- * that check finishes - route guards wait for it.
+ * On start-up, if tokens exist, the user kept on the phone shows at once and GET /auth/me refreshes
+ * it (the API client renews an expired access token transparently). `ready` is false until there is
+ * a user to show or the check has answered - route guards wait for it.
  */
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null)
-  const [ready, setReady] = useState(false)
+  const [user, setUser] = useState(() => (authService.hasSession() ? cachedUser() : null))
+  const [ready, setReady] = useState(() => !authService.hasSession() || Boolean(cachedUser()))
 
   useEffect(() => {
+    if (!authService.hasSession()) return undefined
     let alive = true
-    if (!authService.hasSession()) {
-      setReady(true)
-      return undefined
-    }
-    authService
-      .me()
-      .then((me) => alive && setUser(me))
-      .catch(() => alive && setUser(null))
-      .finally(() => alive && setReady(true))
+    let timer = null
+    let tries = 0
+    const check = () =>
+      authService.me().then(
+        (me) => {
+          if (!alive) return
+          setUser(me)
+          setReady(true)
+        },
+        () => {
+          if (!alive) return
+          if (!authService.hasSession()) {
+            // The server rejected the sign-in itself: the session is really over.
+            setUser(null)
+            setReady(true)
+            return
+          }
+          // No internet or the server is waking: stay signed in and ask again a little later.
+          setReady(true)
+          timer = setTimeout(check, RETRY_MS[Math.min(tries++, RETRY_MS.length - 1)])
+        },
+      )
+    check()
     return () => {
       alive = false
+      clearTimeout(timer)
     }
   }, [])
+
+  // Every change to the signed-in user is kept on the phone (and removed on sign-out).
+  useEffect(() => {
+    if (ready) keepUser(user)
+  }, [user, ready])
 
   useEffect(() => {
     const onExpired = () => setUser(null)
