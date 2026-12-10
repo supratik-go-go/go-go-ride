@@ -107,7 +107,7 @@ export function ReviewForm({ onSubmit, initialRating = 0, initialComment = '', t
         {errors.rating && <span className="field-error">{errors.rating}</span>}
       </div>
       <Textarea
-        label="Comment"
+        label="Feedback (optional)"
         placeholder="What was good? What could be better?"
         value={comment}
         onChange={(e) => setComment(e.target.value)}

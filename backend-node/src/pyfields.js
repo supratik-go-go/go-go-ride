@@ -145,6 +145,30 @@ export const oneOf = (values, rest = {}) => ({
   },
 })
 
+/**
+ * A list of `item` values (strings are trimmed by `item`), empty ones dropped and repeats removed
+ * (letter case ignored), at most `max`.
+ */
+export const list = (item, { max, ...rest } = {}) => ({
+  ...rest,
+  check(v) {
+    if (!Array.isArray(v)) return err('Input should be a valid list')
+    const out = []
+    const seen = new Set()
+    for (const raw of v) {
+      if (typeof raw === 'string' && !raw.trim()) continue
+      const r = item.check(raw)
+      if (r.error) return err(`${typeof raw === 'string' ? `'${raw.trim()}'` : 'An item'}: ${r.error}`)
+      const key = String(r.value).toLowerCase()
+      if (seen.has(key)) continue
+      seen.add(key)
+      out.push(r.value)
+    }
+    if (max !== undefined && out.length > max) return err(`List should have at most ${max} item${max === 1 ? '' : 's'}`)
+    return okv(out)
+  },
+})
+
 /** Marks a spec `X | None = default`. */
 export const optional = (spec, dflt = null) => ({ ...spec, nullable: true, default: dflt })
 /** Marks a spec required (no default). */

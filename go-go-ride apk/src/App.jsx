@@ -33,6 +33,7 @@ const AddBusTicket = p(() => import('./pages/passenger/AddBusTicket'))
 const TicketPhotos = p(() => import('./pages/admin/TicketPhotos'))
 const RouteRequests = p(() => import('./pages/admin/RouteRequests'))
 const PoliceNumbers = p(() => import('./pages/admin/PoliceNumbers'))
+const MorningQuotes = p(() => import('./pages/admin/MorningQuotes'))
 const Register = p(() => import('./pages/auth/Register'))
 const AdminLogin = p(() => import('./pages/auth/AdminLogin'))
 
@@ -170,6 +171,7 @@ export default function App() {
               <Route path="bus-requests" element={<BusRequests />} />
               <Route path="route-requests" element={<RouteRequests />} />
               <Route path="police-numbers" element={<PoliceNumbers />} />
+              <Route path="morning-quotes" element={<MorningQuotes />} />
               <Route path="ticket-photos" element={<TicketPhotos />} />
               <Route path="routes" element={<AdminRoutes />} />
               <Route path="stops" element={<AdminStops />} />

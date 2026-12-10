@@ -1,0 +1,546 @@
+{
+  "rate bus: no ride yet": {
+    "status": 403,
+    "body": {
+      "code": "FORBIDDEN",
+      "message": "You can rate this bus after your ride. Set an alarm or open Track Live for your trip, and GO-GO Ride will ask you when you arrive.",
+      "success": false
+    }
+  },
+  "rate car: no ride yet": {
+    "status": 403,
+    "body": {
+      "code": "FORBIDDEN",
+      "message": "You can rate a driver after a ride. Call them from GO-GO Ride, and the app will ask you after your trip.",
+      "success": false
+    }
+  },
+  "rate car: own listing": {
+    "status": 403,
+    "body": {
+      "code": "FORBIDDEN",
+      "message": "You can't rate your own listing",
+      "success": false
+    }
+  },
+  "rides: nothing to rate yet": {
+    "status": 200,
+    "body": {
+      "data": [],
+      "message": "Success",
+      "success": true
+    }
+  },
+  "rides: signed out": {
+    "status": 401,
+    "body": {
+      "code": "UNAUTHORIZED",
+      "message": "Authentication required",
+      "success": false
+    }
+  },
+  "ride: bus trip (Track Live)": {
+    "status": 201,
+    "body": {
+      "data": {
+        "endsAt": "2026-09-22T03:15:00.000Z"
+      },
+      "message": "Ride noted",
+      "success": true
+    }
+  },
+  "ride: same bus again is the same ride": {
+    "status": 201,
+    "body": {
+      "data": {
+        "endsAt": "2026-09-22T03:15:00.000Z"
+      },
+      "message": "Ride noted",
+      "success": true
+    }
+  },
+  "ride: a stop the bus does not serve": {
+    "status": 400,
+    "body": {
+      "code": "BAD_REQUEST",
+      "message": "This bus does not go from that stop to that stop",
+      "success": false
+    }
+  },
+  "ride: bus without stops": {
+    "status": 400,
+    "body": {
+      "code": "BAD_REQUEST",
+      "message": "Send the stops you get on and off at",
+      "success": false
+    }
+  },
+  "ride: unknown bus": {
+    "status": 404,
+    "body": {
+      "code": "NOT_FOUND",
+      "message": "Bus not found",
+      "success": false
+    }
+  },
+  "ride: bus and vehicle together": {
+    "status": 400,
+    "body": {
+      "code": "BAD_REQUEST",
+      "message": "Send either a bus or a local vehicle",
+      "success": false
+    }
+  },
+  "ride: neither": {
+    "status": 400,
+    "body": {
+      "code": "BAD_REQUEST",
+      "message": "Send either a bus or a local vehicle",
+      "success": false
+    }
+  },
+  "ride: signed out": {
+    "status": 401,
+    "body": {
+      "code": "UNAUTHORIZED",
+      "message": "Authentication required",
+      "success": false
+    }
+  },
+  "ride: call a driver": {
+    "status": 201,
+    "body": {
+      "data": {
+        "endsAt": "2026-09-22T05:00:00.000Z"
+      },
+      "message": "Ride noted",
+      "success": true
+    }
+  },
+  "ride: call your own listing": {
+    "status": 400,
+    "body": {
+      "code": "BAD_REQUEST",
+      "message": "This is your own listing",
+      "success": false
+    }
+  },
+  "ride: unknown vehicle": {
+    "status": 404,
+    "body": {
+      "code": "NOT_FOUND",
+      "message": "Local vehicle not found",
+      "success": false
+    }
+  },
+  "rides: the bus has arrived (08:45), the call is not over": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "bus": {
+            "busName": "S12 Howrah Express",
+            "busNumber": "WB 01 AB 1234"
+          },
+          "endedAt": "2026-09-22T03:15:00.000Z",
+          "from": {
+            "name": "Howrah Station"
+          },
+          "kind": "BUS",
+          "rideDate": "2026-09-22",
+          "to": {
+            "name": "Esplanade"
+          },
+          "vehicle": null
+        }
+      ],
+      "message": "Success",
+      "success": true
+    }
+  },
+  "rate car: ride not over yet": {
+    "status": 403,
+    "body": {
+      "code": "FORBIDDEN",
+      "message": "You can rate a driver after a ride. Call them from GO-GO Ride, and the app will ask you after your trip.",
+      "success": false
+    }
+  },
+  "ride: driver on the bus": {
+    "status": 201,
+    "body": {
+      "data": {
+        "endsAt": "2026-09-22T03:15:00.000Z"
+      },
+      "message": "Ride noted",
+      "success": true
+    }
+  },
+  "rides: over, so asked to rate": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "bus": {
+            "busName": "Test Out And Back",
+            "busNumber": null
+          },
+          "endedAt": "2026-09-22T03:30:00.000Z",
+          "from": {
+            "name": "Test Ghat"
+          },
+          "kind": "BUS",
+          "rideDate": "2026-09-22",
+          "to": {
+            "name": "Test Bazar"
+          },
+          "vehicle": null
+        },
+        {
+          "bus": {
+            "busName": "S12 Howrah Express",
+            "busNumber": "WB 01 AB 1234"
+          },
+          "endedAt": "2026-09-22T03:30:00.000Z",
+          "from": {
+            "name": "Howrah Station"
+          },
+          "kind": "BUS",
+          "rideDate": "2026-09-22",
+          "to": {
+            "name": "Esplanade"
+          },
+          "vehicle": null
+        },
+        {
+          "bus": null,
+          "endedAt": "2026-09-22T03:30:00.000Z",
+          "from": null,
+          "kind": "LOCAL_VEHICLE",
+          "rideDate": "2026-09-22",
+          "to": null,
+          "vehicle": {
+            "driverName": "Amit Mondal",
+            "photoUrl": null,
+            "vehicleType": "CAR"
+          }
+        }
+      ],
+      "message": "Success",
+      "success": true
+    }
+  },
+  "reviews: may rate after the ride": {
+    "status": 200,
+    "body": {
+      "data": [],
+      "message": "Success",
+      "meta": {
+        "canRate": true,
+        "limit": 2,
+        "myReview": null,
+        "page": 1,
+        "total": 0,
+        "totalPages": 1
+      },
+      "success": true
+    }
+  },
+  "rate bus: after the ride": {
+    "status": 201,
+    "body": {
+      "data": {
+        "comment": "On time and clean",
+        "rating": 5,
+        "user": {
+          "avatarUrl": null,
+          "email": null,
+          "name": "Ritaban Guchait",
+          "phone": "91********"
+        }
+      },
+      "message": "Thanks for rating this bus",
+      "success": true
+    }
+  },
+  "rate car: after the ride": {
+    "status": 201,
+    "body": {
+      "data": {
+        "comment": "Friendly driver",
+        "rating": 4,
+        "user": {
+          "avatarUrl": null,
+          "email": null,
+          "name": "Ritaban Guchait",
+          "phone": "91********"
+        }
+      },
+      "message": "Thanks for your feedback",
+      "success": true
+    }
+  },
+  "rate car: again changes the rating": {
+    "status": 201,
+    "body": {
+      "data": {
+        "comment": null,
+        "rating": 2,
+        "user": {
+          "avatarUrl": null,
+          "email": null,
+          "name": "Ritaban Guchait",
+          "phone": "91********"
+        }
+      },
+      "message": "Thanks for your feedback",
+      "success": true
+    }
+  },
+  "car: details, one rating each, best first": {
+    "status": 200,
+    "body": {
+      "data": {
+        "area": "Belur Area",
+        "availabilityLabel": "06:00 AM - 10:00 PM",
+        "availableFrom": "06:00",
+        "availableTo": "22:00",
+        "canRate": true,
+        "carModel": "Toyota Etios",
+        "carNumber": "WB 22 EF 5566",
+        "districts": [],
+        "driverName": "Amit Mondal",
+        "myReview": {
+          "comment": null,
+          "rating": 2,
+          "user": {
+            "avatarUrl": null,
+            "email": null,
+            "name": "Ritaban Guchait",
+            "phone": null
+          }
+        },
+        "ownerId": null,
+        "phone": "91********",
+        "photoUrl": null,
+        "photos": [],
+        "pinCodes": [],
+        "places": [],
+        "ratingAvg": 2,
+        "ratingCount": 1,
+        "reviews": [
+          {
+            "comment": null,
+            "rating": 2,
+            "user": {
+              "avatarUrl": null,
+              "email": null,
+              "name": "Ritaban Guchait",
+              "phone": null
+            }
+          }
+        ],
+        "status": "ACTIVE",
+        "updatedAt": "2026-09-22T04:30:00.000Z",
+        "vehicleType": "CAR",
+        "verified": true
+      },
+      "message": "Success",
+      "success": true
+    }
+  },
+  "car: details signed out": {
+    "status": 200,
+    "body": {
+      "data": {
+        "area": "Belur Area",
+        "availabilityLabel": "06:00 AM - 10:00 PM",
+        "availableFrom": "06:00",
+        "availableTo": "22:00",
+        "carModel": "Toyota Etios",
+        "carNumber": "WB 22 EF 5566",
+        "districts": [],
+        "driverName": "Amit Mondal",
+        "ownerId": null,
+        "phone": "91********",
+        "photoUrl": null,
+        "photos": [],
+        "pinCodes": [],
+        "places": [],
+        "ratingAvg": 2,
+        "ratingCount": 1,
+        "reviews": [
+          {
+            "comment": null,
+            "rating": 2,
+            "user": {
+              "avatarUrl": null,
+              "email": null,
+              "name": "Ritaban Guchait",
+              "phone": null
+            }
+          }
+        ],
+        "status": "ACTIVE",
+        "updatedAt": "2026-09-22T04:30:00.000Z",
+        "vehicleType": "CAR",
+        "verified": true
+      },
+      "message": "Success",
+      "success": true
+    }
+  },
+  "rides: rated, not asked again": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "bus": {
+            "busName": "Test Out And Back",
+            "busNumber": null
+          },
+          "endedAt": "2026-09-22T03:30:00.000Z",
+          "from": {
+            "name": "Test Ghat"
+          },
+          "kind": "BUS",
+          "rideDate": "2026-09-22",
+          "to": {
+            "name": "Test Bazar"
+          },
+          "vehicle": null
+        }
+      ],
+      "message": "Success",
+      "success": true
+    }
+  },
+  "reviews: best first, with my review": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "comment": "On time and clean",
+          "rating": 5,
+          "user": {
+            "avatarUrl": null,
+            "email": null,
+            "name": "Ritaban Guchait",
+            "phone": null
+          }
+        }
+      ],
+      "message": "Success",
+      "meta": {
+        "canRate": true,
+        "limit": 20,
+        "myReview": {
+          "comment": "On time and clean",
+          "rating": 5,
+          "user": {
+            "avatarUrl": null,
+            "email": null,
+            "name": "Ritaban Guchait",
+            "phone": null
+          }
+        },
+        "page": 1,
+        "total": 1,
+        "totalPages": 1
+      },
+      "success": true
+    }
+  },
+  "dismiss: someone else's ride": {
+    "status": 404,
+    "body": {
+      "code": "NOT_FOUND",
+      "message": "Ride not found",
+      "success": false
+    }
+  },
+  "dismiss: didn't ride": {
+    "status": 200,
+    "body": {
+      "data": null,
+      "message": "Okay, we won't ask about this ride",
+      "success": true
+    }
+  },
+  "dismiss: already gone": {
+    "status": 404,
+    "body": {
+      "code": "NOT_FOUND",
+      "message": "Ride not found",
+      "success": false
+    }
+  },
+  "rides: dismissed, not asked again": {
+    "status": 200,
+    "body": {
+      "data": [],
+      "message": "Success",
+      "success": true
+    }
+  },
+  "rate bus: a ride they didn't take": {
+    "status": 403,
+    "body": {
+      "code": "FORBIDDEN",
+      "message": "You can rate this bus after your ride. Set an alarm or open Track Live for your trip, and GO-GO Ride will ask you when you arrive.",
+      "success": false
+    }
+  },
+  "rate bus: admins may always rate": {
+    "status": 201,
+    "body": {
+      "data": {
+        "comment": null,
+        "rating": 3,
+        "user": {
+          "avatarUrl": null,
+          "email": "***@gogoride.com",
+          "name": "Operations Admin",
+          "phone": "98********"
+        }
+      },
+      "message": "Thanks for rating this bus",
+      "success": true
+    }
+  },
+  "reviews: best rated first": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "comment": "On time and clean",
+          "rating": 5,
+          "user": {
+            "avatarUrl": null,
+            "email": null,
+            "name": "Ritaban Guchait",
+            "phone": null
+          }
+        },
+        {
+          "comment": null,
+          "rating": 3,
+          "user": {
+            "avatarUrl": null,
+            "email": null,
+            "name": "Operations Admin",
+            "phone": null
+          }
+        }
+      ],
+      "message": "Success",
+      "meta": {
+        "limit": 20,
+        "page": 1,
+        "total": 2,
+        "totalPages": 1
+      },
+      "success": true
+    }
+  }
+}

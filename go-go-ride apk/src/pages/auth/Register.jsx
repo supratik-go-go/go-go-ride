@@ -106,7 +106,9 @@ export default function Register() {
         role,
         ...check,
       })
-      const target = role === 'BUS_OWNER' ? '/owner/buses/new' : role === 'DRIVER' ? '/driver/cars' : safeNext(nextParam, '/home')
+      // A driver from Local Vehicle's "Book my TOTO" goes on to the form with that type (/driver/cars?add=...).
+      const driverTarget = nextParam?.startsWith('/driver/cars') ? safeNext(nextParam, '/driver/cars') : '/driver/cars'
+      const target = role === 'BUS_OWNER' ? '/owner/buses/new' : role === 'DRIVER' ? driverTarget : safeNext(nextParam, '/home')
       toast.success(
         role === 'BUS_OWNER'
           ? 'Account created. Now add your first bus.'

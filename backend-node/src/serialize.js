@@ -207,7 +207,11 @@ export async function alarmOut(a) {
 
 // ---------------------------------------------------------------- local vehicles & rides
 
-export const localCarOut = (c) =>
+/**
+ * `areas` (from routes/cars.js): { places, districts, pinCodes, photos } - where the driver works and
+ * up to 4 photos. Left out where a vehicle is only mentioned (a booking).
+ */
+export const localCarOut = (c, areas = null) =>
   c
     ? {
         id: c.id,
@@ -228,6 +232,7 @@ export const localCarOut = (c) =>
         createdAt: isoZ(c.createdAt),
         updatedAt: isoZ(c.updatedAt),
         availabilityLabel: `${to12h(c.availableFrom)} - ${to12h(c.availableUntil)}`,
+        ...areas,
       }
     : null
 

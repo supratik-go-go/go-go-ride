@@ -98,59 +98,23 @@
 .px-result-title:hover .px-result-badge { text-decoration: underline; text-underline-offset: 3px; }
 .px-result-badge { font-size: 1.45rem; font-weight: 700; color: var(--primary); line-height: 1.15; letter-spacing: 0.2px; }
 .px-result-badge.is-name { font-size: 1.15rem; }
-/* The bus's whole route (grey, small) and the passenger's own trip on it (orange chip, bold). */
+/* The bus's whole route (grey, small). */
 .px-result-route { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 5px; min-width: 0; margin-top: 2px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.35; }
 .px-result-route svg { flex-shrink: 0; align-self: center; }
 .px-result-label { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; opacity: 0.85; white-space: nowrap; }
-.px-result-leg {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 2px 5px;
-  align-self: flex-start;
-  max-width: 100%;
-  margin-top: 6px;
-  padding: 4px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--accent-100);
-  background: var(--accent-50);
-  color: var(--accent-600);
-  font-size: var(--fs-sm);
-  font-weight: 700;
-}
-.px-result-leg svg { flex-shrink: 0; }
-/* From and to stay together; only a very long pair wraps. */
-.px-result-leg-stops { display: inline; }
-.px-result-leg-stops svg { display: inline-block; vertical-align: -2px; margin: 0 2px; }
 .px-result-rating { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
 .px-result-rating-value { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: 1.1rem; color: var(--text); }
 .px-result-rating-count { font-size: var(--fs-xs); color: var(--muted); }
-.px-result-stats {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr); /* 3 or 4 stats: the fare is left out when it isn't known */
-  border-top: 1px solid var(--border);
-  padding-top: 12px;
-}
+.px-result-fare { display: inline-flex; align-items: center; gap: 2px; margin-top: 2px; font-size: var(--fs-sm); font-weight: 700; color: #6d4bd8; }
+/* Departure, arrival and duration, then View Details, on one line. */
+.px-result-row { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+.px-result-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex: 1; min-width: 0; }
+.px-result-go.btn { flex-shrink: 0; min-height: 40px; padding: 0 10px 0 12px; gap: 4px; }
 .px-stat { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 0 4px; text-align: center; }
 .px-stat + .px-stat { border-left: 1px solid var(--border); }
 .px-stat-value { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; font-size: var(--fs-sm); color: var(--text); white-space: nowrap; }
 .px-stat-label { font-size: 11px; color: var(--muted); }
 .px-stat svg { flex-shrink: 0; }
-.px-result-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.px-next-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border-radius: 10px;
-  background: var(--primary-50);
-  color: var(--primary);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-}
-.px-next-chip small { font-weight: 500; color: var(--success); }
-.px-result-foot .btn { margin-left: auto; }
 .px-result.is-off { background: #fbfbfd; }
 .px-result.is-off .px-result-icon { background: #eef0f5; color: #8a93ab; }
 .px-result.is-off .px-result-badge { color: #6b7591; }
@@ -175,6 +139,15 @@
   .px-stat-value { font-size: 12px; gap: 3px; }
   .px-stat-value svg { width: 13px; height: 13px; }
   .px-result-badge { font-size: 1.3rem; }
+}
+@media (max-width: 400px) {
+  /* Room for three times beside the button: the small clock icons go. */
+  .px-stat { padding: 0 2px; }
+  .px-stat-value svg { display: none; }
+}
+@media (max-width: 480px) {
+  /* On a phone the button's words go on two lines, so the three times keep their room. */
+  .px-result-go.btn { width: 76px; padding: 0 6px 0 8px; font-size: 12.5px; line-height: 1.15; white-space: normal; text-align: center; }
 }
 
 /* ---------------------------------------------------------------- route timeline */
@@ -251,6 +224,28 @@ a.px-tl-content:hover .px-tl-name { color: var(--primary-600); }
 .px-tl-time { font-weight: 600; font-size: var(--fs-sm); color: var(--text); }
 .px-tl-meta { font-size: var(--fs-xs); color: var(--muted); }
 
+/* Where the bus should be now (withBusPosition): green up to the bus, a blinking green dot on it. */
+.px-tl-item.is-passed .px-tl-rail::before { background: var(--success); }
+.px-tl-item.is-passed:not(.is-board):not(.is-drop) .px-tl-dot { border-color: var(--success); background: var(--success); }
+/* Between two stops: green down to the bus (--seg = share of the way to the next stop). */
+.px-tl-item.is-leaving .px-tl-rail::before { background: linear-gradient(var(--success) calc(21px + var(--seg) * 100%), var(--primary) 0); }
+.px-tl-bus {
+  position: absolute;
+  left: 50%;
+  top: calc(21px + var(--seg) * 100%);
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  background: var(--success);
+  color: var(--success);
+  transform: translate(-50%, -50%);
+  animation: pulse 1.6s infinite;
+}
+.px-tl-item.is-here .px-tl-dot { border-color: var(--success); background: var(--success); color: var(--success); animation: pulse 1.6s infinite; }
+.px-tl-tag.is-live { background: var(--success-50); color: var(--success); }
+
 /* ---------------------------------------------------------------- favourite + share */
 .px-fav.is-on { color: var(--accent); }
 .px-fav.is-on:hover { background: var(--accent-50); }
@@ -285,6 +280,21 @@ a.px-tl-content:hover .px-tl-name { color: var(--primary-600); }
   justify-content: center;
   overflow: hidden;
 }
+.px-car-pic { position: relative; flex-shrink: 0; align-self: flex-start; }
+.px-car-pics {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
 .px-car-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
 .px-car-name { display: flex; align-items: center; gap: 4px; font-weight: 600; font-size: var(--fs-sm); color: var(--text); min-width: 0; }
 .px-car-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -297,6 +307,22 @@ a.px-tl-content:hover .px-tl-name { color: var(--primary-600); }
 .px-car-actions { display: flex; gap: 8px; margin-top: auto; }
 .px-car-actions .btn { flex: 1; min-height: 40px; font-size: var(--fs-sm); padding: 0 10px; }
 .px-verified { color: var(--success); display: inline-flex; flex-shrink: 0; }
+
+/* ---------------------------------------------------------------- morning quote (opened from the 5 AM notification) */
+.px-mq { margin: 0; padding: 18px 16px; border-radius: 16px; background: linear-gradient(135deg, #fff7ed, #fffbeb 60%, #fff); border: 1px solid #fed7aa; text-align: center; }
+.px-mq-text { margin: 0; font-size: 1.15rem; line-height: 1.6; font-weight: 600; color: var(--text); }
+.px-mq-author { margin-top: 10px; font-size: var(--fs-sm); color: var(--text-2); font-style: italic; }
+
+/* ---------------------------------------------------------------- how was your ride? */
+.px-rate-ride { position: relative; display: flex; gap: 12px; padding: 14px 14px 12px; border: 1px solid #fde68a; background: linear-gradient(135deg, #fffbeb, #fff 70%); }
+.px-rate-ride-icon { width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #fef3c7; color: #b45309; font-size: 24px; }
+.px-rate-ride-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.px-rate-ride-title { font-size: 1rem; color: var(--primary); padding-right: 24px; }
+.px-rate-ride-name { font-weight: 600; font-size: var(--fs-sm); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.px-rate-ride-trip { font-size: var(--fs-xs); color: var(--text-2); }
+.px-rate-ride-stars { margin: 6px 0 2px -2px; }
+.px-rate-ride-skip { align-self: flex-start; padding: 2px 0; border: 0; background: none; color: var(--muted); font-size: var(--fs-xs); text-decoration: underline; cursor: pointer; }
+.px-rate-ride-x { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
 
 /* ---------------------------------------------------------------- reviews */
 .px-review { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
@@ -403,25 +429,32 @@ a.px-tl-content:hover .px-tl-name { color: var(--primary-600); }
   cursor: pointer;
 }
 
-/* Local Vehicle category boxes (LocalVehicleTypes.jsx) */
-.px-lv-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.px-lv-type {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 14px 6px 12px;
-  border-radius: var(--radius);
+/* Local Vehicle categories (LocalVehicleTypes.jsx): one bar of three, the open one filled blue. */
+.px-lv-types {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  border-radius: 14px;
   border: 1px solid var(--border);
   background: var(--surface);
-  color: var(--text);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: center;
   box-shadow: var(--shadow-xs);
-  transition: transform var(--t) var(--ease), box-shadow var(--t), border-color var(--t), color var(--t);
 }
-.px-lv-type:hover { color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--primary-100); }
-.px-lv-type.active { color: var(--primary); background: var(--primary-50); border-color: var(--primary); }
-.px-lv-emoji { font-size: 30px; line-height: 34px; }
+.px-lv-type {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 2px;
+  border-radius: 11px;
+  color: var(--text-2);
+  font-size: 12px;
+  white-space: nowrap;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition: background var(--t), color var(--t), box-shadow var(--t);
+}
+.px-lv-type:hover { color: var(--primary); background: var(--primary-50); }
+.px-lv-type.active { color: #fff; background: linear-gradient(135deg, var(--primary-500), var(--primary)); box-shadow: 0 4px 12px rgba(11, 42, 122, 0.28); }
+.px-lv-emoji { font-size: 18px; line-height: 22px; }

@@ -14,8 +14,23 @@ export const localCarService = {
     fd.append('file', file)
     return http.post(`/local-cars/${id}/photo`, fd)
   },
+  /** v1.15: one more photo (at most 4) -> the vehicle. */
+  addPhoto(id, file) {
+    const fd = new FormData()
+    fd.append('file', file)
+    return http.post(`/local-cars/${id}/photos`, fd)
+  },
+  removePhoto: (id, photoId) => http.del(`/local-cars/${id}/photos/${photoId}`),
   verify: (id, verified) => http.patch(`/local-cars/${id}/verify`, { verified }),
   review: (id, rating, comment) => http.post(`/local-cars/${id}/reviews`, { rating, comment }),
+}
+
+/** Rides the passenger took, for "How was your ride?" (ratings come after the ride). */
+export const myRideService = {
+  toRate: () => http.get('/my-rides/to-rate'),
+  /** A Track Live trip ({ busId, fromStopId, toStopId }) or a call to a driver ({ localVehicleId }). */
+  note: (body) => http.post('/my-rides', body),
+  dismiss: (id) => http.post(`/my-rides/${id}/dismiss`),
 }
 
 export const rideService = {

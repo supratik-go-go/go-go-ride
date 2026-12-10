@@ -769,6 +769,92 @@
   justify-content: center;
 }
 .own-photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+/* Local vehicle form (CarFormModal): up to 4 photos, and where the driver works as tags. */
+.own-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.own-photo-tile {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.own-photo-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.own-photo-tile.is-new { border-color: var(--primary-500); }
+.own-photo-x {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.7);
+  color: #fff;
+  cursor: pointer;
+}
+.own-photo-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1.5px dashed var(--border-strong);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.own-photo-add:focus-within { box-shadow: var(--ring); }
+.own-areas { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); min-width: 0; }
+.own-areas > legend { padding: 0 6px; font-weight: 700; font-size: var(--fs-sm); color: var(--text); }
+.own-tags-field { position: relative; }
+.own-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.own-tags:focus-within { border-color: var(--primary-500); box-shadow: var(--ring); }
+.own-tags.invalid { border-color: var(--danger); }
+.own-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 10px;
+  border-radius: 999px;
+  background: var(--primary-50);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  max-width: 100%;
+}
+.own-tag button { display: inline-flex; padding: 2px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.own-tag button:hover { background: var(--primary-100); }
+.own-tag-entry { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 140px; }
+.own-tag-icon { display: inline-flex; color: var(--muted); }
+.own-tag-entry input { flex: 1; min-width: 0; height: 32px; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: var(--fs-base); }
+.own-tag-add { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 0; border-radius: 8px; background: var(--primary); color: #fff; cursor: pointer; }
+.own-tag-suggest { display: flex; flex-wrap: wrap; gap: 6px; }
+.own-tag-suggest button {
+  padding: 5px 10px;
+  border: 1px dashed var(--primary-500);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.own-tag-suggest button::before { content: '+ '; }
 .own-file-btn { position: relative; cursor: pointer; }
 .own-file-btn:focus-within { box-shadow: var(--ring); }
 .own-doc-err { display: flex; flex-direction: column; align-items: center; gap: 2px; }

@@ -25,6 +25,7 @@ import {
   withDefault,
 } from '../services/pydantic.js'
 import { publicBus, publicReview } from '../services/privacy.js'
+import { canRate, markRated } from '../services/ridesTaken.js'
 import { dateOnly } from '../time.js'
 import { getSettingsRow } from './platform.js'
 import { singleFile, saveUpload } from '../uploads.js'
@@ -237,7 +238,9 @@ router.get('/buses/mine/list', requireUser, async (req, res) => {
 
 router.get('/buses/:busId', optionalUser, async (req, res) => {
   const date = q([], req.query, 'date', str())
-  const data = await busService.busDetails(req.params.busId, date)
+  const from = q([], req.query, 'from', str())
+  const to = q([], req.query, 'to', str())
+  const data = await busService.busDetails(req.params.busId, date, { from, to })
   if (isAdmin(req.user) || (req.user && req.user.id === data.ownerId)) return ok(res, data)
   // Everyone else: approved buses only, without the owner's personal details.
   if (data.status !== 'APPROVED') throw ApiError.notFound('Bus not found')
@@ -419,19 +422,27 @@ router.delete('/buses/:busId/exceptions/:exceptionId', requireUser, async (req, 
 
 // ---------------------------------------------------------------- reviews
 
-router.get('/buses/:busId/reviews', async (req, res) => {
+// Best rated first (owner, 2026-12-11), newest first among equal stars. Signed in, `meta` also says
+// whether they may rate (after a ride) and holds their own review.
+router.get('/buses/:busId/reviews', optionalUser, async (req, res) => {
   const d = []
   const page = pageParams(d, req.query)
   raise(d)
   const busId = req.params.busId
   const total = Number((await scalar('SELECT COUNT(id) FROM reviews WHERE bus_id = ? AND is_hidden = 0', busId)) || 0)
   const items = await all(
-    'SELECT * FROM reviews WHERE bus_id = ? AND is_hidden = 0 ORDER BY created_at DESC, id LIMIT ? OFFSET ?',
+    'SELECT * FROM reviews WHERE bus_id = ? AND is_hidden = 0 ORDER BY rating DESC, created_at DESC, id LIMIT ? OFFSET ?',
     busId,
     page.limit,
     page.skip,
   )
-  okPage(res, await Promise.all(items.map(async (r) => publicReview(await reviewOut(r)))), total, page)
+  const extraMeta = {}
+  if (req.user) {
+    const mine = await get('SELECT * FROM reviews WHERE user_id = ? AND bus_id = ?', req.user.id, busId)
+    extraMeta.canRate = await canRate(req.user, { busId })
+    extraMeta.myReview = mine ? publicReview(await reviewOut(mine)) : null
+  }
+  okPage(res, await Promise.all(items.map(async (r) => publicReview(await reviewOut(r)))), total, page, { extraMeta })
 })
 
 router.post('/buses/:busId/reviews', requireUser, async (req, res) => {
@@ -439,6 +450,9 @@ router.post('/buses/:busId/reviews', requireUser, async (req, res) => {
   const busId = req.params.busId
   const bus = await byId('buses', busId)
   if (!bus) throw ApiError.notFound('Bus not found')
+  if (!(await canRate(req.user, { busId }))) {
+    throw ApiError.forbidden('You can rate this bus after your ride. Set an alarm or open Track Live for your trip, and GO-GO Ride will ask you when you arrive.')
+  }
 
   const reviewId = await tx(async () => {
     let review = await get('SELECT * FROM reviews WHERE user_id = ? AND bus_id = ?', req.user.id, busId)
@@ -456,6 +470,7 @@ router.post('/buses/:busId/reviews', requireUser, async (req, res) => {
       await run('UPDATE reviews SET rating = ?, comment = ? WHERE id = ?', b.rating, b.comment, review.id)
     }
     await busService.recomputeRating(bus)
+    await markRated(req.user.id, { busId })
     return review.id
   })
 

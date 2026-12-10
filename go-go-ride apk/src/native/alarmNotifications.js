@@ -9,6 +9,7 @@
 // Every function is a no-op in the browser, so callers never need to check.
 
 import { LocalNotifications } from '@capacitor/local-notifications'
+import { isMorningQuote } from './morningQuotes'
 import { isNativeApp, platform } from './platform'
 
 const CHANNEL_ID = 'bus-alarms'
@@ -143,17 +144,19 @@ export const alarmNotifications = {
     const alarms = platform() === 'ios' ? upcoming.slice(0, IOS_PENDING_LIMIT) : activeAlarms || []
     const wanted = new Set(alarms.map((a) => notificationId(a.id)))
     const pending = await LocalNotifications.getPending().catch(() => ({ notifications: [] }))
-    const stale = pending.notifications.filter((n) => !wanted.has(n.id)).map((n) => ({ id: n.id }))
+    // The 5 AM morning quotes are scheduled apart from alarms and stay.
+    const stale = pending.notifications.filter((n) => !wanted.has(n.id) && !isMorningQuote(n)).map((n) => ({ id: n.id }))
     if (stale.length) await LocalNotifications.cancel({ notifications: stale }).catch(() => {})
     for (const alarm of alarms) await this.schedule(alarm).catch(() => {})
   },
 
-  /** Remove every scheduled reminder (on logout). */
+  /** Remove every scheduled bus reminder (on logout). The morning quotes are for guests too, so they stay. */
   async clearAll() {
     if (!isNativeApp()) return
     const pending = await LocalNotifications.getPending().catch(() => ({ notifications: [] }))
-    if (pending.notifications.length) {
-      await LocalNotifications.cancel({ notifications: pending.notifications.map((n) => ({ id: n.id })) }).catch(() => {})
+    const alarms = pending.notifications.filter((n) => !isMorningQuote(n))
+    if (alarms.length) {
+      await LocalNotifications.cancel({ notifications: alarms.map((n) => ({ id: n.id })) }).catch(() => {})
     }
   },
 

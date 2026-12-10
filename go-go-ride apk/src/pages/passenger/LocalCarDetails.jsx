@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { BadgeCheck, CalendarCheck, CarFront, CircleCheck, Clock, Hash, MapPin, MessageSquareText, Phone, ShieldAlert } from 'lucide-react'
+import { BadgeCheck, CalendarCheck, CarFront, CircleCheck, Clock, Hash, Landmark, MapPin, MapPinned, MessageSquareText, Phone, ShieldAlert } from 'lucide-react'
 import { Button, ErrorState, InfoItem, PageHeader, Skeleton, StarRating, useToast } from '../../components/ui'
 import { BookingModal, CarPhoto, FavoriteButton, ReviewForm, ReviewList, ratingText, toMinutes, useRequireLogin } from '../../components/passenger'
-import { localCarService } from '../../services'
+import { localCarService, myRideService } from '../../services'
+import { assetUrl } from '../../api/client'
 import { useAsync } from '../../hooks/useAsync'
 import { useAuth } from '../../context/AuthContext'
 import { formatPhone, label } from '../../utils/format'
@@ -17,6 +18,24 @@ function availableNow(from, to) {
   const d = new Date()
   const now = d.getHours() * 60 + d.getMinutes()
   return a <= b ? now >= a && now <= b : now >= a || now <= b
+}
+
+/** Up to 4 photos, swiped sideways, with "2 / 4" in the corner. */
+function Gallery({ car }) {
+  const [at, setAt] = useState(0)
+  const photos = car.photos
+  return (
+    <div className="px-lcd-gallery">
+      <div className="px-lcd-strip" onScroll={(e) => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
+        {photos.map((p, i) => (
+          <img key={p.id} src={assetUrl(p.url)} alt={`${car.carModel || 'Vehicle'} photo ${i + 1} of ${photos.length}`} className="px-lcd-photo" loading={i ? 'lazy' : undefined} />
+        ))}
+      </div>
+      <span className="px-lcd-count" aria-hidden="true">
+        {at + 1} / {photos.length}
+      </span>
+    </div>
+  )
 }
 
 export default function LocalCarDetails() {
@@ -57,8 +76,12 @@ export default function LocalCarDetails() {
   const smsBody = encodeURIComponent(`Hi ${car.driverName}, I found you on GO-GO Ride. Are you available for a trip?`)
   const isNow = availableNow(car.availableFrom, car.availableTo)
   const reviews = car.reviews ?? []
-  const mine = user ? reviews.find((r) => r.user?.id === user.id) : null
+  const mine = car.myReview ?? (user ? reviews.find((r) => r.user?.id === user.id) : null)
   const isOwner = user && car.ownerId && user.id === car.ownerId
+  // A call is the ride GO-GO Ride later asks the passenger to rate (ratings come after a ride).
+  const noteCall = () => {
+    if (user && !isOwner) myRideService.note({ localVehicleId: car.id }).catch(() => {})
+  }
 
   const submitReview = async (rating, comment) => {
     try {
@@ -77,7 +100,7 @@ export default function LocalCarDetails() {
 
       <div className="px-lcd-layout">
         <section className="card px-lcd-hero">
-          <CarPhoto car={car} className="px-lcd-photo" iconSize={64} />
+          {car.photos?.length > 1 ? <Gallery car={car} /> : <CarPhoto car={car} className="px-lcd-photo" iconSize={64} />}
           <div className="px-lcd-body">
             <div className="px-lcd-name">
               <h1>{car.driverName}</h1>
@@ -101,7 +124,10 @@ export default function LocalCarDetails() {
             </div>
 
             <div className="px-lcd-facts">
-              <InfoItem icon={<MapPin size={18} />} label="Area" value={car.area} />
+              <InfoItem icon={<MapPin size={18} />} label={car.vehicleType === 'TOURIST_BUS' ? 'Office / pickup' : 'Main area'} value={car.area} />
+              {car.places?.length > 0 && <InfoItem icon={<MapPinned size={18} />} label="Places served" value={car.places.join(', ')} wrap />}
+              {car.districts?.length > 0 && <InfoItem icon={<Landmark size={18} />} label="Districts served" value={car.districts.join(', ')} wrap />}
+              {car.pinCodes?.length > 0 && <InfoItem icon={<Hash size={18} />} label="PIN codes" value={car.pinCodes.join(', ')} wrap />}
               <InfoItem icon={<Clock size={18} />} label="Available" value={car.availabilityLabel} />
               <InfoItem icon={<CarFront size={18} />} label="Vehicle" value={[label('localVehicleType', car.vehicleType || 'CAR'), car.carModel].filter(Boolean).join(' · ')} />
               <InfoItem icon={<Hash size={18} />} label="Vehicle number" value={car.carNumber || '—'} />
@@ -116,7 +142,7 @@ export default function LocalCarDetails() {
             )}
 
             <div className="px-lcd-actions">
-              <Button href={`tel:+91${digits}`} icon={<Phone size={18} />} aria-label={`Call ${car.driverName}`}>
+              <Button href={`tel:+91${digits}`} onClick={noteCall} icon={<Phone size={18} />} aria-label={`Call ${car.driverName}`}>
                 Call
               </Button>
               <Button href={`sms:+91${digits}?body=${smsBody}`} variant="outline" icon={<MessageSquareText size={18} />} aria-label={`Send SMS to ${car.driverName}`}>
@@ -144,17 +170,22 @@ export default function LocalCarDetails() {
             <h2 id="px-lcd-reviews" className="px-section-title">
               Reviews
             </h2>
-            {reviews.length > 0 && <span className="text-xs text-muted">Latest {reviews.length}</span>}
+            {reviews.length > 0 && <span className="text-xs text-muted">Best rated first</span>}
           </div>
           {isOwner ? (
             <div className="soft-panel text-sm text-2">This is your listing — passengers&apos; reviews will appear below.</div>
           ) : mine ? (
-            <div className="soft-panel px-reviewed">
-              <CircleCheck size={20} className="text-success" />
-              <span className="text-sm text-2">You rated this driver {mine.rating}★. Thanks for helping other passengers!</span>
-            </div>
-          ) : (
+            <>
+              <div className="soft-panel px-reviewed">
+                <CircleCheck size={20} className="text-success" />
+                <span className="text-sm text-2">You rated this driver {mine.rating}/5. Thanks for helping other passengers!</span>
+              </div>
+              <ReviewForm key={mine.id} isUpdate initialRating={mine.rating} initialComment={mine.comment || ''} onSubmit={submitReview} />
+            </>
+          ) : car.canRate || !user ? (
             <ReviewForm title="Rate this driver" submitLabel="Submit rating" onSubmit={submitReview} />
+          ) : (
+            <div className="soft-panel text-sm text-2">Call this driver from GO-GO Ride for a ride, and you can rate them after your trip. The app will ask you.</div>
           )}
           <div className="divider" />
           <ReviewList reviews={reviews} emptyMessage="No one has reviewed this driver yet." />

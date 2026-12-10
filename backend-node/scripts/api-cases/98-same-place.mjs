@@ -1,6 +1,6 @@
 // "Same place": an admin joins a stop to the one it really is (Chandrakona into Chandrakona Town). Its
 // buses move over and its name stays as another name, so typing it still finds the kept stop.
-// Runs last: Howrah Bridge is gone afterwards.
+// Runs after the other bus cases: Howrah Bridge is gone afterwards.
 const stopId = async (get, name) => (await get(`/stops?search=${encodeURIComponent(name)}&limit=50`))?.find((s) => s.name === name)?.id
 const pair = async (get) => ({ bridge: await stopId(get, 'Howrah Bridge'), station: await stopId(get, 'Howrah Station') })
 

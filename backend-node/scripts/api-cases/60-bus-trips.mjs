@@ -24,6 +24,20 @@ const cases = [
   { name: 'search by bus name', path: '/buses/search?searchType=BUS_NAME&q=Test%20Out', ignore: NEW_IDS },
   { name: 'stops: a bus out and back counts once', path: '/stops?search=Test', ignore: NEW_IDS },
   { name: 'bus details: first trip', path: (ctx) => `/buses/${ctx.outBackId}`, prepare: outAndBack, ignore: NEW_IDS },
+  // App v1.15 sends the passenger's stops, so someone coming back sees the return trip.
+  {
+    name: 'bus details on the way back: second trip',
+    path: (ctx) => `/buses/${ctx.outBackId}?from=${ctx.testGhatId}&to=${ctx.testBazarId}`,
+    prepare: outAndBack,
+    ignore: NEW_IDS,
+  },
+  {
+    name: 'bus details on the way out: first trip',
+    path: (ctx) => `/buses/${ctx.outBackId}?from=${ctx.testBazarId}&to=${ctx.testGhatId}`,
+    prepare: outAndBack,
+    ignore: NEW_IDS,
+  },
+  { name: 'bus details with an unknown stop: first trip', path: (ctx) => `/buses/${ctx.outBackId}?from=nope&to=${ctx.testBazarId}`, prepare: outAndBack, ignore: NEW_IDS },
   {
     name: 'alarm on the way back uses the second trip',
     method: 'POST',

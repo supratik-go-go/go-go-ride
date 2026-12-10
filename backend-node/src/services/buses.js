@@ -330,8 +330,12 @@ export async function searchBuses({
 
 // ---------------------------------------------------------------- details
 
-/** BusDetails payload: BusOut columns + timetable, journey, availability, upcoming exceptions, latest reviews. */
-export async function busDetails(busId, date = null) {
+/**
+ * BusDetails payload: BusOut columns + timetable, journey, availability, upcoming exceptions, latest reviews.
+ * With the passenger's stops (`from` / `to` ids) the timetable is the trip that goes that way, so someone
+ * coming back sees the return trip; otherwise (and for apps before v1.15) the first trip.
+ */
+export async function busDetails(busId, date = null, { from = null, to = null } = {}) {
   const bus = await byId('buses', busId)
   if (!bus) throw ApiError.notFound('Bus not found')
 
@@ -341,7 +345,11 @@ export async function busDetails(busId, date = null) {
   const exception = upcoming.find((e) => e.offDate === travelDate)
   const scheduled = runsOnDay(bus.runsOn, travelDate)
 
-  const stopageRows = await busStopages(bus.id)
+  let stopageRows
+  if (from || to) {
+    const trips = await tripsOf(bus.id)
+    stopageRows = tripBetween(trips, from, to) ?? trips[0] ?? []
+  } else stopageRows = await busStopages(bus.id)
   const first = stopageRows[0]
   const last = stopageRows[stopageRows.length - 1]
   const duration = first && last ? durationMinutes(first.departureTime, last.arrivalTime) : 0

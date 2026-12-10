@@ -22,6 +22,11 @@ export const supportService = {
   update: (id, body) => http.patch(`/support/tickets/${id}`, body),
 }
 
+/** The 5 AM morning quote: the next days' quotes, for the phone to schedule. */
+export const morningQuoteService = {
+  next: (days = 30) => http.get('/morning-quotes', { days }),
+}
+
 export const newsService = {
   /** { lang: 'en' | 'bn', category: 'national' | 'international' | 'local' } */
   latest: (params) => http.get('/news', params),

@@ -104,6 +104,7 @@
 [data-theme='dark'] .pub-feature:hover .pub-feature-icon,
 [data-theme='dark'] .own-step-num,
 [data-theme='dark'] .own-day.on,
+[data-theme='dark'] .own-tag-add,
 [data-theme='dark'] .game-ludo-centre,
 [data-theme='dark'] .game-carrom-shoot,
 [data-theme='dark'] .game-pingball-button {
@@ -215,7 +216,6 @@
 [data-theme='dark'] .px-result.is-off { background: var(--surface-2); }
 [data-theme='dark'] .px-result.is-off .px-result-icon { background: var(--neutral-50); color: var(--muted); }
 [data-theme='dark'] .px-result.is-off .px-result-badge { color: var(--muted); }
-[data-theme='dark'] .px-result-leg { color: #ff9466; }
 [data-theme='dark'] .px-pill-danger { border-color: var(--danger-line); }
 [data-theme='dark'] .px-tl-item.is-muted .px-tl-dot { border-color: #3d5089; }
 [data-theme='dark'] .px-car-photo,
@@ -229,6 +229,8 @@
 /* bus details */
 [data-theme='dark'] .px-avail.is-ok { color: var(--success-ink); border-color: var(--success-line); }
 [data-theme='dark'] .px-avail.is-off { color: var(--danger-ink); border-color: var(--danger-line); }
+[data-theme='dark'] .px-busnow.is-on { color: var(--success-ink); border-color: var(--success-line); }
+[data-theme='dark'] .px-busnow.is-off { color: var(--danger-ink); border-color: var(--danger-line); }
 [data-theme='dark'] .px-bus-actions { background: rgba(22, 29, 48, 0.94); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
 [data-theme='dark'] .px-notice,
 [data-theme='dark'] .px-notice.is-link:hover { color: var(--accent-ink); }
@@ -244,7 +246,12 @@
 /* running car and local cars */
 [data-theme='dark'] .px-rc-hero { background: linear-gradient(160deg, #141d36 0%, #1c2a54 100%); }
 [data-theme='dark'] .px-waiting { background: var(--surface-2); }
-[data-theme='dark'] .px-lc-cta { background: linear-gradient(120deg, var(--accent-50), var(--surface)); }
+[data-theme='dark'] .px-lvb { background: linear-gradient(135deg, #064e3b 0%, #047857 60%, #059669 100%); box-shadow: none; }
+[data-theme='dark'] .px-lvb-pic { background: #ecfdf5; }
+[data-theme='dark'] .px-rate-ride { border-color: #78350f; background: linear-gradient(135deg, #2a2110, var(--surface) 70%); }
+[data-theme='dark'] .px-rate-ride-icon { background: #451a03; color: #fbbf24; }
+[data-theme='dark'] .px-mq { background: linear-gradient(135deg, #2a1d10, var(--surface) 70%); border-color: #7c2d12; }
+[data-theme='dark'] .px-lv-type.active { background: linear-gradient(135deg, #2f56c9, var(--primary-fill)); box-shadow: none; }
 [data-theme='dark'] .px-avail-now.off { background: var(--neutral-50); }
 
 /* ---------------------------------------------------------------- account and settings (account.css) */

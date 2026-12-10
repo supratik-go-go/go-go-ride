@@ -9,6 +9,7 @@ import { DATE_ONLY, Query, fail, oneOf, optional, parseBody, required, saveChang
 import { alarmOut } from '../serialize.js'
 import { tripBetween, tripsOf } from '../services/buses.js'
 import { publicBus } from '../services/privacy.js'
+import { dropAlarmRide, noteBusRide } from '../services/ridesTaken.js'
 import { runsOnDay, todayMs } from '../time.js'
 import { ENUMS, REMIND_BEFORE_OPTIONS } from '../validate.js'
 
@@ -114,6 +115,8 @@ router.post('/alarms', requireUser, async (req, res) => {
     createdAt: now,
     updatedAt: now,
   })
+  // The ride this alarm is for: GO-GO Ride asks for a rating once the bus reaches their stop.
+  await noteBusRide(user.id, bus.id, b.boardingStopId, b.arrivalStopId, alarmDate, alarm.id)
   ok(res, await view(await byId('alarms', alarm.id)), 'Alarm saved. We will remind you before your bus arrives.', 201)
 })
 
@@ -133,6 +136,7 @@ router.patch('/alarms/:id', requireUser, async (req, res) => {
   // too (and rejected by the NOT NULL column, as in Python). remindBeforeMin is remind_minutes_before now.
   const column = (k) => (k === 'remindBeforeMin' ? 'remindMinutesBefore' : k)
   await saveChanges(update, 'alarms', alarm, Object.fromEntries(set.map((k) => [column(k), data[k]])))
+  if (data.status === 'CANCELLED') await dropAlarmRide(alarm.id)
   ok(res, await view(await byId('alarms', alarm.id)), 'Alarm updated')
 })
 
@@ -140,6 +144,7 @@ router.delete('/alarms/:id', requireUser, async (req, res) => {
   const alarm = await get('SELECT id FROM alarms WHERE id = ? AND user_id = ?', req.params.id, req.user.id)
   if (!alarm) throw ApiError.notFound('Alarm not found')
   await run('DELETE FROM alarms WHERE id = ?', alarm.id)
+  await dropAlarmRide(alarm.id)
   ok(res, null, 'Alarm removed')
 })
 

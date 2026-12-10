@@ -126,3 +126,131 @@ CREATE TABLE IF NOT EXISTS email_codes (
   KEY ix_email_codes_user (user_id, created_at),
   CONSTRAINT fk_email_codes_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Codes that confirm an email';
+
+-- v1.15: where a Local Vehicle driver works: places (localities, stands, bus stops), West Bengal
+-- districts and PIN codes. Local Vehicle search matches any of them.
+CREATE TABLE IF NOT EXISTS local_vehicle_places (
+  vehicle_id VARCHAR(32) NOT NULL,
+  kind       ENUM('PLACE','DISTRICT','PIN') NOT NULL,
+  value      VARCHAR(80) NOT NULL COMMENT 'A place name, a district or a 6-digit PIN code',
+  sort_order INT         NOT NULL DEFAULT 0 COMMENT 'The order the driver gave them in',
+  PRIMARY KEY (vehicle_id, kind, value),
+  KEY ix_local_vehicle_places_search (kind, value),
+  CONSTRAINT fk_local_vehicle_places_vehicle FOREIGN KEY (vehicle_id) REFERENCES local_vehicles (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Where each Local Vehicle driver gives service';
+
+-- v1.15: up to 4 photos per Local Vehicle; the first is also kept in local_vehicles.picture_url
+-- for apps before v1.15.
+CREATE TABLE IF NOT EXISTS local_vehicle_photos (
+  id         VARCHAR(32)  NOT NULL PRIMARY KEY,
+  vehicle_id VARCHAR(32)  NOT NULL,
+  url        VARCHAR(500) NOT NULL,
+  sort_order INT          NOT NULL DEFAULT 0,
+  created_at DATETIME(3)  NOT NULL,
+  KEY ix_local_vehicle_photos_vehicle (vehicle_id, sort_order),
+  CONSTRAINT fk_local_vehicle_photos_vehicle FOREIGN KEY (vehicle_id) REFERENCES local_vehicles (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Photos of Local Vehicles (at most 4 each)';
+-- A photo added before v1.15 becomes the vehicle's first photo (once).
+INSERT INTO local_vehicle_photos (id, vehicle_id, url, sort_order, created_at)
+SELECT CONCAT('lvp', LEFT(MD5(v.id), 25)), v.id, v.picture_url, 0, v.updated_at
+FROM local_vehicles v
+WHERE v.picture_url IS NOT NULL AND v.picture_url <> ''
+  AND NOT EXISTS (SELECT 1 FROM local_vehicle_photos p WHERE p.vehicle_id = v.id);
+
+-- v1.15: rides a passenger took, for "How was your ride?". Noted when they set an alarm, open Track
+-- Live for their trip or tap Call Driver; only people with a finished ride can rate a bus or driver.
+CREATE TABLE IF NOT EXISTS rides_taken (
+  id               VARCHAR(32) NOT NULL PRIMARY KEY,
+  user_id          VARCHAR(32) NOT NULL,
+  bus_id           VARCHAR(32) NULL,
+  local_vehicle_id VARCHAR(32) NULL,
+  alarm_id         VARCHAR(32) NULL COMMENT 'The alarm that noted it; cancelling the alarm drops the ride',
+  from_stop_id     VARCHAR(32) NULL,
+  to_stop_id       VARCHAR(32) NULL,
+  ride_date        DATE        NOT NULL,
+  ends_at          DATETIME(3) NOT NULL COMMENT 'When the ride should be over: the bus reaches the stop, or 30 minutes after the call',
+  status           ENUM('OPEN','RATED','DISMISSED') NOT NULL DEFAULT 'OPEN' COMMENT 'DISMISSED: the passenger said they did not ride',
+  created_at       DATETIME(3) NOT NULL,
+  KEY ix_rides_taken_user (user_id, status, ends_at),
+  KEY ix_rides_taken_alarm (alarm_id),
+  CONSTRAINT fk_rides_taken_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+  CONSTRAINT fk_rides_taken_bus FOREIGN KEY (bus_id) REFERENCES buses (id) ON DELETE CASCADE,
+  CONSTRAINT fk_rides_taken_vehicle FOREIGN KEY (local_vehicle_id) REFERENCES local_vehicles (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Rides passengers took, for rating after the ride';
+
+
+-- v1.15: the 5 AM morning quote (owner, 2026-12-11). Phones fetch the next days' quotes and schedule
+-- them (GET /morning-quotes); admins edit the list at /admin/morning-quotes. A dated quote (a festival)
+-- wins on its day, every_year repeats it on the same day and month; other days take turns between
+-- Bengali and English.
+CREATE TABLE IF NOT EXISTS morning_quotes (
+  id         VARCHAR(32)  NOT NULL PRIMARY KEY,
+  kind       ENUM('BENGALI','ENGLISH','FESTIVAL') NOT NULL,
+  title      VARCHAR(120) NULL COMMENT 'Notification title; empty: Good morning / সুপ্রভাত',
+  text       VARCHAR(600) NOT NULL,
+  author     VARCHAR(120) NULL,
+  show_on    DATE         NULL COMMENT 'Only on this day (a festival); NULL: in the daily turns',
+  every_year TINYINT(1)   NOT NULL DEFAULT 0 COMMENT '1: show_on repeats on the same day and month every year',
+  active     TINYINT(1)   NOT NULL DEFAULT 1,
+  created_by VARCHAR(32)  NULL,
+  created_at DATETIME(3)  NOT NULL,
+  updated_at DATETIME(3)  NOT NULL,
+  KEY ix_morning_quotes_show_on (show_on),
+  CONSTRAINT fk_morning_quotes_created_by FOREIGN KEY (created_by) REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='The 5 AM morning quote, scheduled on each phone';
+
+-- Starter quotes, only while the list is empty (an admin's deletions are not undone on the next start).
+INSERT INTO morning_quotes (id, kind, title, text, author, show_on, every_year, active, created_by, created_at, updated_at)
+SELECT * FROM (
+SELECT 'mqseed001' AS id, 'BENGALI' AS kind, NULL AS title, 'নতুন সকাল, নতুন আশা। আজকের দিনটা হোক আপনার মনের মতো।' AS text, NULL AS author, NULL AS show_on, 0 AS every_year, 1 AS active, NULL AS created_by, '2026-12-11 00:00:00.001' AS created_at, '2026-12-11 00:00:00.001' AS updated_at
+UNION ALL SELECT 'mqseed002', 'BENGALI', NULL, 'যাত্রা যত লম্বাই হোক, প্রথম পা-টাই সবচেয়ে জরুরি। শুভ সকাল!', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.002', '2026-12-11 00:00:00.002'
+UNION ALL SELECT 'mqseed003', 'BENGALI', NULL, 'হাসিমুখে দিন শুরু করুন, পথ নিজেই সহজ হয়ে যাবে।', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.003', '2026-12-11 00:00:00.003'
+UNION ALL SELECT 'mqseed004', 'BENGALI', NULL, 'পরিশ্রমের কোনো বিকল্প নেই। আজও এগিয়ে চলুন নিজের লক্ষ্যের দিকে।', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.004', '2026-12-11 00:00:00.004'
+UNION ALL SELECT 'mqseed005', 'BENGALI', NULL, 'সূর্য যেমন রোজ নতুন করে ওঠে, আপনিও আজ নতুন করে শুরু করুন।', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.005', '2026-12-11 00:00:00.005'
+UNION ALL SELECT 'mqseed006', 'BENGALI', NULL, 'ছোট ছোট ভালো কাজই বড় পরিবর্তন আনে। আজ অন্তত একটা ভালো কাজ করুন।', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.006', '2026-12-11 00:00:00.006'
+UNION ALL SELECT 'mqseed007', 'BENGALI', NULL, 'আজ বাড়ির বড়দের একটা ফোন করুন, ওঁদের মুখে হাসি ফুটবে।', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.007', '2026-12-11 00:00:00.007'
+UNION ALL SELECT 'mqseed008', 'BENGALI', NULL, 'সময়মতো বেরোন, নিরাপদে পৌঁছান। শুভ যাত্রা!', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.008', '2026-12-11 00:00:00.008'
+UNION ALL SELECT 'mqseed009', 'BENGALI', NULL, 'গতকালের চিন্তা গতকালেই থাক। আজকের দিনটা উপভোগ করুন।', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.009', '2026-12-11 00:00:00.009'
+UNION ALL SELECT 'mqseed010', 'BENGALI', NULL, 'নিজের উপর বিশ্বাস রাখুন, আপনি যতটা ভাবেন তার চেয়েও বেশি পারেন।', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.010', '2026-12-11 00:00:00.010'
+UNION ALL SELECT 'mqseed011', 'BENGALI', NULL, 'এক কাপ চা, এক টুকরো রোদ আর এক মুঠো আশা। শুভ সকাল!', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.011', '2026-12-11 00:00:00.011'
+UNION ALL SELECT 'mqseed012', 'BENGALI', NULL, 'মাটির কাছাকাছি থাকুন, স্বপ্ন দেখুন আকাশ ছোঁয়ার।', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.012', '2026-12-11 00:00:00.012'
+UNION ALL SELECT 'mqseed013', 'BENGALI', NULL, 'ভুল থেকেই শেখা হয়। ভয় না পেয়ে আজ নতুন কিছু চেষ্টা করুন।', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.013', '2026-12-11 00:00:00.013'
+UNION ALL SELECT 'mqseed014', 'BENGALI', NULL, 'অন্যকে সাহায্য করলে নিজের মনটাও ভালো থাকে।', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.014', '2026-12-11 00:00:00.014'
+UNION ALL SELECT 'mqseed015', 'BENGALI', NULL, 'ধৈর্য ধরুন, ভালো সময় আসবেই।', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.015', '2026-12-11 00:00:00.015'
+UNION ALL SELECT 'mqseed016', 'BENGALI', NULL, 'বাসে বয়স্ক মানুষকে সিট ছেড়ে দিন। ছোট্ট কাজ, বড় মন।', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.016', '2026-12-11 00:00:00.016'
+UNION ALL SELECT 'mqseed017', 'BENGALI', NULL, 'প্রতিটা দিনই একটা নতুন পাতা। আজ সেখানে সুন্দর কিছু লিখুন।', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.017', '2026-12-11 00:00:00.017'
+UNION ALL SELECT 'mqseed018', 'BENGALI', NULL, 'কাজকে ভালোবাসুন, সাফল্য নিজেই আসবে।', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.018', '2026-12-11 00:00:00.018'
+UNION ALL SELECT 'mqseed019', 'BENGALI', NULL, 'মন ভালো রাখুন, শরীর ভালো রাখুন। একটু হাঁটুন, একটু হাসুন।', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.019', '2026-12-11 00:00:00.019'
+UNION ALL SELECT 'mqseed020', 'BENGALI', NULL, 'যেখানেই যান, ভালোবাসা সঙ্গে নিয়ে যান। শুভ সকাল!', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.020', '2026-12-11 00:00:00.020'
+UNION ALL SELECT 'mqseed021', 'ENGLISH', NULL, 'Arise, awake, and stop not till the goal is reached.', 'Swami Vivekananda', NULL, 0, 1, NULL, '2026-12-11 00:00:00.021', '2026-12-11 00:00:00.021'
+UNION ALL SELECT 'mqseed022', 'ENGLISH', NULL, 'Faith is the bird that feels the light and sings when the dawn is still dark.', 'Rabindranath Tagore', NULL, 0, 1, NULL, '2026-12-11 00:00:00.022', '2026-12-11 00:00:00.022'
+UNION ALL SELECT 'mqseed023', 'ENGLISH', NULL, 'Every journey begins with a single step. Take yours today. Good morning!', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.023', '2026-12-11 00:00:00.023'
+UNION ALL SELECT 'mqseed024', 'ENGLISH', NULL, 'Start your day with a smile. The road feels shorter that way.', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.024', '2026-12-11 00:00:00.024'
+UNION ALL SELECT 'mqseed025', 'ENGLISH', NULL, 'Let your life lightly dance on the edges of Time like dew on the tip of a leaf.', 'Rabindranath Tagore', NULL, 0, 1, NULL, '2026-12-11 00:00:00.025', '2026-12-11 00:00:00.025'
+UNION ALL SELECT 'mqseed026', 'ENGLISH', NULL, 'Small steps every day lead to big changes.', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.026', '2026-12-11 00:00:00.026'
+UNION ALL SELECT 'mqseed027', 'ENGLISH', NULL, 'Take up one idea. Make that one idea your life.', 'Swami Vivekananda', NULL, 0, 1, NULL, '2026-12-11 00:00:00.027', '2026-12-11 00:00:00.027'
+UNION ALL SELECT 'mqseed028', 'ENGLISH', NULL, 'Kindness costs nothing. Share some today.', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.028', '2026-12-11 00:00:00.028'
+UNION ALL SELECT 'mqseed029', 'ENGLISH', NULL, 'Leave a little early, travel safe, arrive happy.', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.029', '2026-12-11 00:00:00.029'
+UNION ALL SELECT 'mqseed030', 'ENGLISH', NULL, 'The butterfly counts not months but moments, and has time enough.', 'Rabindranath Tagore', NULL, 0, 1, NULL, '2026-12-11 00:00:00.030', '2026-12-11 00:00:00.030'
+UNION ALL SELECT 'mqseed031', 'ENGLISH', NULL, 'Today is a fresh start. Make it count.', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.031', '2026-12-11 00:00:00.031'
+UNION ALL SELECT 'mqseed032', 'ENGLISH', NULL, 'Believe in yourself. You are stronger than you think.', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.032', '2026-12-11 00:00:00.032'
+UNION ALL SELECT 'mqseed033', 'ENGLISH', NULL, 'You have to grow from the inside out.', 'Swami Vivekananda', NULL, 0, 1, NULL, '2026-12-11 00:00:00.033', '2026-12-11 00:00:00.033'
+UNION ALL SELECT 'mqseed034', 'ENGLISH', NULL, 'Do your best today. The results will follow.', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.034', '2026-12-11 00:00:00.034'
+UNION ALL SELECT 'mqseed035', 'ENGLISH', NULL, 'A good morning starts with a grateful heart.', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.035', '2026-12-11 00:00:00.035'
+UNION ALL SELECT 'mqseed036', 'ENGLISH', NULL, 'The sun rises every day. So can your hope.', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.036', '2026-12-11 00:00:00.036'
+UNION ALL SELECT 'mqseed037', 'ENGLISH', NULL, 'Strength is life, weakness is death.', 'Swami Vivekananda', NULL, 0, 1, NULL, '2026-12-11 00:00:00.037', '2026-12-11 00:00:00.037'
+UNION ALL SELECT 'mqseed038', 'ENGLISH', NULL, 'Help someone today. It will make your own day brighter.', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.038', '2026-12-11 00:00:00.038'
+UNION ALL SELECT 'mqseed039', 'ENGLISH', NULL, 'Every morning is a new chance. Use it well.', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.039', '2026-12-11 00:00:00.039'
+UNION ALL SELECT 'mqseed040', 'ENGLISH', NULL, 'Drink some water, take a deep breath, and enjoy the ride today.', NULL, NULL, 0, 1, NULL, '2026-12-11 00:00:00.040', '2026-12-11 00:00:00.040'
+UNION ALL SELECT 'mqseed041', 'FESTIVAL', 'Happy New Year 🎉', 'নতুন বছর ভালো কাটুক, সব স্বপ্ন সত্যি হোক। Happy New Year from GO-GO Ride!', NULL, '2026-01-01', 1, 1, NULL, '2026-12-11 00:00:00.041', '2026-12-11 00:00:00.041'
+UNION ALL SELECT 'mqseed042', 'FESTIVAL', 'জাতীয় যুব দিবস 🙏', 'স্বামী বিবেকানন্দের জন্মদিনে প্রণাম। জাতীয় যুব দিবসের শুভেচ্ছা!', NULL, '2026-01-12', 1, 1, NULL, '2026-12-11 00:00:00.042', '2026-12-11 00:00:00.042'
+UNION ALL SELECT 'mqseed043', 'FESTIVAL', 'নেতাজি জয়ন্তী 🇮🇳', 'নেতাজি সুভাষচন্দ্র বসুর জন্মজয়ন্তীতে শ্রদ্ধা জানাই। জয় হিন্দ!', NULL, '2026-01-23', 1, 1, NULL, '2026-12-11 00:00:00.043', '2026-12-11 00:00:00.043'
+UNION ALL SELECT 'mqseed044', 'FESTIVAL', 'Happy Republic Day 🇮🇳', 'সাধারণতন্ত্র দিবসের শুভেচ্ছা! Happy Republic Day.', NULL, '2026-01-26', 1, 1, NULL, '2026-12-11 00:00:00.044', '2026-12-11 00:00:00.044'
+UNION ALL SELECT 'mqseed045', 'FESTIVAL', 'ভাষা দিবস 💐', 'আমার ভাষা, আমার গর্ব। আন্তর্জাতিক মাতৃভাষা দিবসের শুভেচ্ছা।', NULL, '2026-02-21', 1, 1, NULL, '2026-12-11 00:00:00.045', '2026-12-11 00:00:00.045'
+UNION ALL SELECT 'mqseed046', 'FESTIVAL', 'Happy Independence Day 🇮🇳', 'স্বাধীনতা দিবসের শুভেচ্ছা! Happy Independence Day.', NULL, '2026-08-15', 1, 1, NULL, '2026-12-11 00:00:00.046', '2026-12-11 00:00:00.046'
+UNION ALL SELECT 'mqseed047', 'FESTIVAL', 'শিক্ষক দিবস 🙏', 'শিক্ষক দিবসে সকল শিক্ষককে প্রণাম। Happy Teachers'' Day!', NULL, '2026-09-05', 1, 1, NULL, '2026-12-11 00:00:00.047', '2026-12-11 00:00:00.047'
+UNION ALL SELECT 'mqseed048', 'FESTIVAL', 'গান্ধী জয়ন্তী 🙏', 'গান্ধী জয়ন্তীতে বাপুজিকে শ্রদ্ধা। সত্য আর অহিংসার পথে চলি।', NULL, '2026-10-02', 1, 1, NULL, '2026-12-11 00:00:00.048', '2026-12-11 00:00:00.048'
+UNION ALL SELECT 'mqseed049', 'FESTIVAL', 'শিশু দিবস 🎈', 'শিশু দিবসের শুভেচ্ছা! Every child is a star. Happy Children''s Day.', NULL, '2026-11-14', 1, 1, NULL, '2026-12-11 00:00:00.049', '2026-12-11 00:00:00.049'
+UNION ALL SELECT 'mqseed050', 'FESTIVAL', 'Merry Christmas 🎄', 'বড়দিনের শুভেচ্ছা! Merry Christmas from GO-GO Ride.', NULL, '2026-12-25', 1, 1, NULL, '2026-12-11 00:00:00.050', '2026-12-11 00:00:00.050'
+) AS starter
+WHERE NOT EXISTS (SELECT 1 FROM morning_quotes);

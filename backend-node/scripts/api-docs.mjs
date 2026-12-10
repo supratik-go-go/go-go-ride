@@ -41,6 +41,8 @@ const FILES = [
   ['contributions', 'Add Bus / Add Route Information from users, admin review'],
   ['games', 'Online games, Ping Ball, leaderboard'],
   ['community', 'Local police numbers and bus ticket photos from users, admin review'],
+  ['morningQuotes', 'The 5 AM morning quote: the next days for the phone to schedule, and the admin list'],
+  ['myRides', 'Rides a passenger took, for "How was your ride?" (ratings come after a ride)'],
 ]
 
 let md = `# GO-GO Ride API

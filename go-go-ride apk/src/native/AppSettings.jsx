@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AlarmClock, BellRing, CheckCircle2, ChevronRight, Info, Server, XCircle } from 'lucide-react'
+import { AlarmClock, BellRing, CheckCircle2, ChevronRight, Info, Server, Sunrise, XCircle } from 'lucide-react'
 import { server } from '../api/client'
 import { Badge, Button, Card, Input, PageHeader, useToast } from '../components/ui'
 import { alarmNotifications } from './alarmNotifications'
+import { morningQuotes } from './morningQuotes'
 import { isNativeApp } from './platform'
 
 /** Card to view / change / test the API server address (works signed out). */
@@ -162,6 +163,52 @@ export function PhoneAlarmsCard() {
         )}
         {ok && exact !== 'denied' && <p className="text-sm text-2">Reminders are scheduled on this phone when you save an alarm.</p>}
       </div>
+    </Card>
+  )
+}
+
+/** The 5 AM morning quote on this phone: on unless turned off here. */
+export function MorningQuoteCard() {
+  const toast = useToast()
+  const [on, setOn] = useState(morningQuotes.enabled)
+  const [busy, setBusy] = useState(false)
+  if (!isNativeApp()) return null
+
+  const toggle = async () => {
+    const next = !on
+    setBusy(true)
+    try {
+      const scheduled = await morningQuotes.setEnabled(next)
+      setOn(next)
+      if (!next) toast.success('Morning quote turned off')
+      else if (scheduled) toast.success("You'll get a quote every morning at 5 AM")
+      else toast.warning('Allow notifications for GO-GO Ride in your phone settings to get the morning quote.')
+    } catch (err) {
+      toast.error(err)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <Card>
+      <div className="row" style={{ alignItems: 'flex-start', marginBottom: 14 }}>
+        <span className="icon-tile accent">
+          <Sunrise size={20} />
+        </span>
+        <div className="grow">
+          <h2 style={{ fontSize: 'var(--fs-md)' }}>Morning quote</h2>
+          <p className="text-sm text-muted">
+            A good-morning quote at 5 AM, in Bengali or English, and wishes on festival days. It arrives silently and waits in your notifications.
+          </p>
+        </div>
+        <Badge tone={on ? 'success' : 'neutral'} square>
+          {on ? 'On' : 'Off'}
+        </Badge>
+      </div>
+      <Button variant={on ? 'outline' : 'primary'} icon={<Sunrise size={17} />} onClick={toggle} loading={busy}>
+        {on ? 'Turn off' : 'Turn on'}
+      </Button>
     </Card>
   )
 }

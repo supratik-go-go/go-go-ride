@@ -14,7 +14,8 @@ import {
   Phone,
   RefreshCw,
 } from 'lucide-react'
-import { busService, locationService, trackingService } from '../../services'
+import { busService, locationService, myRideService, trackingService } from '../../services'
+import { useAuth } from '../../context/AuthContext'
 import { DEFAULT_CENTER, formatDistance, haversineKm } from '../../services/locationService'
 import { useAsync } from '../../hooks/useAsync'
 import { useNow } from '../../hooks/useInterval'
@@ -140,8 +141,19 @@ export default function LiveTracking() {
   const toParam = params.get('to')
   const dateParam = params.get('date')
 
-  const q = useAsync(() => busService.get(id, today), [id, today])
+  const q = useAsync(() => busService.get(id, today, { from: fromParam, to: toParam }), [id, today, fromParam, toParam])
   const bus = q.data
+  const { user } = useAuth()
+
+  // Tracking today's trip is the ride GO-GO Ride asks the passenger to rate once the bus reaches
+  // their stop (ratings come after a ride). Noted once per visit; a failure changes nothing here.
+  const noted = useRef(false)
+  useEffect(() => {
+    if (noted.current || !user || !bus || !fromParam || !toParam) return
+    if (dateParam && dateParam !== today) return
+    noted.current = true
+    myRideService.note({ busId: id, fromStopId: fromParam, toStopId: toParam }).catch(() => {})
+  }, [user, bus, id, fromParam, toParam, dateParam, today])
   const now = useNow(TRACKING_REFRESH_MS)
   const isRunning = bus?.availability?.isRunning !== false
 

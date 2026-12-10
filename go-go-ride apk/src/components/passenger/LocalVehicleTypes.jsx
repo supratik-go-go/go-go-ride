@@ -3,8 +3,8 @@ import { LOCAL_VEHICLE_TYPES } from './helpers'
 import './passenger-ui.css'
 
 /**
- * Category boxes (Home and the Local Vehicle page). Each opens Local Vehicle for
- * that type; tapping the one already open shows every type again.
+ * Category boxes on the Local Vehicle page. Each opens Local Vehicle for that type; one type is
+ * always open (Toto/Auto first), since each has its own "Book my ..." sign-up box.
  */
 export function LocalVehicleTypes({ active = '', replace = false }) {
   return (
@@ -14,7 +14,7 @@ export function LocalVehicleTypes({ active = '', replace = false }) {
         return (
           <Link
             key={t.value}
-            to={on ? '/local-cars' : `/local-cars?type=${t.value}`}
+            to={`/local-cars?type=${t.value}`}
             replace={replace}
             className={`px-lv-type ${on ? 'active' : ''}`}
             aria-current={on ? 'true' : undefined}

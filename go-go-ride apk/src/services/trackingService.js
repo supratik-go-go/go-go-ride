@@ -44,6 +44,26 @@ function normaliseStops(bus) {
 }
 
 /**
+ * Where the bus is at minute `t`, on its way from stop i to stop i + 1. A stop with no map location
+ * is skipped: the bus moves between the nearest stops before and after that have one (Sultannagar is
+ * not on the map, Daspur and Howrah are), so the dot doesn't wait at Daspur.
+ */
+function pointOnTheWay(stops, i, t) {
+  let a = i
+  while (a > 0 && !stops[a].point) a -= 1
+  let b = i + 1
+  while (b < stops.length - 1 && !stops[b].point) b += 1
+  const from = stops[a].point
+  const to = stops[b]?.point
+  if (!from || !to) return { point: from || to || null, heading: null }
+  const f = Math.min(1, Math.max(0, (t - stops[a].dep) / Math.max(1, stops[b].arr - stops[a].dep)))
+  return {
+    point: { lat: from.lat + (to.lat - from.lat) * f, lng: from.lng + (to.lng - from.lng) * f },
+    heading: (Math.atan2(to.lng - from.lng, to.lat - from.lat) * 180) / Math.PI,
+  }
+}
+
+/**
  * @returns {{
  *   status: 'NOT_RUNNING' | 'NOT_STARTED' | 'AT_STOP' | 'MOVING' | 'COMPLETED' | 'NO_DATA',
  *   point: {lat,lng} | null, heading: number | null,
@@ -66,9 +86,12 @@ function estimate(bus, { now = new Date(), isRunning = true } = {}) {
   const last = stops[stops.length - 1]
   const totalKm = last.distanceKm || 0
   const progressAt = (km) => (totalKm > 0 ? Math.min(1, Math.max(0, km / totalKm)) : 0)
+  // The ends of the route on the map, when the first or last stop has no location.
+  const startPoint = stops.find((s) => s.point)?.point ?? null
+  const endPoint = [...stops].reverse().find((s) => s.point)?.point ?? null
 
   if (!isRunning) {
-    return { ...base, status: 'NOT_RUNNING', point: first.point, currentIndex: 0, progress: 0, label: 'Not running today' }
+    return { ...base, status: 'NOT_RUNNING', point: startPoint, currentIndex: 0, progress: 0, label: 'Not running today' }
   }
 
   const t = minutesNow(now)
@@ -78,7 +101,7 @@ function estimate(bus, { now = new Date(), isRunning = true } = {}) {
     return {
       ...base,
       status: 'NOT_STARTED',
-      point: first.point,
+      point: startPoint,
       currentIndex: 0,
       nextIndex: 1,
       minutesToNext: Math.ceil(wait),
@@ -88,7 +111,7 @@ function estimate(bus, { now = new Date(), isRunning = true } = {}) {
   }
 
   if (t >= last.arr) {
-    return { ...base, status: 'COMPLETED', point: last.point, currentIndex: stops.length - 1, progress: 1, label: `Reached ${last.name} at ${format12h(last.arr)}` }
+    return { ...base, status: 'COMPLETED', point: endPoint, currentIndex: stops.length - 1, progress: 1, label: `Reached ${last.name} at ${format12h(last.arr)}` }
   }
 
   for (let i = 0; i < stops.length - 1; i += 1) {
@@ -99,7 +122,7 @@ function estimate(bus, { now = new Date(), isRunning = true } = {}) {
       return {
         ...base,
         status: 'AT_STOP',
-        point: cur.point,
+        point: cur.point ?? pointOnTheWay(stops, i, t).point,
         currentIndex: i,
         nextIndex: i + 1,
         minutesToNext: Math.ceil(nxt.arr - t),
@@ -111,12 +134,7 @@ function estimate(bus, { now = new Date(), isRunning = true } = {}) {
     if (t >= cur.dep && t < nxt.arr) {
       const span = Math.max(1, nxt.arr - cur.dep)
       const f = (t - cur.dep) / span
-      const point =
-        cur.point && nxt.point
-          ? { lat: cur.point.lat + (nxt.point.lat - cur.point.lat) * f, lng: cur.point.lng + (nxt.point.lng - cur.point.lng) * f }
-          : cur.point || nxt.point
-      const heading =
-        cur.point && nxt.point ? (Math.atan2(nxt.point.lng - cur.point.lng, nxt.point.lat - cur.point.lat) * 180) / Math.PI : null
+      const { point, heading } = pointOnTheWay(stops, i, t)
       return {
         ...base,
         status: 'MOVING',
@@ -132,7 +150,7 @@ function estimate(bus, { now = new Date(), isRunning = true } = {}) {
     }
   }
 
-  return { ...base, status: 'COMPLETED', point: last.point, currentIndex: stops.length - 1, progress: 1, label: 'Trip completed' }
+  return { ...base, status: 'COMPLETED', point: endPoint, currentIndex: stops.length - 1, progress: 1, label: 'Trip completed' }
 }
 
 /** Minutes until the bus reaches stop `stopId` (null if passed / unknown). */

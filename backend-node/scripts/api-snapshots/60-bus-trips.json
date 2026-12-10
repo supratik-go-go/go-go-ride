@@ -1012,6 +1012,540 @@
    "success": true
   }
  },
+ "bus details on the way back: second trip": {
+  "status": 200,
+  "body": {
+   "data": {
+    "availability": {
+     "date": "2026-09-22",
+     "isRunning": true,
+     "reason": null
+    },
+    "busName": "Test Out And Back",
+    "busNumber": null,
+    "category": "NORMAL",
+    "contactEnd": "21:00",
+    "contactNumber": "98********",
+    "contactStart": "07:00",
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "documents": [],
+    "exceptions": [],
+    "fare": null,
+    "imageUrl": null,
+    "journey": {
+     "arrivalTime": "19:10",
+     "departureTime": "17:02",
+     "durationLabel": "2h 8m",
+     "durationMinutes": 128,
+     "totalDistanceKm": 0
+    },
+    "operator": null,
+    "owner": {
+     "avatarUrl": null,
+     "email": null,
+     "name": "Operations Admin",
+     "phone": null
+    },
+    "ownerId": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "rejectionReason": null,
+    "reviewedAt": "2026-09-22T04:30:00.000Z",
+    "reviewedById": "cmua7ig2h00022qtjqg7pglpb",
+    "reviews": [],
+    "route": null,
+    "routeId": null,
+    "serviceDays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+    "status": "APPROVED",
+    "stopages": [
+     {
+      "arrivalTime": "17:00",
+      "arrivalTime12h": "05:00 PM",
+      "departureTime": "17:02",
+      "departureTime12h": "05:02 PM",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": true,
+      "sequence": 1,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Test Ghat",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     },
+     {
+      "arrivalTime": "17:40",
+      "arrivalTime12h": "05:40 PM",
+      "departureTime": "17:42",
+      "departureTime12h": "05:42 PM",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": false,
+      "sequence": 2,
+      "stop": {
+       "area": "Howrah",
+       "city": "Kolkata",
+       "createdAt": "2026-09-20T19:26:01.605Z",
+       "latitude": 22.5839,
+       "longitude": 88.3425,
+       "name": "Howrah Station",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-20T19:26:01.605Z"
+      }
+     },
+     {
+      "arrivalTime": "19:10",
+      "arrivalTime12h": "07:10 PM",
+      "departureTime": "19:10",
+      "departureTime12h": "07:10 PM",
+      "distanceKm": 0,
+      "isEnd": true,
+      "isStart": false,
+      "sequence": 3,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Test Bazar",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     }
+    ],
+    "submittedAt": "2026-09-22T04:30:00.000Z",
+    "timetable": [
+     {
+      "arrivalTime": "17:00",
+      "arrivalTime12h": "05:00 PM",
+      "departureTime": "17:02",
+      "departureTime12h": "05:02 PM",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": true,
+      "sequence": 1,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Test Ghat",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     },
+     {
+      "arrivalTime": "17:40",
+      "arrivalTime12h": "05:40 PM",
+      "departureTime": "17:42",
+      "departureTime12h": "05:42 PM",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": false,
+      "sequence": 2,
+      "stop": {
+       "area": "Howrah",
+       "city": "Kolkata",
+       "createdAt": "2026-09-20T19:26:01.605Z",
+       "latitude": 22.5839,
+       "longitude": 88.3425,
+       "name": "Howrah Station",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-20T19:26:01.605Z"
+      }
+     },
+     {
+      "arrivalTime": "19:10",
+      "arrivalTime12h": "07:10 PM",
+      "departureTime": "19:10",
+      "departureTime12h": "07:10 PM",
+      "distanceKm": 0,
+      "isEnd": true,
+      "isStart": false,
+      "sequence": 3,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Test Bazar",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     }
+    ],
+    "totalSeats": 0,
+    "type": "NON_AC",
+    "updatedAt": "2026-09-22T04:30:00.000Z"
+   },
+   "message": "Success",
+   "success": true
+  }
+ },
+ "bus details on the way out: first trip": {
+  "status": 200,
+  "body": {
+   "data": {
+    "availability": {
+     "date": "2026-09-22",
+     "isRunning": true,
+     "reason": null
+    },
+    "busName": "Test Out And Back",
+    "busNumber": null,
+    "category": "NORMAL",
+    "contactEnd": "21:00",
+    "contactNumber": "98********",
+    "contactStart": "07:00",
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "documents": [],
+    "exceptions": [],
+    "fare": null,
+    "imageUrl": null,
+    "journey": {
+     "arrivalTime": "07:30",
+     "departureTime": "06:02",
+     "durationLabel": "1h 28m",
+     "durationMinutes": 88,
+     "totalDistanceKm": 0
+    },
+    "operator": null,
+    "owner": {
+     "avatarUrl": null,
+     "email": null,
+     "name": "Operations Admin",
+     "phone": null
+    },
+    "ownerId": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "rejectionReason": null,
+    "reviewedAt": "2026-09-22T04:30:00.000Z",
+    "reviewedById": "cmua7ig2h00022qtjqg7pglpb",
+    "reviews": [],
+    "route": null,
+    "routeId": null,
+    "serviceDays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+    "status": "APPROVED",
+    "stopages": [
+     {
+      "arrivalTime": "06:00",
+      "arrivalTime12h": "06:00 AM",
+      "departureTime": "06:02",
+      "departureTime12h": "06:02 AM",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": true,
+      "sequence": 1,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Test Bazar",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     },
+     {
+      "arrivalTime": "06:45",
+      "arrivalTime12h": "06:45 AM",
+      "departureTime": "06:45",
+      "departureTime12h": "06:45 AM",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": false,
+      "sequence": 2,
+      "stop": {
+       "area": "Howrah",
+       "city": "Kolkata",
+       "createdAt": "2026-09-20T19:26:01.605Z",
+       "latitude": 22.5839,
+       "longitude": 88.3425,
+       "name": "Howrah Station",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-20T19:26:01.605Z"
+      }
+     },
+     {
+      "arrivalTime": "07:30",
+      "arrivalTime12h": "07:30 AM",
+      "departureTime": "07:32",
+      "departureTime12h": "07:32 AM",
+      "distanceKm": 0,
+      "isEnd": true,
+      "isStart": false,
+      "sequence": 3,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Test Ghat",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     }
+    ],
+    "submittedAt": "2026-09-22T04:30:00.000Z",
+    "timetable": [
+     {
+      "arrivalTime": "06:00",
+      "arrivalTime12h": "06:00 AM",
+      "departureTime": "06:02",
+      "departureTime12h": "06:02 AM",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": true,
+      "sequence": 1,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Test Bazar",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     },
+     {
+      "arrivalTime": "06:45",
+      "arrivalTime12h": "06:45 AM",
+      "departureTime": "06:45",
+      "departureTime12h": "06:45 AM",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": false,
+      "sequence": 2,
+      "stop": {
+       "area": "Howrah",
+       "city": "Kolkata",
+       "createdAt": "2026-09-20T19:26:01.605Z",
+       "latitude": 22.5839,
+       "longitude": 88.3425,
+       "name": "Howrah Station",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-20T19:26:01.605Z"
+      }
+     },
+     {
+      "arrivalTime": "07:30",
+      "arrivalTime12h": "07:30 AM",
+      "departureTime": "07:32",
+      "departureTime12h": "07:32 AM",
+      "distanceKm": 0,
+      "isEnd": true,
+      "isStart": false,
+      "sequence": 3,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Test Ghat",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     }
+    ],
+    "totalSeats": 0,
+    "type": "NON_AC",
+    "updatedAt": "2026-09-22T04:30:00.000Z"
+   },
+   "message": "Success",
+   "success": true
+  }
+ },
+ "bus details with an unknown stop: first trip": {
+  "status": 200,
+  "body": {
+   "data": {
+    "availability": {
+     "date": "2026-09-22",
+     "isRunning": true,
+     "reason": null
+    },
+    "busName": "Test Out And Back",
+    "busNumber": null,
+    "category": "NORMAL",
+    "contactEnd": "21:00",
+    "contactNumber": "98********",
+    "contactStart": "07:00",
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "documents": [],
+    "exceptions": [],
+    "fare": null,
+    "imageUrl": null,
+    "journey": {
+     "arrivalTime": "07:30",
+     "departureTime": "06:02",
+     "durationLabel": "1h 28m",
+     "durationMinutes": 88,
+     "totalDistanceKm": 0
+    },
+    "operator": null,
+    "owner": {
+     "avatarUrl": null,
+     "email": null,
+     "name": "Operations Admin",
+     "phone": null
+    },
+    "ownerId": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "rejectionReason": null,
+    "reviewedAt": "2026-09-22T04:30:00.000Z",
+    "reviewedById": "cmua7ig2h00022qtjqg7pglpb",
+    "reviews": [],
+    "route": null,
+    "routeId": null,
+    "serviceDays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+    "status": "APPROVED",
+    "stopages": [
+     {
+      "arrivalTime": "06:00",
+      "arrivalTime12h": "06:00 AM",
+      "departureTime": "06:02",
+      "departureTime12h": "06:02 AM",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": true,
+      "sequence": 1,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Test Bazar",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     },
+     {
+      "arrivalTime": "06:45",
+      "arrivalTime12h": "06:45 AM",
+      "departureTime": "06:45",
+      "departureTime12h": "06:45 AM",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": false,
+      "sequence": 2,
+      "stop": {
+       "area": "Howrah",
+       "city": "Kolkata",
+       "createdAt": "2026-09-20T19:26:01.605Z",
+       "latitude": 22.5839,
+       "longitude": 88.3425,
+       "name": "Howrah Station",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-20T19:26:01.605Z"
+      }
+     },
+     {
+      "arrivalTime": "07:30",
+      "arrivalTime12h": "07:30 AM",
+      "departureTime": "07:32",
+      "departureTime12h": "07:32 AM",
+      "distanceKm": 0,
+      "isEnd": true,
+      "isStart": false,
+      "sequence": 3,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Test Ghat",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     }
+    ],
+    "submittedAt": "2026-09-22T04:30:00.000Z",
+    "timetable": [
+     {
+      "arrivalTime": "06:00",
+      "arrivalTime12h": "06:00 AM",
+      "departureTime": "06:02",
+      "departureTime12h": "06:02 AM",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": true,
+      "sequence": 1,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Test Bazar",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     },
+     {
+      "arrivalTime": "06:45",
+      "arrivalTime12h": "06:45 AM",
+      "departureTime": "06:45",
+      "departureTime12h": "06:45 AM",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": false,
+      "sequence": 2,
+      "stop": {
+       "area": "Howrah",
+       "city": "Kolkata",
+       "createdAt": "2026-09-20T19:26:01.605Z",
+       "latitude": 22.5839,
+       "longitude": 88.3425,
+       "name": "Howrah Station",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-20T19:26:01.605Z"
+      }
+     },
+     {
+      "arrivalTime": "07:30",
+      "arrivalTime12h": "07:30 AM",
+      "departureTime": "07:32",
+      "departureTime12h": "07:32 AM",
+      "distanceKm": 0,
+      "isEnd": true,
+      "isStart": false,
+      "sequence": 3,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Test Ghat",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     }
+    ],
+    "totalSeats": 0,
+    "type": "NON_AC",
+    "updatedAt": "2026-09-22T04:30:00.000Z"
+   },
+   "message": "Success",
+   "success": true
+  }
+ },
  "alarm on the way back uses the second trip": {
   "status": 201,
   "body": {

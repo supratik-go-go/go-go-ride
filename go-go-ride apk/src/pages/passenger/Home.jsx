@@ -15,7 +15,7 @@ import {
 } from 'lucide-react'
 import { AddViaButton, StopInput, ViaInput } from '../../components/navigation/SearchBar'
 import { Avatar, Badge, Button, Logo, Spinner, useToast } from '../../components/ui'
-import { RecentSearchStrip, firstName, openPicker } from '../../components/passenger'
+import { MorningQuoteModal, RateRideCard, RecentSearchStrip, firstName, openPicker } from '../../components/passenger'
 import { locationService, stopService } from '../../services'
 import { useAuth } from '../../context/AuthContext'
 import { useUnreadCount } from '../../hooks/useUnreadCount'
@@ -373,6 +373,10 @@ export default function Home() {
               )}
             </div>
           </form>
+
+          {/* ---------------- how was your ride? (after a ride the app noted) ---------------- */}
+          <RateRideCard style={{ order: 2 }} />
+          <MorningQuoteModal />
 
           {/* ---------------- quick actions ---------------- */}
           <section className="card px-quick-card" aria-labelledby="px-quick-title" style={{ order: 2 }}>

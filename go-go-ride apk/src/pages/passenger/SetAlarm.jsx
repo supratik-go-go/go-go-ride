@@ -71,7 +71,10 @@ export default function SetAlarm() {
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(null)
 
-  const q = useAsync(() => busService.get(id, date), [id, date])
+  // The trip going the way the passenger searched; picking other stops below doesn't reload it.
+  const tripFrom = params.get('from') || ''
+  const tripTo = params.get('to') || ''
+  const q = useAsync(() => busService.get(id, date, { from: tripFrom, to: tripTo }), [id, date, tripFrom, tripTo])
   const bus = q.data
   const timetable = useMemo(() => bus?.timetable ?? [], [bus])
   const ids = useMemo(() => timetable.map(stopIdOf), [timetable])

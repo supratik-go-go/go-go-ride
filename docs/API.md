@@ -79,7 +79,7 @@ Bus search, bus details, reviews, owner bus listings. Code: `backend-node/src/ro
 | POST | `/buses/:busId/documents` | signed in |
 | POST | `/buses/:busId/exceptions` | signed in |
 | DELETE | `/buses/:busId/exceptions/:exceptionId` | signed in |
-| GET | `/buses/:busId/reviews` | anyone |
+| GET | `/buses/:busId/reviews` | anyone (more if signed in) |
 | POST | `/buses/:busId/reviews` | signed in |
 
 ## network (14)
@@ -114,7 +114,7 @@ Arrival alarms. Code: `backend-node/src/routes/alarms.js`
 | PATCH | `/alarms/:id` | signed in |
 | DELETE | `/alarms/:id` | signed in |
 
-## cars (16)
+## cars (18)
 
 Local Vehicle listings and Running Car shared rides. Code: `backend-node/src/routes/cars.js`
 
@@ -122,10 +122,12 @@ Local Vehicle listings and Running Car shared rides. Code: `backend-node/src/rou
 | --- | --- | --- |
 | GET | `/local-cars` | anyone |
 | GET | `/local-cars/mine/list` | signed in |
-| GET | `/local-cars/:id` | anyone |
+| GET | `/local-cars/:id` | anyone (more if signed in) |
 | POST | `/local-cars` | signed in |
 | PATCH | `/local-cars/:id` | signed in |
 | POST | `/local-cars/:id/photo` | signed in |
+| POST | `/local-cars/:id/photos` | signed in |
+| DELETE | `/local-cars/:id/photos/:photoId` | signed in |
 | DELETE | `/local-cars/:id` | signed in |
 | PATCH | `/local-cars/:id/verify` | signed in |
 | POST | `/local-cars/:id/reviews` | signed in |
@@ -228,3 +230,25 @@ Local police numbers and bus ticket photos from users, admin review. Code: `back
 | GET | `/admin/ticket-photos` | signed in |
 | PATCH | `/admin/ticket-photos/:id` | signed in |
 | DELETE | `/admin/police-numbers/:id` | signed in |
+
+## morningQuotes (5)
+
+The 5 AM morning quote: the next days for the phone to schedule, and the admin list. Code: `backend-node/src/routes/morningQuotes.js`
+
+| Method | Path | Who can call it |
+| --- | --- | --- |
+| GET | `/morning-quotes` | anyone |
+| GET | `/admin/morning-quotes` | signed in |
+| POST | `/admin/morning-quotes` | signed in |
+| PATCH | `/admin/morning-quotes/:id` | signed in |
+| DELETE | `/admin/morning-quotes/:id` | signed in |
+
+## myRides (3)
+
+Rides a passenger took, for "How was your ride?" (ratings come after a ride). Code: `backend-node/src/routes/myRides.js`
+
+| Method | Path | Who can call it |
+| --- | --- | --- |
+| GET | `/my-rides/to-rate` | signed in |
+| POST | `/my-rides` | signed in |
+| POST | `/my-rides/:id/dismiss` | signed in |

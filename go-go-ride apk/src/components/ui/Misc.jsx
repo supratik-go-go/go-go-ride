@@ -149,13 +149,13 @@ export function Pagination({ meta, onChange, noun = 'items' }) {
 }
 
 /** Small key/value block used on detail cards. */
-export function InfoItem({ icon, label, value }) {
+export function InfoItem({ icon, label, value, wrap = false }) {
   return (
     <div className="info-item">
       {icon && <span className="info-item-icon">{icon}</span>}
       <div style={{ minWidth: 0 }}>
         <div className="text-xs text-muted">{label}</div>
-        <div className="fw-600 truncate">{value ?? '-'}</div>
+        <div className={wrap ? 'fw-600' : 'fw-600 truncate'}>{value ?? '-'}</div>
       </div>
     </div>
   )

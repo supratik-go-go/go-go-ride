@@ -10,8 +10,11 @@ export const busService = {
   search: (params) => http.get('/buses/search', params),
   /** Non-admins only ever get APPROVED buses. */
   list: (params) => http.page('/buses', params),
-  /** -> bus + timetable[], journey, availability { isRunning, reason }, exceptions[] */
-  get: (id, date) => http.get(`/buses/${id}`, date ? { date } : undefined),
+  /**
+   * -> bus + timetable[], journey, availability { isRunning, reason }, exceptions[].
+   * With the passenger's stop ids (`trip.from` / `trip.to`) the timetable is the trip going that way.
+   */
+  get: (id, date, trip) => http.get(`/buses/${id}`, date || trip ? { date, from: trip?.from, to: trip?.to } : undefined),
   create: (body) => http.post('/buses', body),
   update: (id, body) => http.patch(`/buses/${id}`, body),
   remove: (id) => http.del(`/buses/${id}`),

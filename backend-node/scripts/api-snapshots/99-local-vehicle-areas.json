@@ -1,0 +1,1050 @@
+{
+ "areas: toto with places and PIN codes (repeats dropped)": {
+  "status": 201,
+  "body": {
+   "data": {
+    "area": "Ghatal Bus Stand",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 T 1234",
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "districts": [],
+    "driverName": "Test Toto",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photoUrl": null,
+    "photos": [],
+    "pinCodes": [
+     "721212",
+     "721211"
+    ],
+    "places": [
+     "Daspur",
+     "Chandrakona Town"
+    ],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "TOTO_AUTO",
+    "verified": false
+   },
+   "message": "Submitted - our team will verify your details",
+   "success": true
+  }
+ },
+ "areas: tourist bus with districts": {
+  "status": 201,
+  "body": {
+   "data": {
+    "area": "Esplanade",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": null,
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "districts": [
+     "Kolkata",
+     "Howrah"
+    ],
+    "driverName": "Test Tours",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photoUrl": null,
+    "photos": [],
+    "pinCodes": [],
+    "places": [],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "TOURIST_BUS",
+    "verified": false
+   },
+   "message": "Submitted - our team will verify your details",
+   "success": true
+  }
+ },
+ "areas: unknown district is refused": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "districts",
+     "message": "'Gotham': Input should be 'Alipurduar', 'Bankura', 'Birbhum', 'Cooch Behar', 'Dakshin Dinajpur', 'Darjeeling', 'Hooghly', 'Howrah', 'Jalpaiguri', 'Jhargram', 'Kalimpong', 'Kolkata', 'Malda', 'Murshidabad', 'Nadia', 'North 24 Parganas', 'Paschim Bardhaman', 'Paschim Medinipur', 'Purba Bardhaman', 'Purba Medinipur', 'Purulia', 'South 24 Parganas' or 'Uttar Dinajpur'"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "areas: PIN starting with 0 is refused": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "pinCodes",
+     "message": "'012345': String should match pattern '^[1-9]\\d{5}$'"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "areas: five-digit PIN is refused": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "pinCodes",
+     "message": "'72121': String should match pattern '^[1-9]\\d{5}$'"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "areas: six PIN codes are refused": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "pinCodes",
+     "message": "List should have at most 5 items"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "areas: eleven places are refused": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "places",
+     "message": "List should have at most 10 items"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "areas: places must be a list": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "places",
+     "message": "Input should be a valid list"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "search: a place the driver serves": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "area": "Ghatal Bus Stand",
+     "availabilityLabel": "06:00 AM - 10:00 PM",
+     "availableFrom": "06:00",
+     "availableTo": "22:00",
+     "carModel": null,
+     "carNumber": "WB 33 T 1234",
+     "createdAt": "2026-09-22T04:30:00.000Z",
+     "districts": [],
+     "driverName": "Test Toto",
+     "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+     "phone": "90********",
+     "photoUrl": null,
+     "photos": [],
+     "pinCodes": [
+      "721212",
+      "721211"
+     ],
+     "places": [
+      "Daspur",
+      "Chandrakona Town"
+     ],
+     "ratingAvg": 0,
+     "ratingCount": 0,
+     "status": "ACTIVE",
+     "updatedAt": "2026-09-22T04:30:00.000Z",
+     "vehicleType": "TOTO_AUTO",
+     "verified": false
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 1,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "search: a district": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "area": "Esplanade",
+     "availabilityLabel": "06:00 AM - 10:00 PM",
+     "availableFrom": "06:00",
+     "availableTo": "22:00",
+     "carModel": null,
+     "carNumber": null,
+     "createdAt": "2026-09-22T04:30:00.000Z",
+     "districts": [
+      "Kolkata",
+      "Howrah"
+     ],
+     "driverName": "Test Tours",
+     "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+     "phone": "90********",
+     "photoUrl": null,
+     "photos": [],
+     "pinCodes": [],
+     "places": [],
+     "ratingAvg": 0,
+     "ratingCount": 0,
+     "status": "ACTIVE",
+     "updatedAt": "2026-09-22T04:30:00.000Z",
+     "vehicleType": "TOURIST_BUS",
+     "verified": false
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 1,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "search: by district": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "area": "Esplanade",
+     "availabilityLabel": "06:00 AM - 10:00 PM",
+     "availableFrom": "06:00",
+     "availableTo": "22:00",
+     "carModel": null,
+     "carNumber": null,
+     "createdAt": "2026-09-22T04:30:00.000Z",
+     "districts": [
+      "Kolkata",
+      "Howrah"
+     ],
+     "driverName": "Test Tours",
+     "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+     "phone": "90********",
+     "photoUrl": null,
+     "photos": [],
+     "pinCodes": [],
+     "places": [],
+     "ratingAvg": 0,
+     "ratingCount": 0,
+     "status": "ACTIVE",
+     "updatedAt": "2026-09-22T04:30:00.000Z",
+     "vehicleType": "TOURIST_BUS",
+     "verified": false
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 1,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "search: a district the bus does not serve": {
+  "status": 200,
+  "body": {
+   "data": [],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 0,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "search: an unknown district": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "district",
+     "message": "Input should be 'Alipurduar', 'Bankura', 'Birbhum', 'Cooch Behar', 'Dakshin Dinajpur', 'Darjeeling', 'Hooghly', 'Howrah', 'Jalpaiguri', 'Jhargram', 'Kalimpong', 'Kolkata', 'Malda', 'Murshidabad', 'Nadia', 'North 24 Parganas', 'Paschim Bardhaman', 'Paschim Medinipur', 'Purba Bardhaman', 'Purba Medinipur', 'Purulia', 'South 24 Parganas' or 'Uttar Dinajpur'"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "search: vehicle number without spaces": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "area": "Ghatal Bus Stand",
+     "availabilityLabel": "06:00 AM - 10:00 PM",
+     "availableFrom": "06:00",
+     "availableTo": "22:00",
+     "carModel": null,
+     "carNumber": "WB 33 T 1234",
+     "createdAt": "2026-09-22T04:30:00.000Z",
+     "districts": [],
+     "driverName": "Test Toto",
+     "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+     "phone": "90********",
+     "photoUrl": null,
+     "photos": [],
+     "pinCodes": [
+      "721212",
+      "721211"
+     ],
+     "places": [
+      "Daspur",
+      "Chandrakona Town"
+     ],
+     "ratingAvg": 0,
+     "ratingCount": 0,
+     "status": "ACTIVE",
+     "updatedAt": "2026-09-22T04:30:00.000Z",
+     "vehicleType": "TOTO_AUTO",
+     "verified": false
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 1,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "search: the second PIN code": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "area": "Ghatal Bus Stand",
+     "availabilityLabel": "06:00 AM - 10:00 PM",
+     "availableFrom": "06:00",
+     "availableTo": "22:00",
+     "carModel": null,
+     "carNumber": "WB 33 T 1234",
+     "createdAt": "2026-09-22T04:30:00.000Z",
+     "districts": [],
+     "driverName": "Test Toto",
+     "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+     "phone": "90********",
+     "photoUrl": null,
+     "photos": [],
+     "pinCodes": [
+      "721212",
+      "721211"
+     ],
+     "places": [
+      "Daspur",
+      "Chandrakona Town"
+     ],
+     "ratingAvg": 0,
+     "ratingCount": 0,
+     "status": "ACTIVE",
+     "updatedAt": "2026-09-22T04:30:00.000Z",
+     "vehicleType": "TOTO_AUTO",
+     "verified": false
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 1,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "search: first digits of a PIN": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "area": "Ghatal Bus Stand",
+     "availabilityLabel": "06:00 AM - 10:00 PM",
+     "availableFrom": "06:00",
+     "availableTo": "22:00",
+     "carModel": null,
+     "carNumber": "WB 33 T 1234",
+     "createdAt": "2026-09-22T04:30:00.000Z",
+     "districts": [],
+     "driverName": "Test Toto",
+     "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+     "phone": "90********",
+     "photoUrl": null,
+     "photos": [],
+     "pinCodes": [
+      "721212",
+      "721211"
+     ],
+     "places": [
+      "Daspur",
+      "Chandrakona Town"
+     ],
+     "ratingAvg": 0,
+     "ratingCount": 0,
+     "status": "ACTIVE",
+     "updatedAt": "2026-09-22T04:30:00.000Z",
+     "vehicleType": "TOTO_AUTO",
+     "verified": false
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 1,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "search: PIN with a space": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "area": "Ghatal Bus Stand",
+     "availabilityLabel": "06:00 AM - 10:00 PM",
+     "availableFrom": "06:00",
+     "availableTo": "22:00",
+     "carModel": null,
+     "carNumber": "WB 33 T 1234",
+     "createdAt": "2026-09-22T04:30:00.000Z",
+     "districts": [],
+     "driverName": "Test Toto",
+     "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+     "phone": "90********",
+     "photoUrl": null,
+     "photos": [],
+     "pinCodes": [
+      "721212",
+      "721211"
+     ],
+     "places": [
+      "Daspur",
+      "Chandrakona Town"
+     ],
+     "ratingAvg": 0,
+     "ratingCount": 0,
+     "status": "ACTIVE",
+     "updatedAt": "2026-09-22T04:30:00.000Z",
+     "vehicleType": "TOTO_AUTO",
+     "verified": false
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 1,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "search: nobody in the PIN, nearby PINs": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "area": "Ghatal Bus Stand",
+     "availabilityLabel": "06:00 AM - 10:00 PM",
+     "availableFrom": "06:00",
+     "availableTo": "22:00",
+     "carModel": null,
+     "carNumber": "WB 33 T 1234",
+     "createdAt": "2026-09-22T04:30:00.000Z",
+     "districts": [],
+     "driverName": "Test Toto",
+     "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+     "phone": "90********",
+     "photoUrl": null,
+     "photos": [],
+     "pinCodes": [
+      "721212",
+      "721211"
+     ],
+     "places": [
+      "Daspur",
+      "Chandrakona Town"
+     ],
+     "ratingAvg": 0,
+     "ratingCount": 0,
+     "status": "ACTIVE",
+     "updatedAt": "2026-09-22T04:30:00.000Z",
+     "vehicleType": "TOTO_AUTO",
+     "verified": false
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "pinNearby": "7212",
+    "total": 1,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "search: nobody in or near the PIN": {
+  "status": 200,
+  "body": {
+   "data": [],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 0,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "search: no digits is no filter": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "area": "Howrah Station",
+     "availabilityLabel": "06:00 AM - 10:00 PM",
+     "availableFrom": "06:00",
+     "availableTo": "22:00",
+     "carModel": "Maruti Dzire",
+     "carNumber": "WB 22 AB 1122",
+     "createdAt": "2026-09-20T19:26:01.647Z",
+     "districts": [],
+     "driverName": "Suman Dey",
+     "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+     "phone": "91********",
+     "photoUrl": null,
+     "photos": [],
+     "pinCodes": [],
+     "places": [],
+     "ratingAvg": 4.8,
+     "ratingCount": 120,
+     "status": "ACTIVE",
+     "updatedAt": "2026-09-22T04:30:00.000Z",
+     "vehicleType": "TOTO_AUTO",
+     "verified": true
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 1,
+    "page": 1,
+    "total": 8,
+    "totalPages": 8
+   },
+   "success": true
+  }
+ },
+ "search: place, type and PIN together": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "area": "Ghatal Bus Stand",
+     "availabilityLabel": "06:00 AM - 10:00 PM",
+     "availableFrom": "06:00",
+     "availableTo": "22:00",
+     "carModel": null,
+     "carNumber": "WB 33 T 1234",
+     "createdAt": "2026-09-22T04:30:00.000Z",
+     "districts": [],
+     "driverName": "Test Toto",
+     "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+     "phone": "90********",
+     "photoUrl": null,
+     "photos": [],
+     "pinCodes": [
+      "721212",
+      "721211"
+     ],
+     "places": [
+      "Daspur",
+      "Chandrakona Town"
+     ],
+     "ratingAvg": 0,
+     "ratingCount": 0,
+     "status": "ACTIVE",
+     "updatedAt": "2026-09-22T04:30:00.000Z",
+     "vehicleType": "TOTO_AUTO",
+     "verified": false
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 1,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "areas: places replaced on edit": {
+  "status": 200,
+  "body": {
+   "data": {
+    "area": "Ghatal Bus Stand",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 T 1234",
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "districts": [],
+    "driverName": "Test Toto",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photoUrl": null,
+    "photos": [],
+    "pinCodes": [
+     "721212",
+     "721211"
+    ],
+    "places": [
+     "Ghatal Hospital More"
+    ],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "TOTO_AUTO",
+    "verified": false
+   },
+   "message": "Local car updated",
+   "success": true
+  }
+ },
+ "areas: PIN codes cleared on edit": {
+  "status": 200,
+  "body": {
+   "data": {
+    "area": "Ghatal Bus Stand",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 T 1234",
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "districts": [],
+    "driverName": "Test Toto",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photoUrl": null,
+    "photos": [],
+    "pinCodes": [],
+    "places": [
+     "Ghatal Hospital More"
+    ],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "TOTO_AUTO",
+    "verified": false
+   },
+   "message": "Local car updated",
+   "success": true
+  }
+ },
+ "areas: gone from PIN search after the edit": {
+  "status": 200,
+  "body": {
+   "data": [],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 0,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "areas: a bad district on edit": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "districts",
+     "message": "'Nowhere': Input should be 'Alipurduar', 'Bankura', 'Birbhum', 'Cooch Behar', 'Dakshin Dinajpur', 'Darjeeling', 'Hooghly', 'Howrah', 'Jalpaiguri', 'Jhargram', 'Kalimpong', 'Kolkata', 'Malda', 'Murshidabad', 'Nadia', 'North 24 Parganas', 'Paschim Bardhaman', 'Paschim Medinipur', 'Purba Bardhaman', 'Purba Medinipur', 'Purulia', 'South 24 Parganas' or 'Uttar Dinajpur'"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "areas: an older listing has none": {
+  "status": 200,
+  "body": {
+   "data": {
+    "area": "Howrah Station",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": "Maruti Dzire",
+    "carNumber": "WB 22 AB 1122",
+    "createdAt": "2026-09-20T19:26:01.647Z",
+    "districts": [],
+    "driverName": "Suman Dey",
+    "id": "cmua7ihf3003h3t4alvckh8n5",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "91********",
+    "photoUrl": null,
+    "photos": [],
+    "pinCodes": [],
+    "places": [],
+    "ratingAvg": 4.8,
+    "ratingCount": 120,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "TOTO_AUTO",
+    "verified": true
+   },
+   "message": "Success",
+   "success": true
+  }
+ },
+ "photos: not a photo": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "message": "Only JPG, PNG or WEBP photos are allowed",
+   "success": false
+  }
+ },
+ "photos: someone else is refused": {
+  "status": 403,
+  "body": {
+   "code": "FORBIDDEN",
+   "message": "You do not have permission to perform this action",
+   "success": false
+  }
+ },
+ "photos: no file": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "file",
+     "message": "Field required"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "photos: first": {
+  "status": 201,
+  "body": {
+   "data": {
+    "area": "Ghatal Bus Stand",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 T 1234",
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "districts": [],
+    "driverName": "Test Toto",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photos": [
+     {}
+    ],
+    "pinCodes": [],
+    "places": [
+     "Ghatal Hospital More"
+    ],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "TOTO_AUTO",
+    "verified": false
+   },
+   "message": "Photo added",
+   "success": true
+  }
+ },
+ "photos: second": {
+  "status": 201,
+  "body": {
+   "data": {
+    "area": "Ghatal Bus Stand",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 T 1234",
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "districts": [],
+    "driverName": "Test Toto",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photos": [
+     {},
+     {}
+    ],
+    "pinCodes": [],
+    "places": [
+     "Ghatal Hospital More"
+    ],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "TOTO_AUTO",
+    "verified": false
+   },
+   "message": "Photo added",
+   "success": true
+  }
+ },
+ "photos: third": {
+  "status": 201,
+  "body": {
+   "data": {
+    "area": "Ghatal Bus Stand",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 T 1234",
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "districts": [],
+    "driverName": "Test Toto",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photos": [
+     {},
+     {},
+     {}
+    ],
+    "pinCodes": [],
+    "places": [
+     "Ghatal Hospital More"
+    ],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "TOTO_AUTO",
+    "verified": false
+   },
+   "message": "Photo added",
+   "success": true
+  }
+ },
+ "photos: fourth": {
+  "status": 201,
+  "body": {
+   "data": {
+    "area": "Ghatal Bus Stand",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 T 1234",
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "districts": [],
+    "driverName": "Test Toto",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photos": [
+     {},
+     {},
+     {},
+     {}
+    ],
+    "pinCodes": [],
+    "places": [
+     "Ghatal Hospital More"
+    ],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "TOTO_AUTO",
+    "verified": false
+   },
+   "message": "Photo added",
+   "success": true
+  }
+ },
+ "photos: a fifth is refused": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "message": "A vehicle can have up to 4 photos. Remove one first.",
+   "success": false
+  }
+ },
+ "photos: remove the first": {
+  "status": 200,
+  "body": {
+   "data": {
+    "area": "Ghatal Bus Stand",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 T 1234",
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "districts": [],
+    "driverName": "Test Toto",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photos": [
+     {},
+     {},
+     {}
+    ],
+    "pinCodes": [],
+    "places": [
+     "Ghatal Hospital More"
+    ],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "TOTO_AUTO",
+    "verified": false
+   },
+   "message": "Photo removed",
+   "success": true
+  }
+ },
+ "photos: remove one already gone": {
+  "status": 404,
+  "body": {
+   "code": "NOT_FOUND",
+   "message": "Photo not found",
+   "success": false
+  }
+ },
+ "photos: an older app replaces the first": {
+  "status": 200,
+  "body": {
+   "data": {
+    "area": "Ghatal Bus Stand",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 T 1234",
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "districts": [],
+    "driverName": "Test Toto",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photos": [
+     {},
+     {},
+     {}
+    ],
+    "pinCodes": [],
+    "places": [
+     "Ghatal Hospital More"
+    ],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "TOTO_AUTO",
+    "verified": false
+   },
+   "message": "Photo updated",
+   "success": true
+  }
+ },
+ "photos: on the details page": {
+  "status": 200,
+  "body": {
+   "data": {
+    "area": "Ghatal Bus Stand",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 T 1234",
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "districts": [],
+    "driverName": "Test Toto",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photos": [
+     {},
+     {},
+     {}
+    ],
+    "pinCodes": [],
+    "places": [
+     "Ghatal Hospital More"
+    ],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "reviews": [],
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "TOTO_AUTO",
+    "verified": false
+   },
+   "message": "Success",
+   "success": true
+  }
+ },
+ "photos: the vehicle removed with its photos": {
+  "status": 200,
+  "body": {
+   "data": null,
+   "message": "Local car removed",
+   "success": true
+  }
+ }
+}

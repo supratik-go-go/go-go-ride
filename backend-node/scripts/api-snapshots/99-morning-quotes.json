@@ -1,0 +1,536 @@
+{
+ "quotes: the next 3 days": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "author": null,
+     "date": "2026-09-22",
+     "id": "mqseed020",
+     "kind": "BENGALI",
+     "text": "যেখানেই যান, ভালোবাসা সঙ্গে নিয়ে যান। শুভ সকাল!",
+     "title": "সুপ্রভাত ☀️"
+    },
+    {
+     "author": null,
+     "date": "2026-09-23",
+     "id": "mqseed040",
+     "kind": "ENGLISH",
+     "text": "Drink some water, take a deep breath, and enjoy the ride today.",
+     "title": "Good morning ☀️"
+    },
+    {
+     "author": null,
+     "date": "2026-09-24",
+     "id": "mqseed001",
+     "kind": "BENGALI",
+     "text": "নতুন সকাল, নতুন আশা। আজকের দিনটা হোক আপনার মনের মতো।",
+     "title": "সুপ্রভাত ☀️"
+    }
+   ],
+   "message": "Success",
+   "success": true
+  }
+ },
+ "quotes: 14 days by default": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "author": null,
+     "date": "2026-09-22",
+     "id": "mqseed020",
+     "kind": "BENGALI",
+     "text": "যেখানেই যান, ভালোবাসা সঙ্গে নিয়ে যান। শুভ সকাল!",
+     "title": "সুপ্রভাত ☀️"
+    },
+    {
+     "author": null,
+     "date": "2026-09-23",
+     "id": "mqseed040",
+     "kind": "ENGLISH",
+     "text": "Drink some water, take a deep breath, and enjoy the ride today.",
+     "title": "Good morning ☀️"
+    },
+    {
+     "author": null,
+     "date": "2026-09-24",
+     "id": "mqseed001",
+     "kind": "BENGALI",
+     "text": "নতুন সকাল, নতুন আশা। আজকের দিনটা হোক আপনার মনের মতো।",
+     "title": "সুপ্রভাত ☀️"
+    },
+    {
+     "author": "Swami Vivekananda",
+     "date": "2026-09-25",
+     "id": "mqseed021",
+     "kind": "ENGLISH",
+     "text": "Arise, awake, and stop not till the goal is reached.",
+     "title": "Good morning ☀️"
+    },
+    {
+     "author": null,
+     "date": "2026-09-26",
+     "id": "mqseed002",
+     "kind": "BENGALI",
+     "text": "যাত্রা যত লম্বাই হোক, প্রথম পা-টাই সবচেয়ে জরুরি। শুভ সকাল!",
+     "title": "সুপ্রভাত ☀️"
+    },
+    {
+     "author": "Rabindranath Tagore",
+     "date": "2026-09-27",
+     "id": "mqseed022",
+     "kind": "ENGLISH",
+     "text": "Faith is the bird that feels the light and sings when the dawn is still dark.",
+     "title": "Good morning ☀️"
+    },
+    {
+     "author": null,
+     "date": "2026-09-28",
+     "id": "mqseed003",
+     "kind": "BENGALI",
+     "text": "হাসিমুখে দিন শুরু করুন, পথ নিজেই সহজ হয়ে যাবে।",
+     "title": "সুপ্রভাত ☀️"
+    },
+    {
+     "author": null,
+     "date": "2026-09-29",
+     "id": "mqseed023",
+     "kind": "ENGLISH",
+     "text": "Every journey begins with a single step. Take yours today. Good morning!",
+     "title": "Good morning ☀️"
+    },
+    {
+     "author": null,
+     "date": "2026-09-30",
+     "id": "mqseed004",
+     "kind": "BENGALI",
+     "text": "পরিশ্রমের কোনো বিকল্প নেই। আজও এগিয়ে চলুন নিজের লক্ষ্যের দিকে।",
+     "title": "সুপ্রভাত ☀️"
+    },
+    {
+     "author": null,
+     "date": "2026-10-01",
+     "id": "mqseed024",
+     "kind": "ENGLISH",
+     "text": "Start your day with a smile. The road feels shorter that way.",
+     "title": "Good morning ☀️"
+    },
+    {
+     "author": null,
+     "date": "2026-10-02",
+     "id": "mqseed048",
+     "kind": "FESTIVAL",
+     "text": "গান্ধী জয়ন্তীতে বাপুজিকে শ্রদ্ধা। সত্য আর অহিংসার পথে চলি।",
+     "title": "গান্ধী জয়ন্তী 🙏"
+    },
+    {
+     "author": "Rabindranath Tagore",
+     "date": "2026-10-03",
+     "id": "mqseed025",
+     "kind": "ENGLISH",
+     "text": "Let your life lightly dance on the edges of Time like dew on the tip of a leaf.",
+     "title": "Good morning ☀️"
+    },
+    {
+     "author": null,
+     "date": "2026-10-04",
+     "id": "mqseed006",
+     "kind": "BENGALI",
+     "text": "ছোট ছোট ভালো কাজই বড় পরিবর্তন আনে। আজ অন্তত একটা ভালো কাজ করুন।",
+     "title": "সুপ্রভাত ☀️"
+    },
+    {
+     "author": null,
+     "date": "2026-10-05",
+     "id": "mqseed026",
+     "kind": "ENGLISH",
+     "text": "Small steps every day lead to big changes.",
+     "title": "Good morning ☀️"
+    }
+   ],
+   "message": "Success",
+   "success": true
+  }
+ },
+ "quotes: at most 31 days": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "days",
+     "message": "Input should be less than or equal to 31"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "admin: festivals by date in the year": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "active": true,
+     "author": null,
+     "createdAt": "2026-12-10T18:30:00.041Z",
+     "everyYear": true,
+     "id": "mqseed041",
+     "kind": "FESTIVAL",
+     "showOn": "2026-01-01",
+     "text": "নতুন বছর ভালো কাটুক, সব স্বপ্ন সত্যি হোক। Happy New Year from GO-GO Ride!",
+     "title": "Happy New Year 🎉",
+     "updatedAt": "2026-12-10T18:30:00.041Z"
+    },
+    {
+     "active": true,
+     "author": null,
+     "createdAt": "2026-12-10T18:30:00.042Z",
+     "everyYear": true,
+     "id": "mqseed042",
+     "kind": "FESTIVAL",
+     "showOn": "2026-01-12",
+     "text": "স্বামী বিবেকানন্দের জন্মদিনে প্রণাম। জাতীয় যুব দিবসের শুভেচ্ছা!",
+     "title": "জাতীয় যুব দিবস 🙏",
+     "updatedAt": "2026-12-10T18:30:00.042Z"
+    },
+    {
+     "active": true,
+     "author": null,
+     "createdAt": "2026-12-10T18:30:00.043Z",
+     "everyYear": true,
+     "id": "mqseed043",
+     "kind": "FESTIVAL",
+     "showOn": "2026-01-23",
+     "text": "নেতাজি সুভাষচন্দ্র বসুর জন্মজয়ন্তীতে শ্রদ্ধা জানাই। জয় হিন্দ!",
+     "title": "নেতাজি জয়ন্তী 🇮🇳",
+     "updatedAt": "2026-12-10T18:30:00.043Z"
+    },
+    {
+     "active": true,
+     "author": null,
+     "createdAt": "2026-12-10T18:30:00.044Z",
+     "everyYear": true,
+     "id": "mqseed044",
+     "kind": "FESTIVAL",
+     "showOn": "2026-01-26",
+     "text": "সাধারণতন্ত্র দিবসের শুভেচ্ছা! Happy Republic Day.",
+     "title": "Happy Republic Day 🇮🇳",
+     "updatedAt": "2026-12-10T18:30:00.044Z"
+    },
+    {
+     "active": true,
+     "author": null,
+     "createdAt": "2026-12-10T18:30:00.045Z",
+     "everyYear": true,
+     "id": "mqseed045",
+     "kind": "FESTIVAL",
+     "showOn": "2026-02-21",
+     "text": "আমার ভাষা, আমার গর্ব। আন্তর্জাতিক মাতৃভাষা দিবসের শুভেচ্ছা।",
+     "title": "ভাষা দিবস 💐",
+     "updatedAt": "2026-12-10T18:30:00.045Z"
+    },
+    {
+     "active": true,
+     "author": null,
+     "createdAt": "2026-12-10T18:30:00.046Z",
+     "everyYear": true,
+     "id": "mqseed046",
+     "kind": "FESTIVAL",
+     "showOn": "2026-08-15",
+     "text": "স্বাধীনতা দিবসের শুভেচ্ছা! Happy Independence Day.",
+     "title": "Happy Independence Day 🇮🇳",
+     "updatedAt": "2026-12-10T18:30:00.046Z"
+    },
+    {
+     "active": true,
+     "author": null,
+     "createdAt": "2026-12-10T18:30:00.047Z",
+     "everyYear": true,
+     "id": "mqseed047",
+     "kind": "FESTIVAL",
+     "showOn": "2026-09-05",
+     "text": "শিক্ষক দিবসে সকল শিক্ষককে প্রণাম। Happy Teachers' Day!",
+     "title": "শিক্ষক দিবস 🙏",
+     "updatedAt": "2026-12-10T18:30:00.047Z"
+    },
+    {
+     "active": true,
+     "author": null,
+     "createdAt": "2026-12-10T18:30:00.048Z",
+     "everyYear": true,
+     "id": "mqseed048",
+     "kind": "FESTIVAL",
+     "showOn": "2026-10-02",
+     "text": "গান্ধী জয়ন্তীতে বাপুজিকে শ্রদ্ধা। সত্য আর অহিংসার পথে চলি।",
+     "title": "গান্ধী জয়ন্তী 🙏",
+     "updatedAt": "2026-12-10T18:30:00.048Z"
+    },
+    {
+     "active": true,
+     "author": null,
+     "createdAt": "2026-12-10T18:30:00.049Z",
+     "everyYear": true,
+     "id": "mqseed049",
+     "kind": "FESTIVAL",
+     "showOn": "2026-11-14",
+     "text": "শিশু দিবসের শুভেচ্ছা! Every child is a star. Happy Children's Day.",
+     "title": "শিশু দিবস 🎈",
+     "updatedAt": "2026-12-10T18:30:00.049Z"
+    },
+    {
+     "active": true,
+     "author": null,
+     "createdAt": "2026-12-10T18:30:00.050Z",
+     "everyYear": true,
+     "id": "mqseed050",
+     "kind": "FESTIVAL",
+     "showOn": "2026-12-25",
+     "text": "বড়দিনের শুভেচ্ছা! Merry Christmas from GO-GO Ride.",
+     "title": "Merry Christmas 🎄",
+     "updatedAt": "2026-12-10T18:30:00.050Z"
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 10,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "admin: not for passengers": {
+  "status": 403,
+  "body": {
+   "code": "FORBIDDEN",
+   "message": "You do not have permission to perform this action",
+   "success": false
+  }
+ },
+ "admin: a festival needs its date": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "body",
+     "message": "Value error, Pick the festival's date"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "admin: not a real date": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "body",
+     "message": "Value error, Pick a real date"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "admin: every year needs a date": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "body",
+     "message": "Value error, Pick the date that repeats every year"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "admin: text too short": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "text",
+     "message": "String should have at least 3 characters"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "admin: add a festival for tomorrow": {
+  "status": 201,
+  "body": {
+   "data": {
+    "active": true,
+    "author": null,
+    "everyYear": false,
+    "kind": "FESTIVAL",
+    "showOn": "2026-09-23",
+    "text": "শুভ বিজয়ার প্রীতি ও শুভেচ্ছা।",
+    "title": "Shubho Bijoya 🙏"
+   },
+   "message": "Quote added",
+   "success": true
+  }
+ },
+ "admin: add a quote that repeats every year": {
+  "status": 201,
+  "body": {
+   "data": {
+    "active": true,
+    "author": null,
+    "everyYear": true,
+    "kind": "ENGLISH",
+    "showOn": "2025-09-24",
+    "text": "Mahalaya morning: the Pujas are coming!",
+    "title": "Mahalaya"
+   },
+   "message": "Quote added",
+   "success": true
+  }
+ },
+ "quotes: the festival and the yearly day win": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "author": null,
+     "date": "2026-09-22",
+     "kind": "BENGALI",
+     "text": "যেখানেই যান, ভালোবাসা সঙ্গে নিয়ে যান। শুভ সকাল!",
+     "title": "সুপ্রভাত ☀️"
+    },
+    {
+     "author": null,
+     "date": "2026-09-23",
+     "kind": "FESTIVAL",
+     "text": "শুভ বিজয়ার প্রীতি ও শুভেচ্ছা।",
+     "title": "Shubho Bijoya 🙏"
+    },
+    {
+     "author": null,
+     "date": "2026-09-24",
+     "kind": "ENGLISH",
+     "text": "Mahalaya morning: the Pujas are coming!",
+     "title": "Mahalaya"
+    }
+   ],
+   "message": "Success",
+   "success": true
+  }
+ },
+ "admin: a festival keeps its date": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "message": "Pick the festival's date",
+   "success": false
+  }
+ },
+ "admin: turn the festival off": {
+  "status": 200,
+  "body": {
+   "data": {
+    "active": false,
+    "author": null,
+    "everyYear": false,
+    "kind": "FESTIVAL",
+    "showOn": "2026-09-23",
+    "text": "শুভ বিজয়ার প্রীতি ও শুভেচ্ছা।",
+    "title": "Shubho Bijoya 🙏"
+   },
+   "message": "Saved",
+   "success": true
+  }
+ },
+ "admin: no longer every year": {
+  "status": 200,
+  "body": {
+   "data": {
+    "active": true,
+    "author": null,
+    "everyYear": false,
+    "kind": "ENGLISH",
+    "showOn": "2025-09-24",
+    "text": "Mahalaya morning: the Pujas are coming!",
+    "title": "Mahalaya"
+   },
+   "message": "Saved",
+   "success": true
+  }
+ },
+ "quotes: an inactive or past quote is skipped": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "author": null,
+     "date": "2026-09-22",
+     "id": "mqseed020",
+     "kind": "BENGALI",
+     "text": "যেখানেই যান, ভালোবাসা সঙ্গে নিয়ে যান। শুভ সকাল!",
+     "title": "সুপ্রভাত ☀️"
+    },
+    {
+     "author": null,
+     "date": "2026-09-23",
+     "id": "mqseed040",
+     "kind": "ENGLISH",
+     "text": "Drink some water, take a deep breath, and enjoy the ride today.",
+     "title": "Good morning ☀️"
+    },
+    {
+     "author": null,
+     "date": "2026-09-24",
+     "id": "mqseed001",
+     "kind": "BENGALI",
+     "text": "নতুন সকাল, নতুন আশা। আজকের দিনটা হোক আপনার মনের মতো।",
+     "title": "সুপ্রভাত ☀️"
+    }
+   ],
+   "message": "Success",
+   "success": true
+  }
+ },
+ "admin: unknown quote": {
+  "status": 404,
+  "body": {
+   "code": "NOT_FOUND",
+   "message": "Quote not found",
+   "success": false
+  }
+ },
+ "admin: delete": {
+  "status": 200,
+  "body": {
+   "data": null,
+   "message": "Deleted",
+   "success": true
+  }
+ },
+ "admin: delete again": {
+  "status": 404,
+  "body": {
+   "code": "NOT_FOUND",
+   "message": "Quote not found",
+   "success": false
+  }
+ },
+ "admin: delete as a passenger": {
+  "status": 403,
+  "body": {
+   "code": "FORBIDDEN",
+   "message": "You do not have permission to perform this action",
+   "success": false
+  }
+ }
+}

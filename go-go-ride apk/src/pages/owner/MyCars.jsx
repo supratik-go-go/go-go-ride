@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import {
   BadgeCheck,
   Camera,
@@ -31,6 +32,7 @@ import {
   useToast,
 } from '../../components/ui'
 import { CarFormModal } from '../../components/owner/CarFormModal'
+import { LOCAL_VEHICLE_TYPES } from '../../components/passenger'
 import { IMAGE_ACCEPT, cleanMessage, validateUpload } from '../../components/owner/ownerUtils'
 import { formatPhone, label } from '../../utils/format'
 import './owner.css'
@@ -56,13 +58,24 @@ export default function MyCars() {
   const { isDriver } = useAuth()
   const toast = useToast()
   const q = useAsync(() => localCarService.mine(), [])
-  const [formFor, setFormFor] = useState(null) // null | 'new' | car
+  // Local Vehicle's "Book my TOTO / CAR / TOURIST BUS" comes here with ?add=TYPE: the form opens
+  // with that type picked.
+  const [params, setParams] = useSearchParams()
+  const asked = params.get('add')
+  const askedType = LOCAL_VEHICLE_TYPES.some((t) => t.value === asked) ? asked : null
+  const [formFor, setFormFor] = useState(() => (askedType ? 'new' : null)) // null | 'new' | car
+  const [newType] = useState(askedType)
   const [deleting, setDeleting] = useState(null)
   const [photoBusy, setPhotoBusy] = useState(null)
   const photoInput = useRef(null)
   const photoTarget = useRef(null)
 
   const cars = q.data || []
+
+  // Once open, drop ?add= so closing the form and coming back doesn't open it again.
+  useEffect(() => {
+    if (asked) setParams({}, { replace: true })
+  }, [asked, setParams])
 
   const upsert = (saved, { created }) => {
     q.setData((list) => {
@@ -231,7 +244,7 @@ export default function MyCars() {
 
       <input ref={photoInput} type="file" accept={IMAGE_ACCEPT} className="own-sr-only" onChange={onPhoto} tabIndex={-1} aria-hidden="true" />
 
-      <CarFormModal open={Boolean(formFor)} car={formFor === 'new' ? null : formFor} onClose={() => setFormFor(null)} onSaved={upsert} />
+      <CarFormModal open={Boolean(formFor)} car={formFor === 'new' ? null : formFor} vehicleType={newType} onClose={() => setFormFor(null)} onSaved={upsert} />
       <ConfirmDialog
         open={Boolean(deleting)}
         onClose={() => setDeleting(null)}

@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext'
 import { alarmService } from '../services/alarmService'
 import { appliedTheme, BAR_COLORS, onThemeChange } from '../utils/theme'
 import { alarmNotifications } from './alarmNotifications'
+import { morningQuotes } from './morningQuotes'
 import { isNativeApp } from './platform'
 
 // Screens where the hardware back button should leave the app rather than
@@ -19,6 +20,7 @@ const ROOT_SCREENS = new Set(['/', '/home', '/admin'])
  * - status bar colour to match the theme, hide the splash screen once React has painted
  * - signed-in users skip the welcome screen
  * - keep phone alarm reminders in sync with the account; tapping one opens My Alarms
+ * - schedule the 5 AM morning quotes (asks for notifications once, on reaching Home)
  */
 export function NativeBridge() {
   const navigate = useNavigate()
@@ -27,6 +29,7 @@ export function NativeBridge() {
   const pathRef = useRef(location.pathname)
   pathRef.current = location.pathname
   const synced = useRef(false)
+  const quoteAsked = useRef(false)
 
   useEffect(() => {
     if (!isNativeApp()) return undefined
@@ -42,8 +45,13 @@ export function NativeBridge() {
       else window.history.back()
     })
     const offTap = alarmNotifications.onTap((to) => navigate(to))
+    // Back from the background on a new day: top up the morning quotes.
+    const resume = CapApp.addListener('appStateChange', ({ isActive }) => {
+      if (isActive) morningQuotes.sync().catch(() => {})
+    })
     return () => {
       back.then((h) => h.remove()).catch(() => {})
+      resume.then((h) => h.remove()).catch(() => {})
       offTap()
       offTheme()
     }
@@ -55,6 +63,12 @@ export function NativeBridge() {
     // The app opens on the welcome screen; returning users go straight in.
     if (isAuthenticated && pathRef.current === '/') navigate('/home', { replace: true })
   }, [ready, isAuthenticated, navigate])
+
+  useEffect(() => {
+    if (!isNativeApp() || !ready || quoteAsked.current || location.pathname !== '/home') return
+    quoteAsked.current = true
+    morningQuotes.sync({ ask: true }).catch(() => {})
+  }, [ready, location.pathname])
 
   useEffect(() => {
     if (!isNativeApp() || !ready) return

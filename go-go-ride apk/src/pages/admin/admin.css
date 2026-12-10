@@ -126,3 +126,12 @@
   .adm-profile-body { grid-template-columns: minmax(0, 1fr); }
 }
 .adm-route-stops { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+
+/* ---------------------------------------------------------------- morning quotes */
+.adm-mq-head { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: var(--fs-md); color: var(--primary); }
+.adm-mq-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.adm-mq-list li { display: flex; gap: 12px; font-size: var(--fs-sm); line-height: 1.45; }
+.adm-mq-date { flex: 0 0 92px; color: var(--muted); font-weight: 600; }
+.adm-mq-text { min-width: 0; color: var(--text); }
+.adm-mq-text em { color: var(--muted); }
+.adm-mq-quote { white-space: normal; line-height: 1.45; }

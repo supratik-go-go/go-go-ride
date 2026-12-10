@@ -19,6 +19,8 @@ import admin from './routes/admin.js'
 import contributions from './routes/contributions.js'
 import games from './routes/games.js'
 import community from './routes/community.js'
+import myRides from './routes/myRides.js'
+import morningQuotes from './routes/morningQuotes.js'
 
 export const app = express()
 
@@ -56,7 +58,7 @@ const limited = (windowMs, limit) =>
 app.use(['/api/auth/login', '/api/auth/register', '/api/auth/otp', '/api/auth/password', '/api/auth/phone-check/start', '/api/auth/google'], limited(15 * 60 * 1000, 20))
 app.use('/api/games/pingball/score', limited(60 * 1000, 30))
 const uploadLimit = limited(60 * 60 * 1000, 30)
-app.use(['/api/users/me/avatar', '/api/local-cars/:id/photo', '/api/buses/:busId/documents', '/api/ticket-photos'], (req, res, next) =>
+app.use(['/api/users/me/avatar', '/api/local-cars/:id/photo', '/api/local-cars/:id/photos', '/api/buses/:busId/documents', '/api/ticket-photos'], (req, res, next) =>
   req.method === 'POST' ? uploadLimit(req, res, next) : next(),
 )
 app.use('/api', limited(60 * 1000, 300))
@@ -89,7 +91,7 @@ app.get(config.apiPrefix, (req, res) =>
   res.json({ name: 'GO-GO Ride API', tagline: 'Smart local transport for West Bengal', version: '1.0.0' }),
 )
 
-for (const router of [platform, auth, profile, buses, network, alarms, cars, bookings, messaging, admin, contributions, games, community]) {
+for (const router of [platform, auth, profile, buses, network, alarms, cars, bookings, messaging, admin, contributions, games, community, myRides, morningQuotes]) {
   app.use(config.apiPrefix, router)
 }
 

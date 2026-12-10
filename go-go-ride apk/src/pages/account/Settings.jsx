@@ -1,7 +1,7 @@
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
-import { PhoneAlarmsCard, ServerCard, serverSettingsNeeded } from '../../native/AppSettings'
+import { MorningQuoteCard, PhoneAlarmsCard, ServerCard, serverSettingsNeeded } from '../../native/AppSettings'
 import { isNativeApp } from '../../native/platform'
 import { formatPhone } from '../../utils/format'
 import { AccountPage } from './accountShared'
@@ -36,8 +36,15 @@ function settingsItems({ isAdmin, user }) {
       path: 'notifications',
       emoji: '🔔',
       title: 'Notifications',
-      hint: native ? 'Bus reminders on this phone' : 'Pop-up alerts in this browser',
-      screen: native ? <PhoneAlarmsCard /> : <NotificationsCard />,
+      hint: native ? 'Bus reminders and the 5 AM morning quote' : 'Pop-up alerts in this browser',
+      screen: native ? (
+        <>
+          <PhoneAlarmsCard />
+          <MorningQuoteCard />
+        </>
+      ) : (
+        <NotificationsCard />
+      ),
     },
     { path: 'activity', emoji: '🛡️', title: 'Sign-in History', hint: 'Recent sign-ins to your account', screen: <ActivityCard /> },
     { path: 'updates', emoji: '📱', title: 'Check for Updates', hint: `You have version ${APP_VERSION}`, screen: <UpdatesCard /> },

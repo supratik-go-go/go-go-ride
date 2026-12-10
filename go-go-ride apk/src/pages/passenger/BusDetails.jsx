@@ -28,10 +28,12 @@ import {
   shareLink,
   timelineFromTimetable,
   useRequireLogin,
+  withBusPosition,
 } from '../../components/passenger'
-import { busService } from '../../services'
+import { busService, trackingService } from '../../services'
 import { assetUrl } from '../../api/client'
 import { useAsync } from '../../hooks/useAsync'
+import { useNow } from '../../hooks/useInterval'
 import { useAuth } from '../../context/AuthContext'
 import { LABELS, busBadge, formatContact, formatDate, formatDateLong, label, relativeDayLabel, splitDays, to12h, todayISO } from '../../utils/format'
 import busSideImg from '../../assets/brand/bus-side.jpg'
@@ -59,8 +61,10 @@ export default function BusDetails() {
   const fromId = params.get('from') || ''
   const toId = params.get('to') || ''
 
-  const q = useAsync(() => busService.get(id, date), [id, date])
+  const q = useAsync(() => busService.get(id, date, { from: fromId, to: toId }), [id, date, fromId, toId])
   const bus = q.data
+  // Moves the "where is the bus" marks along while the page is open.
+  const now = useNow(30_000)
 
   const trip = useMemo(() => {
     const p = new URLSearchParams({ date })
@@ -111,13 +115,15 @@ export default function BusDetails() {
   }
 
   const timetable = bus.timetable ?? []
-  const items = timelineFromTimetable(timetable, fromId, toId)
   const first = timetable[0]
   const last = timetable[timetable.length - 1]
   const boarding = timetable.find((t) => (t.stop?.id ?? t.stopId) === fromId)
   const dropping = timetable.find((t) => (t.stop?.id ?? t.stopId) === toId)
   const availability = bus.availability ?? { isRunning: true }
   const running = availability.isRunning !== false
+  // Where the bus should be now, from the timetable (no GPS); only for today's date.
+  const live = date === todayISO() ? trackingService.estimate(bus, { now, isRunning: running }) : null
+  const items = withBusPosition(timelineFromTimetable(timetable, fromId, toId), live)
   const days = splitDays(bus.serviceDays)
   const daily = ALL_DAYS.every((d) => days.includes(d))
   const upcoming = (bus.exceptions ?? []).filter((e) => String(e.date).slice(0, 10) >= todayISO())
@@ -244,6 +250,7 @@ export default function BusDetails() {
                 </span>
               </div>
             )}
+            {live && <BusNow est={live} />}
             {items.length ? (
               <RouteTimeline items={items} label={`Stops for ${busBadge(bus)}`} />
             ) : (
@@ -345,6 +352,31 @@ export default function BusDetails() {
   )
 }
 
+/** One line over the stops: green while the bus is on the road, red when it isn't (owner, 2026-12-10). */
+function BusNow({ est }) {
+  if (est.status === 'NO_DATA') return null
+  const onRoad = est.status === 'AT_STOP' || est.status === 'MOVING'
+  const next = est.nextIndex != null ? est.stops[est.nextIndex] : null
+  const title = onRoad
+    ? 'Bus is on the road now'
+    : est.status === 'NOT_STARTED'
+      ? 'Not started yet'
+      : est.status === 'COMPLETED'
+        ? "Today's trip has finished"
+        : 'Not running today'
+  let sub = est.status === 'NOT_RUNNING' ? '' : est.label
+  if (est.status === 'MOVING' && next && est.minutesToNext != null) sub += ` · ${next.name} in ${est.minutesToNext} min`
+  return (
+    <div className={`px-busnow ${onRoad ? 'is-on' : 'is-off'}`} role="status">
+      <span className="px-busnow-dot" aria-hidden="true" />
+      <div style={{ minWidth: 0 }}>
+        <div className="fw-600">{title}</div>
+        <div className="text-xs">{sub ? `${sub} · ` : ''}Estimated from the timetable</div>
+      </div>
+    </div>
+  )
+}
+
 function ReviewsModal({ open, onClose, bus, onRated }) {
   const { user } = useAuth()
   const toast = useToast()
@@ -367,8 +399,10 @@ function ReviewsModal({ open, onClose, bus, onRated }) {
     if (open) load(1)
   }, [open, load])
 
-  const mine = user ? state.items.find((r) => r.user?.id === user.id) : null
   const meta = state.meta
+  const mine = meta?.myReview ?? (user ? state.items.find((r) => r.user?.id === user.id) : null)
+  // Ratings come after a ride: an alarm or Track Live for this bus (the server says when).
+  const canRate = !user || Boolean(mine) || Boolean(meta?.canRate)
   const hasMore = meta && meta.page < meta.totalPages
 
   const submit = async (rating, comment) => {
@@ -393,19 +427,27 @@ function ReviewsModal({ open, onClose, bus, onRated }) {
             <span className="text-sm text-muted">Based on {bus.ratingCount || 0} ratings</span>
           </div>
         </div>
-        <ReviewForm
-          key={mine?.id || 'new'}
-          initialRating={mine?.rating || 0}
-          initialComment={mine?.comment || ''}
-          isUpdate={Boolean(mine)}
-          title="Rate this bus"
-          onSubmit={submit}
-        />
+        {canRate ? (
+          <ReviewForm
+            key={mine?.id || 'new'}
+            initialRating={mine?.rating || 0}
+            initialComment={mine?.comment || ''}
+            isUpdate={Boolean(mine)}
+            title="Rate this bus"
+            onSubmit={submit}
+          />
+        ) : (
+          meta && (
+            <div className="soft-panel text-sm text-2">
+              You can rate this bus after your ride. Set an alarm or open Track Live for your trip, and GO-GO Ride will ask you when you arrive.
+            </div>
+          )
+        )}
         <div className="divider" />
         <div>
           <div className="px-section-head">
             <h4>What passengers say</h4>
-            {meta?.total > 0 && <span className="text-xs text-muted">{meta.total} written reviews</span>}
+            {meta?.total > 0 && <span className="text-xs text-muted">{meta.total} reviews · best rated first</span>}
           </div>
           {state.loading && !state.items.length ? (
             <div className="stack" style={{ marginTop: 12 }}>

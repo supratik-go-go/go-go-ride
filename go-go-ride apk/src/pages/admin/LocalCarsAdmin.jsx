@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { BadgeCheck, CarFront, Download, Eye, MessageSquareText, Phone, Power, PowerOff, Star, Trash2 } from 'lucide-react'
+import { BadgeCheck, CarFront, Download, Eye, MessageSquareText, Pencil, Phone, Plus, Power, PowerOff, Star, Trash2 } from 'lucide-react'
 import { Avatar, Badge, Button, ConfirmDialog, DataTable, EmptyState, ErrorState, Modal, SectionHeader, Skeleton, StarRating, StatusBadge, TableToolbar } from '../../components/ui'
 import { AdminTabs, DetailSection, useStatusCounts } from '../../components/admin'
 import { Switch, plural, telHref } from '../../components/admin-ops'
 import { assetUrl } from '../../api/client'
+import { CarFormModal } from '../../components/owner/CarFormModal'
 import { useToast } from '../../context/ToastContext'
 import { useAsync } from '../../hooks/useAsync'
 import { useDebounce } from '../../hooks/useDebounce'
@@ -131,6 +132,14 @@ function CarDetailsModal({ carId, initial, onClose, onVerify, onStatus, verifyin
                 <div className="adm-fact-value">{car.area}</div>
               </div>
               <div>
+                <div className="adm-fact-label">Serves</div>
+                <div className="adm-fact-value">{[...(car.places || []), ...(car.districts || [])].join(', ') || '-'}</div>
+              </div>
+              <div>
+                <div className="adm-fact-label">PIN codes</div>
+                <div className="adm-fact-value">{car.pinCodes?.join(', ') || '-'}</div>
+              </div>
+              <div>
                 <div className="adm-fact-label">Type</div>
                 <div className="adm-fact-value">{typeName(car)}</div>
               </div>
@@ -205,6 +214,8 @@ export default function LocalCarsAdmin() {
   const [viewing, setViewing] = useState(null)
   const [statusTarget, setStatusTarget] = useState(null)
   const [deleting, setDeleting] = useState(null)
+  // Add Driver (the team lists drivers without a smartphone) or edit one: null | 'new' | car
+  const [formFor, setFormFor] = useState(null)
   const { setFilter } = list
 
   useEffect(() => {
@@ -375,6 +386,9 @@ export default function LocalCarsAdmin() {
           <button type="button" className="adm-act" onClick={() => setViewing(c)} aria-label={`View ${c.driverName}`} title="View details & reviews">
             <Eye size={16} />
           </button>
+          <button type="button" className="adm-act" onClick={() => setFormFor(c)} aria-label={`Edit ${c.driverName}`} title="Edit places, PIN codes and photos">
+            <Pencil size={15} />
+          </button>
           <button
             type="button"
             className={`adm-act ${c.status === 'ACTIVE' ? 'danger' : 'approve'}`}
@@ -396,14 +410,22 @@ export default function LocalCarsAdmin() {
 
   return (
     <div className="adm-page">
-      <SectionHeader title="Local Vehicles" subtitle="Toto/Auto, Car and Tourist Bus drivers passengers can call directly - set the type, verify them, hide or remove listings." />
+      <SectionHeader
+        title="Local Vehicles"
+        subtitle="Toto/Auto, Car and Tourist Bus drivers passengers can call directly - add drivers, set the type, verify them, hide or remove listings."
+        actions={
+          <Button icon={<Plus size={17} />} onClick={() => setFormFor('new')}>
+            Add Driver
+          </Button>
+        }
+      />
 
       <section className="adm-card adm-table-card ops-dense">
         <AdminTabs items={tabItems} value={list.filters.verified} onChange={(v) => list.setFilter('verified', v)} ariaLabel="Verification" />
         <TableToolbar
           search={list.search}
           onSearch={list.setSearch}
-          placeholder="Search driver, area or car model…"
+          placeholder="Search driver, place, district or vehicle number…"
           actions={
             <Button variant="outline" size="sm" icon={<Download size={16} />} onClick={exportRows} disabled={!list.rows.length} title="Download the rows on this page as CSV">
               Export
@@ -442,6 +464,15 @@ export default function LocalCarsAdmin() {
           }}
         />
       </section>
+
+      <CarFormModal
+        open={Boolean(formFor)}
+        car={formFor === 'new' ? null : formFor}
+        vehicleType="TOTO_AUTO"
+        forSomeoneElse
+        onClose={() => setFormFor(null)}
+        onSaved={() => list.reload()}
+      />
 
       <CarDetailsModal
         carId={viewing?.id}

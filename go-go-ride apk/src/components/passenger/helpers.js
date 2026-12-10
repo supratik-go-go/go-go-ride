@@ -83,7 +83,8 @@ export async function shareLink({ title, text, url }) {
 }
 
 /** Rating display: "4.6" or "New" when nobody has rated yet. */
-export const ratingText = (avg, count) => (count > 0 || avg > 0 ? Number(avg || 0).toFixed(1) : 'New')
+/** Stars out of 5, "4.7/5" (owner, 2026-12-11); "New" before the first rating. */
+export const ratingText = (avg, count) => (count > 0 || avg > 0 ? `${Number(avg || 0).toFixed(1)}/5` : 'New')
 
 /** First name for greetings. */
 export const firstName = (name) => (name || '').trim().split(/\s+/)[0] || ''
@@ -93,6 +94,22 @@ export const LOCAL_VEHICLE_TYPES = [
   { value: 'TOTO_AUTO', label: 'Toto/Auto', emoji: '🛺' },
   { value: 'CAR', label: 'Car', emoji: '🚗' },
   { value: 'TOURIST_BUS', label: 'Tourist Bus', emoji: '🚌' },
+]
+
+/** "Daspur, Chandrakona Town, Ghatal +2 more": the places and districts a driver serves. */
+export function servesText(car, shown = 3) {
+  const all = [...(car?.places || []), ...(car?.districts || [])]
+  if (!all.length) return ''
+  const more = all.length - shown
+  return `${all.slice(0, shown).join(', ')}${more > 0 ? ` +${more} more` : ''}`
+}
+
+/** West Bengal's 23 districts, spelt as the server keeps them (routes/cars.js WB_DISTRICTS). */
+export const WB_DISTRICTS = [
+  'Alipurduar', 'Bankura', 'Birbhum', 'Cooch Behar', 'Dakshin Dinajpur', 'Darjeeling', 'Hooghly', 'Howrah',
+  'Jalpaiguri', 'Jhargram', 'Kalimpong', 'Kolkata', 'Malda', 'Murshidabad', 'Nadia', 'North 24 Parganas',
+  'Paschim Bardhaman', 'Paschim Medinipur', 'Purba Bardhaman', 'Purba Medinipur', 'Purulia', 'South 24 Parganas',
+  'Uttar Dinajpur',
 ]
 
 export { toMinutes } from '../../utils/format'

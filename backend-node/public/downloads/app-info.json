@@ -1,7 +1,7 @@
 {
-  "version": "1.14",
-  "versionCode": 15,
-  "notes": "You stay signed in, a fresh front page (Quick Service, add missing bus info), and a clearer Bus Details page with + Add Alarm and the stops on the way.",
+  "version": "1.15",
+  "versionCode": 16,
+  "notes": "Rate your ride, a 5 AM morning quote, Bus Details in your direction with where the bus is now, and a new Local Vehicle page to find drivers by place or PIN.",
   "sizeMB": 6.8,
-  "builtAt": "2026-12-06T19:52:16.861Z"
+  "builtAt": "2026-12-10T23:26:49.315Z"
 }
