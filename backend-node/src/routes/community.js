@@ -1,12 +1,13 @@
 // What passengers send in besides buses and routes: local police station numbers for the
-// Emergency Call List (shown once an admin approves them), and photos of bus tickets from Add Bus
-// Info (an admin reads the ticket and adds the bus).
+// Emergency Call List (shown once an admin approves them), and photos of bus tickets or of the bus
+// itself from Add Bus Info (an admin reads them and adds the bus).
 import { Router } from 'express'
-import { requireAdmin, requireUser } from '../auth.js'
+import { isAdmin, requireAdmin, requireUser } from '../auth.js'
 import { all, byId, get, insert, like, run, scalar, update } from '../db.js'
 import { ApiError } from '../errors.js'
 import { ok, okPage } from '../http.js'
 import { newId } from '../ids.js'
+import { assertOwnership } from '../services/buses.js'
 import { logActivity, notify } from '../services/common.js'
 import { enumOf, model, optional, pageParams, parseBody, q, raise, str } from '../services/pydantic.js'
 import { isoZ } from '../time.js'
@@ -148,6 +149,8 @@ router.patch('/admin/police-numbers/:id', requireAdmin, async (req, res) => {
 
 const MAX_NEW_TICKETS_PER_USER = 20
 const TICKET_STATUSES = ['NEW', 'USED', 'NOT_USEFUL']
+// TICKET: the bus ticket; BUS: the bus itself, with its name, number and route boards (v1.16).
+const PHOTO_KINDS = ['TICKET', 'BUS']
 
 const TicketReviewBody = model({
   status: enumOf(TICKET_STATUSES),
@@ -162,6 +165,7 @@ async function ticketOut(r) {
   return {
     id: r.id,
     photoUrl: r.photoUrl,
+    kind: r.kind || 'TICKET',
     note: r.note,
     status: r.status,
     sentBy: sender,
@@ -173,38 +177,60 @@ async function ticketOut(r) {
 
 router.post('/ticket-photos', requireUser, singleFile, async (req, res) => {
   const file = req.file
-  if (!file?.size) throw ApiError.badRequest('Choose a photo of the ticket')
-  if (!/^image\//.test(file.mimetype)) throw ApiError.badRequest('Send a photo of the ticket (JPG, PNG or WEBP)')
+  // Apps before v1.16 send no kind: their photos are tickets.
+  const kind = String(req.body?.kind || 'TICKET').toUpperCase()
+  if (!PHOTO_KINDS.includes(kind)) throw ApiError.badRequest('Send a photo of the ticket or of the bus')
+  const of = kind === 'BUS' ? 'the bus' : 'the ticket'
+  if (!file?.size) throw ApiError.badRequest(`Choose a photo of ${of}`)
+  if (!/^image\//.test(file.mimetype)) throw ApiError.badRequest(`Send a photo of ${of} (JPG, PNG or WEBP)`)
   const waiting = Number((await scalar("SELECT COUNT(id) FROM ticket_photos WHERE sent_by = ? AND status = 'NEW'", req.user.id)) || 0)
   if (waiting >= MAX_NEW_TICKETS_PER_USER) throw ApiError.badRequest('You have many tickets waiting to be read. Please wait for our team to check them.')
+  // Sent with the Add Bus form (v1.16): the photo belongs to the bus the sender just added.
+  const busId = String(req.body?.busId ?? '').trim() || null
+  if (busId) {
+    if (isAdmin(req.user)) {
+      if (!(await byId('buses', busId))) throw ApiError.notFound('Bus not found')
+    } else await assertOwnership(busId, req.user.id)
+  }
   const note = String(req.body?.note ?? '').trim().slice(0, 1000) || null
   const now = Date.now()
   const row = await insert('ticket_photos', {
     id: newId(),
     sentBy: req.user.id,
     photoUrl: saveUpload(file, 'tickets'),
+    kind,
     note,
     status: 'NEW',
-    busId: null,
+    busId,
     reviewedBy: null,
     reviewedAt: null,
     createdAt: now,
     updatedAt: now,
   })
-  await logActivity({ actorId: req.user.id, action: 'TICKET_PHOTO_SENT', entityType: 'TICKET_PHOTO', entityId: row.id, message: `${req.user.name} sent a bus ticket photo` })
-  ok(res, await ticketOut(await byId('ticket_photos', row.id)), 'Thank you! Our team will read the ticket and add the bus.', 201)
+  await logActivity({ actorId: req.user.id, action: 'TICKET_PHOTO_SENT', entityType: 'TICKET_PHOTO', entityId: row.id, message: `${req.user.name} sent a ${kind === 'BUS' ? 'bus photo' : 'bus ticket photo'}` })
+  ok(res, await ticketOut(await byId('ticket_photos', row.id)), `Thank you! Our team will read ${kind === 'BUS' ? 'the photo' : 'the ticket'} and add the bus.`, 201)
 })
 
 router.get('/admin/ticket-photos', requireAdmin, async (req, res) => {
   const d = []
   const page = pageParams(d, req.query)
   const status = q(d, req.query, 'status', enumOf(TICKET_STATUSES))
+  const kind = q(d, req.query, 'kind', enumOf(PHOTO_KINDS))
+  const busId = q(d, req.query, 'busId', str({ max: 32 }))
   raise(d)
   const where = []
   const params = []
   if (status) {
     where.push('status = ?')
     params.push(status)
+  }
+  if (kind) {
+    where.push('kind = ?')
+    params.push(kind)
+  }
+  if (busId) {
+    where.push('bus_id = ?')
+    params.push(busId)
   }
   if (page.search) {
     where.push('note LIKE ?')
@@ -226,10 +252,12 @@ router.patch('/admin/ticket-photos/:id', requireAdmin, async (req, res) => {
   await update('ticket_photos', row.id, { status: b.status, busId: bus ? bus.id : row.busId, reviewedBy: req.user.id, reviewedAt: now, updatedAt: now })
   if (b.status === 'USED' && row.status !== 'USED' && row.sentBy) {
     const name = bus ? bus.busName || bus.busNumber : null
+    const isBus = row.kind === 'BUS'
+    const what = isBus ? 'bus photo' : 'bus ticket'
     await notify({
       userId: row.sentBy,
-      title: 'Your ticket helped',
-      message: name ? `Thank you! Your bus ticket helped add ${name} to GO-GO Ride.` : 'Thank you! Your bus ticket helped add a bus to GO-GO Ride.',
+      title: isBus ? 'Your bus photo helped' : 'Your ticket helped',
+      message: name ? `Thank you! Your ${what} helped add ${name} to GO-GO Ride.` : `Thank you! Your ${what} helped add a bus to GO-GO Ride.`,
       type: 'USER',
     })
   }

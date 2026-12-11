@@ -4,7 +4,7 @@ import { PageHeader } from '../../components/ui'
 import './passenger.css'
 import './extras.css'
 
-/** Add Bus Info: fill the form, or just send a photo of the bus ticket (owner's design, v1.11). */
+/** Add Bus Info: fill the form, or just send a photo of the bus ticket or of the bus (owner's design, v1.11; bus photo v1.16). */
 export default function AddBusInfo() {
   return (
     <div className="px-page px-narrow">
@@ -28,8 +28,8 @@ export default function AddBusInfo() {
             <Camera size={24} />
           </span>
           <span className="px-x-call-text">
-            <span className="px-addbus-title">2. Upload your ticket photo 🎫</span>
-            <span className="px-x-call-sub">Just take a photo of your bus ticket. Our team reads it and adds the bus.</span>
+            <span className="px-addbus-title">2. Upload ticket or bus photo 📷</span>
+            <span className="px-x-call-sub">Take a photo of your bus ticket, or of the bus with its name and route boards. Our team adds the bus.</span>
           </span>
           <ChevronRight size={20} className="text-muted" aria-hidden="true" />
         </Link>

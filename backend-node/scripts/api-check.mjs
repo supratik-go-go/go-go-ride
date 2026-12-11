@@ -10,7 +10,7 @@
 //
 // A case: { name, method = 'GET', path: string | (ctx) => string, as = 'public' | 'passenger' |
 //           'owner' | 'driver' | 'admin' | 'super', body?, ignore?: [keys], mode?: 'full' | 'status',
-//           file?: { path (from scripts/api-cases), type?, fields? } to upload a file,
+//           file?: { path (from scripts/api-cases), type?, fields? } | (ctx) => that, to upload a file,
 //           prepare?: async (get, post) => ({ ...values added to ctx }) for ids made by earlier cases,
 //           token?: (ctx) => access token to send instead of the `as` login }
 // Cases run in file order against one database copy, so a write case affects later cases.
@@ -278,10 +278,12 @@ try {
         continue
       }
       let body = typeof c.body === 'function' ? c.body(ctx) : c.body
-      if (c.file) {
+      // file(ctx): a form whose fields need an id from an earlier case.
+      const upload = typeof c.file === 'function' ? c.file(ctx) : c.file
+      if (upload) {
         body = new FormData()
-        for (const [k, v] of Object.entries(c.file.fields || {})) body.append(k, v)
-        body.append('file', new Blob([fs.readFileSync(path.join(caseDir, c.file.path))], { type: c.file.type || '' }), path.basename(c.file.path))
+        for (const [k, v] of Object.entries(upload.fields || {})) body.append(k, v)
+        body.append('file', new Blob([fs.readFileSync(path.join(caseDir, upload.path))], { type: upload.type || '' }), path.basename(upload.path))
       }
       const role = c.as || 'public'
       // token(ctx): a sign-in made by an earlier case (e.g. a Google account), instead of a demo login.

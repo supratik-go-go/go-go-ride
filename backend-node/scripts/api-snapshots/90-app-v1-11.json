@@ -120,6 +120,7 @@
    "data": {
     "bus": null,
     "createdAt": "2026-09-22T04:30:00.000Z",
+    "kind": "TICKET",
     "note": "Howrah to Digha, 7 AM",
     "reviewedAt": null,
     "sentBy": {
@@ -145,6 +146,7 @@
     {
      "bus": null,
      "createdAt": "2026-09-22T04:30:00.000Z",
+     "kind": "TICKET",
      "note": "Howrah to Digha, 7 AM",
      "reviewedAt": null,
      "sentBy": {
@@ -173,6 +175,7 @@
      "busNumber": null
     },
     "createdAt": "2026-09-22T04:30:00.000Z",
+    "kind": "TICKET",
     "note": "Howrah to Digha, 7 AM",
     "reviewedAt": "2026-09-22T04:30:00.000Z",
     "sentBy": {

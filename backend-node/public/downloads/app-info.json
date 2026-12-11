@@ -1,7 +1,7 @@
 {
   "version": "1.15",
-  "versionCode": 16,
-  "notes": "Rate your ride, a 5 AM morning quote, Bus Details in your direction with where the bus is now, and a new Local Vehicle page to find drivers by place or PIN.",
+  "versionCode": 17,
+  "notes": "Smaller bus cards, and Add Bus now takes a photo of the bus and the ticket. Also: rate your ride, a 5 AM morning quote, Bus Details in your direction, and a new Local Vehicle page.",
   "sizeMB": 6.8,
-  "builtAt": "2026-12-10T23:26:49.315Z"
+  "builtAt": "2026-12-11T10:42:30.594Z"
 }

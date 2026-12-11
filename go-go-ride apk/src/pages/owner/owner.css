@@ -879,3 +879,7 @@
   .own-stopfield .own-stp-dtag { display: inline-flex; }
   .own-stopfield.has-tag .stop-input-field { padding-right: 88px; }
 }
+
+/* Bus & Ticket Photos in the Add Bus form: side by side when there is room. */
+.own-photo-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 640px) { .own-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

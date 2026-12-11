@@ -27,7 +27,7 @@ const ITEMS = [
   { to: '/admin/buses', label: 'Bus Management', icon: Bus },
   { to: '/admin/bus-requests', label: 'Bus Requests', icon: UserCheck, badgeKey: 'pending' },
   { to: '/admin/route-requests', label: 'Route Requests', icon: Route, badgeKey: 'routes' },
-  { to: '/admin/ticket-photos', label: 'Ticket Photos', icon: Ticket },
+  { to: '/admin/ticket-photos', label: 'Ticket & Bus Photos', icon: Ticket },
   { to: '/admin/police-numbers', label: 'Police Numbers', icon: ShieldCheck },
   { to: '/admin/morning-quotes', label: 'Morning Quotes', icon: Sunrise },
   { to: '/admin/routes', label: 'Route Management', icon: Route },

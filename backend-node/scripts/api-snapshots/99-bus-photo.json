@@ -1,0 +1,187 @@
+{
+ "bus photo: unknown kind": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "message": "Send a photo of the ticket or of the bus",
+   "success": false
+  }
+ },
+ "bus photo: send a non-photo": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "message": "Send a photo of the bus (JPG, PNG or WEBP)",
+   "success": false
+  }
+ },
+ "bus photo: send": {
+  "status": 201,
+  "body": {
+   "data": {
+    "bus": null,
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "kind": "BUS",
+    "note": "Seen at Ghatal bus stand",
+    "reviewedAt": null,
+    "sentBy": {
+     "name": "Ritaban Guchait",
+     "phone": "91********"
+    },
+    "status": "NEW"
+   },
+   "message": "Thank you! Our team will read the photo and add the bus.",
+   "success": true
+  }
+ },
+ "bus photo: a ticket sent without kind stays a ticket": {
+  "status": 201,
+  "body": {
+   "data": {
+    "bus": null,
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "kind": "TICKET",
+    "note": null,
+    "reviewedAt": null,
+    "sentBy": {
+     "name": "Ritaban Guchait",
+     "phone": "91********"
+    },
+    "status": "NEW"
+   },
+   "message": "Thank you! Our team will read the ticket and add the bus.",
+   "success": true
+  }
+ },
+ "bus photo: admin list of bus photos only": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "bus": null,
+     "createdAt": "2026-09-22T04:30:00.000Z",
+     "kind": "BUS",
+     "note": "Seen at Ghatal bus stand",
+     "reviewedAt": null,
+     "sentBy": {
+      "name": "Ritaban Guchait",
+      "phone": "91********"
+     },
+     "status": "NEW"
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 1,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "bus photo: admin list, unknown kind": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "kind",
+     "message": "Input should be 'TICKET' or 'BUS'"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "bus photo: used to add a bus": {
+  "status": 200,
+  "body": {
+   "data": {
+    "bus": {
+     "busName": "Test Out And Back",
+     "busNumber": null
+    },
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "kind": "BUS",
+    "note": "Seen at Ghatal bus stand",
+    "reviewedAt": "2026-09-22T04:30:00.000Z",
+    "sentBy": {
+     "name": "Ritaban Guchait",
+     "phone": "91********"
+    },
+    "status": "USED"
+   },
+   "message": "Saved",
+   "success": true
+  }
+ },
+ "bus photo: with the bus I just added": {
+  "status": 201,
+  "body": {
+   "data": {
+    "bus": {
+     "busName": "Photo Test Bus",
+     "busNumber": null
+    },
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "kind": "BUS",
+    "note": null,
+    "reviewedAt": null,
+    "sentBy": {
+     "name": "Ritaban Guchait",
+     "phone": "91********"
+    },
+    "status": "NEW"
+   },
+   "message": "Thank you! Our team will read the photo and add the bus.",
+   "success": true
+  }
+ },
+ "bus photo: with someone else's bus": {
+  "status": 403,
+  "body": {
+   "code": "FORBIDDEN",
+   "message": "You can only manage your own buses",
+   "success": false
+  }
+ },
+ "bus photo: with an unknown bus": {
+  "status": 404,
+  "body": {
+   "code": "NOT_FOUND",
+   "message": "Bus not found",
+   "success": false
+  }
+ },
+ "bus photo: admin list for one bus": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "bus": {
+      "busName": "Photo Test Bus",
+      "busNumber": null
+     },
+     "createdAt": "2026-09-22T04:30:00.000Z",
+     "kind": "BUS",
+     "note": null,
+     "reviewedAt": null,
+     "sentBy": {
+      "name": "Ritaban Guchait",
+      "phone": "91********"
+     },
+     "status": "NEW"
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 1,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ }
+}

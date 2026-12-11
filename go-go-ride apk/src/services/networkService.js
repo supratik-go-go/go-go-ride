@@ -33,10 +33,15 @@ export const routeService = {
 export const communityService = {
   policeNumbers: (search) => http.page('/police-numbers', { search: search || undefined, limit: 100 }).then((r) => r.data),
   sendPoliceNumber: (body) => http.post('/police-numbers', body),
-  /** A photo of a bus ticket (already shrunk) and an optional note, for the team to add the bus. */
-  sendTicketPhoto(file, note) {
+  /**
+   * A photo (already shrunk) of the bus ticket (kind TICKET) or of the bus (BUS), and an optional
+   * note, for the team to add the bus. busId links it to a bus the sender just added in the form.
+   */
+  sendTicketPhoto(file, note, kind = 'TICKET', busId) {
     const fd = new FormData()
     fd.append('file', file, file.name || 'ticket.jpg')
+    fd.append('kind', kind)
+    if (busId) fd.append('busId', busId)
     if (note) fd.append('note', note)
     return http.post('/ticket-photos', fd)
   },

@@ -402,53 +402,23 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding-left: 12px;
+  gap: 3px;
+  padding-left: 10px;
   border-left: 1px solid var(--border);
   flex-shrink: 0;
 }
-.px-addbus-btn { min-height: 46px; border-radius: 12px; padding: 0 14px; box-shadow: 0 4px 14px rgba(255, 90, 31, 0.12); }
+.px-addbus-btn.btn { min-height: 34px; gap: 5px; border-radius: 10px; padding: 0 12px; font-size: 13px; box-shadow: 0 2px 8px rgba(255, 90, 31, 0.1); }
 @media (max-width: 400px) {
   .px-results-title h1 { font-size: 1.2rem; }
-  .px-addbus-btn { padding: 0 10px; font-size: var(--fs-sm); }
-  .px-addbus .text-xs { font-size: 10.5px; }
+  .px-addbus-btn.btn { min-height: 32px; padding: 0 10px; font-size: 12.5px; }
+  .px-addbus .text-xs { font-size: 10px; }
 }
 @media (min-width: 768px) {
   .px-results-title h1 { font-size: 1.75rem; }
 }
 .px-strip-wrap { scroll-margin-top: 120px; }
-.px-infobar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--primary-50);
-  border: 1px solid var(--primary-100);
-  color: var(--primary);
-  font-size: var(--fs-sm);
-}
-.px-infobar strong { font-weight: 600; }
-.px-infobar-icon { flex-shrink: 0; color: var(--info); }
-.px-infobar-change {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  color: var(--primary-600);
-  white-space: nowrap;
-  cursor: pointer;
-  padding: 4px 2px;
-  border-radius: 6px;
-}
-.px-infobar-change:hover { color: var(--primary); }
-.px-infobar-change:focus-within { box-shadow: var(--ring); }
-@media (max-width: 400px) {
-  .px-infobar { font-size: 12px; padding: 10px 12px; }
-}
 .px-filter-chip { padding: 5px 10px; font-size: var(--fs-xs); }
-.px-results-list { gap: 14px; transition: opacity var(--t); }
+.px-results-list { gap: 8px; transition: opacity var(--t); }
 .px-results-list.is-refreshing { opacity: 0.55; pointer-events: none; }
 .px-results-count { min-height: 20px; }
 .px-results-foot { text-align: center; padding: 6px 0; }

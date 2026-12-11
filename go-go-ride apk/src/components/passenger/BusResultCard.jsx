@@ -16,8 +16,8 @@ export function busDetailsUrl(bus, date) {
 }
 
 /**
- * One bus on the Search Results screen (design 05). Running buses get the
- * "Next" chip + View Details; not-running buses are greyed with the reason
+ * One bus on the Search Results screen (design 05): name, its route, the three
+ * times and View Details. Not-running buses are greyed with the reason
  * and Change Date / View Other Buses actions.
  */
 export function BusResultCard({ bus, date, onChangeDate, onViewOthers }) {
@@ -30,15 +30,14 @@ export function BusResultCard({ bus, date, onChangeDate, onViewOthers }) {
     <article className={`card px-result ${running ? '' : 'is-off'}`} aria-label={`${busBadge(bus)} ${bus.routeName || ''}`}>
       <div className="px-result-top">
         <span className="px-result-icon" aria-hidden="true">
-          <BusFront size={28} />
+          <BusFront size={18} />
         </span>
         <Link to={url} className="px-result-title">
           <span className={`px-result-badge ${bus.routeNumber || bus.route?.routeNumber || bus.busNumber ? '' : 'is-name'}`}>{busBadge(bus)}</span>
           {/* No "Your trip" chip here (owner, 2026-12-11: too tall on a phone); the search above already shows it. */}
           {bus.routeName && (
-            <span className="px-result-route">
-              <RouteIcon size={13} aria-hidden="true" />
-              <span className="px-result-label">Bus route</span>
+            <span className="px-result-route" title="Bus route">
+              <RouteIcon size={12} aria-hidden="true" />
               <span>{bus.routeName}</span>
             </span>
           )}
@@ -46,13 +45,13 @@ export function BusResultCard({ bus, date, onChangeDate, onViewOthers }) {
         {running ? (
           <div className="px-result-rating" aria-label={count ? `Rated ${avg.toFixed(1)} from ${count} reviews` : 'No ratings yet'}>
             <span className="px-result-rating-value">
-              <Star size={18} color="#f59e0b" fill="#f59e0b" /> {ratingText(avg, count)}
+              <Star size={13} color="#f59e0b" fill="#f59e0b" /> {ratingText(avg, count)}
             </span>
             {count > 0 && <span className="px-result-rating-count">({count})</span>}
             {/* Here, not beside the times: that line holds three times and View Details on a phone. */}
             {bus.fare != null && (
               <span className="px-result-fare" aria-label={`Fare ${bus.fare} rupees`}>
-                <IndianRupee size={14} /> {Number(bus.fare).toLocaleString('en-IN')}
+                <IndianRupee size={13} /> {Number(bus.fare).toLocaleString('en-IN')}
               </span>
             )}
           </div>
@@ -71,25 +70,25 @@ export function BusResultCard({ bus, date, onChangeDate, onViewOthers }) {
         <div className="px-result-stats">
           <div className="px-stat">
             <span className="px-stat-value">
-              <Clock size={15} color="var(--primary)" /> {bus.departureTime12h}
+              <Clock size={13} color="var(--primary)" /> {bus.departureTime12h}
             </span>
             <span className="px-stat-label">Approx. Departure</span>
           </div>
           <div className="px-stat">
             <span className="px-stat-value">
-              <Clock3 size={15} color="var(--accent)" /> {bus.arrivalTime12h}
+              <Clock3 size={13} color="var(--accent)" /> {bus.arrivalTime12h}
             </span>
             <span className="px-stat-label">Approx. Arrival</span>
           </div>
           <div className="px-stat">
             <span className="px-stat-value">
-              <Timer size={15} color="var(--success)" /> {bus.durationLabel || formatMinutes(bus.durationMinutes)}
+              <Timer size={13} color="var(--success)" /> {bus.durationLabel || formatMinutes(bus.durationMinutes)}
             </span>
             <span className="px-stat-label">Approx. Duration</span>
           </div>
         </div>
         {running && (
-          <Button to={url} size="sm" className="px-result-go" iconRight={<ChevronRight size={16} />}>
+          <Button to={url} size="sm" className="px-result-go" iconRight={<ChevronRight size={14} />}>
             View Details
           </Button>
         )}

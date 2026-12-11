@@ -1,1 +1,1 @@
-Rate your ride, a 5 AM morning quote, Bus Details in your direction with where the bus is now, and a new Local Vehicle page to find drivers by place or PIN.
+Smaller bus cards, and Add Bus now takes a photo of the bus and the ticket. Also: rate your ride, a 5 AM morning quote, Bus Details in your direction, and a new Local Vehicle page.

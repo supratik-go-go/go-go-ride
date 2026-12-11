@@ -6,7 +6,6 @@ import {
   BusFront,
   CalendarDays,
   CirclePlus,
-  Info,
   Lightbulb,
   MapPin,
   MapPinOff,
@@ -18,10 +17,10 @@ import {
 } from 'lucide-react'
 import { AddViaButton, StopInput, ViaInput } from '../../components/navigation/SearchBar'
 import { Button, EmptyState, ErrorState, IconButton, Modal, PageHeader, Skeleton, Spinner } from '../../components/ui'
-import { BusResultCard, DateStrip, openPicker, safeDate } from '../../components/passenger'
+import { BusResultCard, DateStrip, safeDate } from '../../components/passenger'
 import { busService } from '../../services'
 import { useAsync } from '../../hooks/useAsync'
-import { LABELS, addDays, formatCurrency, formatDate, formatDateLong, relativeDayLabel, to12h, todayISO } from '../../utils/format'
+import { LABELS, addDays, formatCurrency, formatDate, formatDateLong, relativeDayLabel, to12h } from '../../utils/format'
 import './passenger.css'
 
 const SEARCH_TYPES = ['ROUTE', 'BUS_NUMBER', 'BUS_NAME']
@@ -44,7 +43,6 @@ export default function SearchResults() {
   const [params, setParams] = useSearchParams()
   const topRef = useRef(null)
   const stripRef = useRef(null)
-  const dateInputRef = useRef(null)
 
   const date = safeDate(params.get('date'))
   const q = (params.get('q') || '').trim()
@@ -134,10 +132,7 @@ export default function SearchResults() {
     topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  const changeDate = () => {
-    stripRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    openPicker(dateInputRef.current)
-  }
+  const changeDate = () => stripRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 
   // ---------------------------------------------------------------- modify search
   const [modifyOpen, setModifyOpen] = useState(false)
@@ -163,7 +158,7 @@ export default function SearchResults() {
           </button>
         </div>
         <div className="px-addbus">
-          <Button variant="outline-accent" to="/owner/buses/new" icon={<CirclePlus size={20} />} className="px-addbus-btn">
+          <Button variant="outline-accent" to="/owner/buses/new" icon={<CirclePlus size={16} />} className="px-addbus-btn">
             Add Bus
           </Button>
           <span className="text-xs text-muted">Add your preferred bus</span>
@@ -183,26 +178,6 @@ export default function SearchResults() {
 
       <div ref={stripRef} className="px-strip-wrap">
         <DateStrip value={date} onChange={setDate} />
-      </div>
-
-      <div className="px-infobar" role="status">
-        <Info size={20} className="px-infobar-icon" />
-        <span className="grow">
-          Schedules shown for <strong>{formatDateLong(date)}</strong>
-        </span>
-        <label className="px-infobar-change">
-          Change Date <CalendarDays size={18} />
-          <input
-            ref={dateInputRef}
-            type="date"
-            className="px-overlay-input"
-            min={todayISO()}
-            value={date}
-            onChange={(e) => e.target.value && setDate(safeDate(e.target.value))}
-            onClick={(e) => openPicker(e.currentTarget)}
-            aria-label="Change travel date"
-          />
-        </label>
       </div>
 
       {activeFilters.length > 0 && (

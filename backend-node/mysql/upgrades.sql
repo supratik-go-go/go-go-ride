@@ -254,3 +254,12 @@ UNION ALL SELECT 'mqseed049', 'FESTIVAL', 'শিশু দিবস 🎈', 'শ
 UNION ALL SELECT 'mqseed050', 'FESTIVAL', 'Merry Christmas 🎄', 'বড়দিনের শুভেচ্ছা! Merry Christmas from GO-GO Ride.', NULL, '2026-12-25', 1, 1, NULL, '2026-12-11 00:00:00.050', '2026-12-11 00:00:00.050'
 ) AS starter
 WHERE NOT EXISTS (SELECT 1 FROM morning_quotes);
+
+-- v1.16: Add Bus Info takes a photo of the bus itself (its name and route boards) as well as the
+-- ticket; both go to the same admin list, told apart by kind. The ALTER runs only while the column
+-- is missing; older rows (and older apps) are tickets.
+SET @kind_missing = (SELECT COUNT(*) = 0 FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'ticket_photos' AND column_name = 'kind');
+SET @add_kind = IF(@kind_missing, "ALTER TABLE ticket_photos ADD COLUMN kind ENUM('TICKET','BUS') NOT NULL DEFAULT 'TICKET' COMMENT 'A photo of the ticket or of the bus' AFTER photo_url", 'DO 0');
+PREPARE add_kind FROM @add_kind;
+EXECUTE add_kind;
+DEALLOCATE PREPARE add_kind;

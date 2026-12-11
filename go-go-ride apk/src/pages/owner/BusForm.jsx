@@ -21,13 +21,14 @@ import {
   Rocket,
   Route,
   Snowflake,
+  Ticket,
   Users,
   UserRound,
   XCircle,
   Zap,
 } from 'lucide-react'
 import { assetUrl } from '../../api/client'
-import { busService, routeService } from '../../services'
+import { busService, communityService, routeService } from '../../services'
 import { useAsync } from '../../hooks/useAsync'
 import { useAuth } from '../../context/AuthContext'
 import {
@@ -47,6 +48,7 @@ import {
   useToast,
 } from '../../components/ui'
 import { OwnerOnlyBanner, VerificationSteps } from '../../components/owner/OwnerParts'
+import { PhotoBox } from '../../components/passenger'
 import {
   ChoiceChips,
   DOC_TILES,
@@ -79,6 +81,10 @@ const INITIAL = {
 }
 
 const EMPTY_FILES = { RC_BOOK: null, ROUTE_PERMIT: null, INSURANCE: null, OTHER: null }
+// A photo of the bus and of a ticket, sent with a new bus (owner, v1.16). They go to the team's
+// Ticket & Bus Photos list, linked to the bus, not to its ownership documents.
+const EMPTY_PHOTOS = { BUS: null, TICKET: null }
+const PHOTO_LABEL = { BUS: 'Bus photo', TICKET: 'Bus ticket' }
 
 const TYPE_CHIPS = [
   { value: 'AC', label: 'AC', icon: Snowflake },
@@ -147,7 +153,7 @@ function UploadStatus({ item }) {
       </span>
       <span className="grow" style={{ minWidth: 0 }}>
         <span className="fw-600" style={{ display: 'block' }}>
-          {tile?.title || label('docType', item.type)}
+          {item.label || tile?.title || label('docType', item.type)}
         </span>
         <span className="text-xs text-muted truncate" style={{ display: 'block' }}>
           {item.status === 'failed' ? item.error || 'Upload failed' : item.file.name}
@@ -180,6 +186,7 @@ function BusFormScreen({ admin, id, contributor }) {
   const [form, setForm] = useState(INITIAL)
   const [rows, setRows] = useState(initialRows)
   const [files, setFiles] = useState(EMPTY_FILES)
+  const [photos, setPhotos] = useState(EMPTY_PHOTOS)
   const [fileErrors, setFileErrors] = useState({})
   const [errors, setErrors] = useState({})
   const [formError, setFormError] = useState(null)
@@ -258,6 +265,11 @@ function BusFormScreen({ admin, id, contributor }) {
     setFiles((f) => ({ ...f, [type]: error ? null : file }))
     setFileErrors((fe) => ({ ...fe, [type]: error || undefined }))
     setErrors((e) => ({ ...e, documents: undefined }))
+    setDirty(true)
+  }
+
+  const onPhoto = (kind, file) => {
+    setPhotos((p) => ({ ...p, [kind]: file }))
     setDirty(true)
   }
 
@@ -366,7 +378,8 @@ function BusFormScreen({ admin, id, contributor }) {
       out[i] = { ...out[i], status: 'uploading', error: null }
       onUpdate([...out])
       try {
-        await busService.uploadDocument(busId, out[i].file, out[i].type)
+        if (out[i].photoKind) await communityService.sendTicketPhoto(out[i].file, null, out[i].photoKind, busId)
+        else await busService.uploadDocument(busId, out[i].file, out[i].type)
         out[i] = { ...out[i], status: 'done' }
       } catch (err) {
         out[i] = { ...out[i], status: 'failed', error: err.message }
@@ -407,9 +420,16 @@ function BusFormScreen({ admin, id, contributor }) {
   async function save() {
     setFormError(null)
     const payload = buildPayload()
-    const queued = Object.entries(files)
-      .filter(([, f]) => f)
-      .map(([type, file]) => ({ type, file, status: 'pending', error: null }))
+    const queued = [
+      ...Object.entries(files)
+        .filter(([, f]) => f)
+        .map(([type, file]) => ({ type, file, status: 'pending', error: null })),
+      ...(editing || admin
+        ? []
+        : Object.entries(photos)
+            .filter(([, f]) => f)
+            .map(([kind, file]) => ({ type: `PHOTO_${kind}`, photoKind: kind, label: PHOTO_LABEL[kind], file, status: 'pending', error: null }))),
+    ]
     setProgress({ saved: false, uploads: queued })
     setPhase('saving')
     let saved
@@ -459,13 +479,14 @@ function BusFormScreen({ admin, id, contributor }) {
     const results = await uploadAll(created.id, progress.uploads, (uploads) => setProgress((p) => ({ ...p, uploads })))
     setProgress((p) => ({ ...p, uploads: results }))
     setRetrying(false)
-    if (results.every((r) => r.status === 'done')) toast.success('All documents uploaded')
+    if (results.every((r) => r.status === 'done')) toast.success('Everything uploaded')
   }
 
   const startAnother = () => {
     setForm(INITIAL)
     setRows(initialRows())
     setFiles(EMPTY_FILES)
+    setPhotos(EMPTY_PHOTOS)
     setFileErrors({})
     setErrors({})
     setFormError(null)
@@ -555,7 +576,7 @@ function BusFormScreen({ admin, id, contributor }) {
         {progress.uploads.length > 0 && (
           <div className="own-success-uploads">
             <div className="fw-600" style={{ marginBottom: 8 }}>
-              Documents
+              {progress.uploads.some((u) => u.photoKind) ? 'Photos & documents' : 'Documents'}
             </div>
             <ul className="own-up-list">
               {progress.uploads.map((u) => (
@@ -566,8 +587,8 @@ function BusFormScreen({ admin, id, contributor }) {
               <div className="alert alert-warning" style={{ marginTop: 12 }}>
                 <AlertTriangle size={16} />
                 <div className="grow">
-                  {failed.length} document{failed.length > 1 ? 's' : ''} didn&apos;t upload. Your bus is saved — retry now, or later from{' '}
-                  {admin ? 'the bus list' : 'My Buses → Documents'}.
+                  {failed.length} file{failed.length > 1 ? 's' : ''} didn&apos;t upload. Your bus is saved — retry now
+                  {failed.some((u) => !u.photoKind) ? <>, or upload documents later from {admin ? 'the bus list' : 'My Buses → Documents'}</> : null}.
                   <div style={{ marginTop: 8 }}>
                     <Button size="sm" variant="outline" onClick={retryFailed} loading={retrying}>
                       Retry failed uploads
@@ -726,6 +747,36 @@ function BusFormScreen({ admin, id, contributor }) {
             />
           </div>
         </Section>
+
+        {/* ---------------- bus and ticket photos (new buses only) */}
+        {!editing && !admin && (
+          <Section title="Bus & Ticket Photos" subtitle="Optional. A photo of the bus and of a ticket helps our team check the details faster.">
+            <div className="own-photo-grid">
+              <PhotoBox
+                bare
+                icon={<BusFront size={18} className="text-primary" />}
+                title="Bus Photo"
+                what="bus"
+                hint="Front or side of the bus, with its name, number and route boards."
+                emptyIcon={<BusFront size={30} />}
+                fileName="bus.jpg"
+                photo={photos.BUS}
+                onPhoto={(f) => onPhoto('BUS', f)}
+              />
+              <PhotoBox
+                bare
+                icon={<Ticket size={18} className="text-accent" />}
+                title="Bus Ticket"
+                what="ticket"
+                hint="Bus no., from, to, date, time and fare on the ticket help most."
+                emptyIcon={<Ticket size={30} />}
+                fileName="ticket.jpg"
+                photo={photos.TICKET}
+                onPhoto={(f) => onPhoto('TICKET', f)}
+              />
+            </div>
+          </Section>
+        )}
 
         {/* ---------------- owner + booking contact */}
         {!contributor && (
