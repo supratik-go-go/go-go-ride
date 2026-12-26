@@ -6,21 +6,21 @@ import {
   BusFront,
   CalendarDays,
   CirclePlus,
+  Funnel,
   Lightbulb,
   MapPin,
   MapPinOff,
   Pencil,
   Route,
   Search,
-  SlidersHorizontal,
   X,
 } from 'lucide-react'
 import { AddViaButton, StopInput, ViaInput } from '../../components/navigation/SearchBar'
-import { Button, EmptyState, ErrorState, IconButton, Modal, PageHeader, Skeleton, Spinner } from '../../components/ui'
+import { Button, EmptyState, ErrorState, Modal, PageHeader, Skeleton, Spinner } from '../../components/ui'
 import { BusResultCard, DateStrip, safeDate } from '../../components/passenger'
 import { busService } from '../../services'
 import { useAsync } from '../../hooks/useAsync'
-import { LABELS, addDays, formatCurrency, formatDate, formatDateLong, relativeDayLabel, to12h } from '../../utils/format'
+import { LABELS, addDays, formatCurrency, to12h } from '../../utils/format'
 import './passenger.css'
 
 const SEARCH_TYPES = ['ROUTE', 'BUS_NUMBER', 'BUS_NAME']
@@ -34,12 +34,6 @@ const SORTS = [
 ]
 const pad = (n) => String(n).padStart(2, '0')
 const TIME_OPTIONS = Array.from({ length: 20 }, (_, i) => `${pad(i + 4)}:00`)
-
-function dateLine(iso) {
-  const rel = relativeDayLabel(iso)
-  const prefix = rel === 'Today' || rel === 'Tomorrow' ? rel : formatDateLong(iso).split(',')[0]
-  return `${prefix}, ${formatDate(iso)}`
-}
 
 export default function SearchResults() {
   const [params, setParams] = useSearchParams()
@@ -110,7 +104,7 @@ export default function SearchResults() {
     searchType === 'ROUTE' ? (
       <>
         <span>{fromName || 'Any stop'}</span>
-        <ArrowRight size={22} className="text-accent" style={{ flexShrink: 0 }} />
+        <ArrowRight size={17} className="text-accent" style={{ flexShrink: 0 }} />
         <span>{toName || 'Any stop'}</span>
       </>
     ) : (
@@ -143,29 +137,26 @@ export default function SearchResults() {
 
   return (
     <div className="px-page px-results px-wide" ref={topRef}>
-      <PageHeader
-        title="Search Results"
-        actions={
-          <IconButton label="Filter and sort" badge={activeFilters.length || null} onClick={() => setFiltersOpen(true)}>
-            <SlidersHorizontal size={22} />
-          </IconButton>
-        }
-      />
+      <PageHeader title="Search Results" />
 
       <section className="px-results-head">
         <div className="px-results-title">
           <h1>{title}</h1>
           {searchType === 'ROUTE' && via && <p className="px-results-via">via {via}</p>}
-          <p className="text-muted">{dateLine(date)}</p>
-          <button type="button" className="link-btn px-modify-btn" onClick={() => setModifyOpen((o) => !o)} aria-expanded={modifyOpen}>
-            {modifyOpen ? <X size={14} /> : <Pencil size={14} />} {modifyOpen ? 'Close' : 'Modify search'}
-          </button>
         </div>
         <div className="px-addbus">
-          <Button variant="outline-accent" to="/owner/buses/new" icon={<CirclePlus size={16} />} className="px-addbus-btn">
+          <Button variant="outline-accent" to="/add-bus" icon={<CirclePlus size={14} />} className="px-addbus-btn">
             Add Bus
           </Button>
-          <span className="text-xs text-muted">Add your preferred bus</span>
+        </div>
+        <div className="px-results-acts">
+          <button type="button" className="link-btn px-head-btn" onClick={() => setModifyOpen((o) => !o)} aria-expanded={modifyOpen}>
+            {modifyOpen ? <X size={13} /> : <Pencil size={13} />} {modifyOpen ? 'Close' : 'Modify search'}
+          </button>
+          <button type="button" className="link-btn px-head-btn" onClick={() => setFiltersOpen(true)} aria-haspopup="dialog">
+            <Funnel size={13} /> Filters
+            {activeFilters.length > 0 && <span className="px-head-count">{activeFilters.length}</span>}
+          </button>
         </div>
       </section>
 
@@ -244,7 +235,7 @@ export default function SearchResults() {
             {res.loading && <Spinner size={16} className="text-primary" />}
           </div>
           {buses.slice(0, shown).map((bus) => (
-            <BusResultCard key={bus.id} bus={bus} date={res.data.date || date} onChangeDate={changeDate} onViewOthers={viewOthers} />
+            <BusResultCard key={bus.id} bus={bus} date={res.data.date || date} showNumber={searchType === 'BUS_NUMBER'} onChangeDate={changeDate} onViewOthers={viewOthers} />
           ))}
           {buses.length > shown && (
             <Button variant="outline" onClick={() => setShown((n) => n + PAGE)}>
@@ -253,7 +244,7 @@ export default function SearchResults() {
           )}
           <p className="text-xs text-muted px-results-foot">
             Timings are from the published timetable. Can&apos;t find your bus? <Link to="/routes">Browse all routes</Link> or{' '}
-            <Link to="/owner/buses/new">add it</Link>.
+            <Link to="/add-bus">add it</Link>.
           </p>
         </div>
       )}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronRight, Info, MapPinOff, MessageCircle, MessageSquareText, Phone, PhoneCall, ShieldCheck, Trash2, UserPlus } from 'lucide-react'
+import { ChevronRight, Info, MapPinOff, MessageCircle, MessageSquareText, Phone, ShieldCheck, Trash2, UserPlus } from 'lucide-react'
 import { Avatar, Button, Card, ConfirmDialog, Input, PageHeader, Spinner, useToast } from '../../components/ui'
 import { locationService } from '../../services'
 import { formatPhone } from '../../utils/format'
@@ -67,6 +67,7 @@ export default function Sos() {
   const [sharing, setSharing] = useState(false)
   const [sent, setSent] = useState(null) // { sms, located }
   const [askAdd, setAskAdd] = useState(false)
+  const [adding, setAdding] = useState(false) // the form stays closed until "Add contact" is tapped
   const fix = useRef(null) // { pos, at }
   const formRef = useRef(null)
   const nameRef = useRef(null)
@@ -109,9 +110,22 @@ export default function Sos() {
     return false
   }
 
-  const showAddForm = () => {
+  const goToForm = () => {
     formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     nameRef.current?.focus({ preventScroll: true })
+  }
+
+  useEffect(() => {
+    if (adding) goToForm()
+  }, [adding])
+
+  const openForm = () => (adding ? goToForm() : setAdding(true))
+
+  const closeForm = () => {
+    setAdding(false)
+    setName('')
+    setPhone('')
+    setErrors({})
   }
 
   const pressSos = async () => {
@@ -147,8 +161,7 @@ export default function Sos() {
     setErrors(next)
     if (next.name || next.phone) return
     const saved = persist([...contacts, { name: cleanName, phone: digits }])
-    setName('')
-    setPhone('')
+    closeForm()
     setAskAdd(false)
     if (saved) toast.success(`${cleanName} will get your SOS messages`)
   }
@@ -172,7 +185,7 @@ export default function Sos() {
 
           <div className="px-x-sos-wrap">
             <button type="button" className="btn btn-danger px-x-sos-btn" onClick={pressSos} aria-busy={locating} aria-describedby="px-x-sos-hint">
-              {locating ? <Spinner size={40} /> : <span className="px-x-sos-word">SOS</span>}
+              {locating ? <Spinner size={30} /> : <span className="px-x-sos-word">SOS</span>}
               <span className="px-x-sos-small">{locating ? 'Getting your location…' : 'Tap for help'}</span>
             </button>
           </div>
@@ -193,7 +206,7 @@ export default function Sos() {
                   <Button href="tel:112" variant="danger" size="sm" icon={<Phone size={15} />}>
                     Call 112
                   </Button>
-                  <Button variant="outline" size="sm" icon={<UserPlus size={15} />} onClick={showAddForm}>
+                  <Button variant="outline" size="sm" icon={<UserPlus size={15} />} onClick={openForm}>
                     Add a contact
                   </Button>
                 </div>
@@ -221,10 +234,7 @@ export default function Sos() {
           )}
 
           <div className="px-x-sos-actions">
-            <Button href="tel:112" variant="outline-danger" size="lg" block icon={<PhoneCall size={20} />}>
-              Call 112
-            </Button>
-            <Button variant="success" size="lg" block icon={<MessageCircle size={20} />} onClick={shareWhatsApp} loading={sharing}>
+            <Button variant="success" block icon={<MessageCircle size={18} />} onClick={shareWhatsApp} loading={sharing}>
               Share on WhatsApp
             </Button>
           </div>
@@ -253,6 +263,12 @@ export default function Sos() {
 
           {full ? (
             <p className="px-x-card-note">You have {MAX_CONTACTS} contacts, the most SOS can text at once. Remove one to add someone else.</p>
+          ) : !adding ? (
+            <div className="px-x-add">
+              <Button block icon={<UserPlus size={18} />} onClick={openForm}>
+                Add contact
+              </Button>
+            </div>
           ) : (
             <form ref={formRef} className="px-x-add" onSubmit={addContact} noValidate>
               <Input
@@ -278,9 +294,14 @@ export default function Sos() {
                 maxLength={16}
                 autoComplete="off"
               />
-              <Button type="submit" block icon={<UserPlus size={18} />}>
-                Add contact
-              </Button>
+              <div className="px-x-add-actions">
+                <Button variant="outline" block onClick={closeForm}>
+                  Cancel
+                </Button>
+                <Button type="submit" block icon={<UserPlus size={18} />}>
+                  Save contact
+                </Button>
+              </div>
             </form>
           )}
         </Card>

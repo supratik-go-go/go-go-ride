@@ -1,10 +1,8 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
 import {
   Ambulance,
   Baby,
   BadgePlus,
-  ChevronRight,
   Flame,
   HeartHandshake,
   Headset,
@@ -16,7 +14,6 @@ import {
   Siren,
   Smile,
   TrainFront,
-  Users,
   X,
 } from 'lucide-react'
 import { Button, Input, Modal, PageHeader, useToast } from '../../components/ui'
@@ -29,6 +26,7 @@ import './extras.css'
 // National numbers work anywhere in India, West Bengal included. Local police stations are sent in
 // by users and only listed once an admin has checked them.
 const SERVICES = [
+  { number: '112', title: 'National Emergency', text: 'Police, fire and ambulance in one call', icon: Siren, tone: 'danger' },
   { number: '100', title: 'Police', text: 'Crime, threats or someone in danger', icon: Shield, tone: '' },
   { number: '101', title: 'Fire', text: 'Fire, smoke or someone trapped', icon: Flame, tone: 'accent' },
   { number: '108', title: 'Ambulance', text: 'Accidents and medical emergencies', icon: Ambulance, tone: 'danger' },
@@ -125,9 +123,8 @@ export default function Emergency() {
     () => (police.data || []).filter((p) => matches(search, p.stationName, p.area, p.phone, 'police', 'local')),
     [police.data, search],
   )
-  const showHero = matches(search, '112', 'national emergency', 'police fire ambulance')
   const showSupport = support && matches(search, 'go-go ride helpline', support)
-  const nothing = !showHero && !services.length && !helplines.length && !localPolice.length && !showSupport
+  const nothing = !services.length && !helplines.length && !localPolice.length && !showSupport
 
   return (
     <div className="px-page px-narrow">
@@ -152,35 +149,6 @@ export default function Emergency() {
           />
         </div>
 
-        {showHero && (
-          <a href="tel:112" className="px-x-hero" aria-label="Call 112, National Emergency Number. Police, fire and ambulance.">
-            <span className="px-x-hero-top">
-              <span className="px-x-hero-icon" aria-hidden="true">
-                <Siren size={28} />
-              </span>
-              <span className="px-x-hero-head">
-                <span className="px-x-hero-label">National Emergency Number</span>
-                <span className="px-x-hero-no">112</span>
-              </span>
-            </span>
-            <span className="px-x-hero-text">Police, fire and ambulance in one call. Works anywhere in India.</span>
-            <span className="btn btn-danger btn-lg btn-block" aria-hidden="true">
-              <Phone size={20} /> Call 112
-            </span>
-          </a>
-        )}
-
-        {services.length > 0 && (
-          <section className="px-x-group" aria-labelledby="px-x-services">
-            <h2 id="px-x-services" className="px-x-h2">
-              Emergency services
-            </h2>
-            {services.map((s) => (
-              <CallRow key={s.number} {...s} />
-            ))}
-          </section>
-        )}
-
         {(localPolice.length > 0 || !search) && (
           <section className="px-x-group" aria-labelledby="px-x-police">
             <div className="row-between">
@@ -191,12 +159,25 @@ export default function Emergency() {
                 <BadgePlus size={16} /> Add yours
               </button>
             </div>
+            {!search && (
+              <p className="text-sm text-muted" lang="bn">
+                আপনার লোকাল থানার নম্বর এখানে যুক্ত করুন
+              </p>
+            )}
             {localPolice.map((p) => (
               <CallRow key={p.id} number={p.phone} title={p.stationName} text={`${p.area} · ${p.phone}`} icon={Shield} tone="" />
             ))}
-            {!localPolice.length && !police.loading && (
-              <p className="text-sm text-muted">No local police numbers yet. Know your police station&apos;s number? Tap “Add yours”.</p>
-            )}
+          </section>
+        )}
+
+        {services.length > 0 && (
+          <section className="px-x-group" aria-labelledby="px-x-services">
+            <h2 id="px-x-services" className="px-x-h2">
+              Emergency services
+            </h2>
+            {services.map((s) => (
+              <CallRow key={s.number} {...s} />
+            ))}
           </section>
         )}
 
@@ -236,19 +217,6 @@ export default function Emergency() {
           <p className="text-sm text-muted">
             Nothing matches “{query.trim()}”. In any emergency, call <a href="tel:112">112</a>.
           </p>
-        )}
-
-        {!search && (
-          <Link to="/sos" className="card px-x-link">
-            <span className="icon-tile danger" aria-hidden="true">
-              <Users size={22} />
-            </span>
-            <span className="px-x-call-text">
-              <span className="px-x-call-title">Set up SOS 1 Click Help</span>
-              <span className="px-x-call-sub">Save up to 5 family members or friends. One tap texts them where you are.</span>
-            </span>
-            <ChevronRight size={20} className="text-muted" aria-hidden="true" />
-          </Link>
         )}
       </div>
 

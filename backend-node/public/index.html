@@ -4,13 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>GO-GO Ride – Download the app</title>
-    <meta name="description" content="GO-GO Ride: smart local transport for West Bengal. Bus timetables, arrival alarms, live bus tracking, shared rides and local cars. Download the Android app." />
+    <meta name="description" content="GO-GO Ride: a free Android app for local transport in West Bengal. Bus timetables, arrival alarms and local vehicles." />
+    <link rel="canonical" href="https://go-goride.com/" />
     <meta name="theme-color" content="#0b2a7a" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/assets/icon-192.png" />
     <meta property="og:title" content="GO-GO Ride – Download the app" />
     <meta property="og:description" content="Bus timetables, arrival alarms and local rides for West Bengal." />
-    <meta property="og:image" content="/assets/hero.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://go-goride.com/" />
+    <meta property="og:image" content="https://go-goride.com/assets/hero.jpg" />
+    <!--facts-->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@500;600&display=swap" rel="stylesheet" />
@@ -109,7 +113,8 @@
         <img src="/assets/logo.png" alt="GO-GO Ride" />
         <nav>
           <a href="#install">How to install</a>
-          <a href="#contact">Contact</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
         </nav>
       </div>
     </header>
@@ -122,7 +127,7 @@
             যাত্রা হোক সহজ সরল <span class="o">"GO-GO Ride"</span> অ্যাপে ।।
           </div>
           <h1>Your Journey, <span>Our Responsibility</span></h1>
-          <p class="lead">Smart local transport for West Bengal: bus timetables, arrival alarms, live bus tracking, shared rides and trusted local cars, in one app.</p>
+          <p class="lead">Smart local transport for West Bengal: bus timetables, arrival alarms and local vehicles, in one app.</p>
           <div class="cta">
             <a id="download" class="btn" href="/download/GO-GO-Ride.apk" download aria-disabled="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -139,10 +144,10 @@
         <div class="wrap">
           <h2>What you can do</h2>
           <div class="grid">
-            <div class="card"><div class="ico">🚌</div><h3>Find your bus</h3><p>Search by route, bus number or name and see departure, arrival and fare for your stops.</p></div>
+            <div class="card"><div class="ico">🚌</div><h3>Find your bus</h3><p>Search by stops, bus number or name and see the timetable for your stops.</p></div>
             <div class="card"><div class="ico">⏰</div><h3>Arrival alarms</h3><p>Get a reminder on your phone 30, 15 or 5 minutes before your bus reaches your stop.</p></div>
-            <div class="card"><div class="ico">📍</div><h3>Track &amp; nearby stops</h3><p>See where your bus should be right now and find bus stops around you.</p></div>
-            <div class="card"><div class="ico">🚗</div><h3>Local cars &amp; rides</h3><p>Call verified local drivers directly and book seats on shared rides.</p></div>
+            <div class="card"><div class="ico">📍</div><h3>Track &amp; nearby stops</h3><p>See where your bus should be right now, from its timetable, and find bus stops around you.</p></div>
+            <div class="card"><div class="ico">🚗</div><h3>Local vehicles</h3><p>Find a Toto, car or tourist bus near you and call the driver directly.</p></div>
           </div>
         </div>
       </section>
@@ -164,7 +169,8 @@
     <footer id="contact">
       <div class="wrap row">
         <div>© <span id="year"></span> GO-GO Ride · Made for West Bengal</div>
-        <div id="contact-line">Help: open the app → Profile → Help &amp; Support</div>
+        <div><!--contact--></div>
+        <nav><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/terms">Terms of use</a> · <a href="/privacy">Privacy policy</a></nav>
       </div>
     </footer>
 
@@ -191,27 +197,37 @@
         }
       })()
 
-      // Live numbers and contact details from the API.
+      // Live numbers from the API.
       fetch('/api/stats')
         .then((r) => r.json())
         .then(({ data }) => {
           if (!data) return
           const el = document.getElementById('stats')
-          el.innerHTML = `<span class="stat"><b>${data.buses}</b>buses</span><span class="stat"><b>${data.routes}</b>routes</span><span class="stat"><b>${data.stops}</b>bus stops</span>`
-          el.hidden = false
+          const shown = [[data.buses, 'buses'], [data.stops, 'bus stops']].filter(([count]) => count > 0)
+          el.innerHTML = shown.map(([count, name]) => `<span class="stat"><b>${count.toLocaleString('en-IN')}</b>${name}</span>`).join('')
+          el.hidden = !shown.length
         })
         .catch(() => {})
-      fetch('/api/settings')
-        .then((r) => r.json())
-        .then(({ data }) => {
-          if (!data) return
-          const tel = String(data.contactNumber || '').replace(/[^+\d]/g, '')
-          const parts = []
-          if (data.contactNumber) parts.push(`Call <a href="tel:${tel}">${data.contactNumber}</a>`)
-          if (data.platformEmail) parts.push(`Email <a href="mailto:${data.platformEmail}">${data.platformEmail}</a>`)
-          if (parts.length) document.getElementById('contact-line').innerHTML = parts.join(' · ')
-        })
-        .catch(() => {})
+
+      // An AI assistant inside the browser can search buses here (WebMCP), with the app's own public search.
+      navigator.modelContext?.registerTool?.({
+        name: 'search_buses',
+        description: 'Search buses between two stops in West Bengal, India. Times come from timetables, not live GPS; null means the time is not known.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            from: { type: 'string', description: 'Stop where the passenger gets on, for example "Chandrakona Town"' },
+            to: { type: 'string', description: 'Stop where the passenger gets off, for example "Howrah"' },
+          },
+          required: ['from', 'to'],
+        },
+        annotations: { readOnlyHint: true },
+        async execute({ from, to }) {
+          const reply = await fetch(`/api/buses/search?${new URLSearchParams({ from, to })}`).then((r) => r.json())
+          const buses = (reply.data?.buses ?? []).slice(0, 20).map((b) => ({ name: b.busName, number: b.busNumber, route: b.routeName, departs: b.departureTime, arrives: b.arrivalTime }))
+          return { content: [{ type: 'text', text: JSON.stringify({ message: reply.message, buses }) }] }
+        },
+      })
     </script>
   </body>
 </html>

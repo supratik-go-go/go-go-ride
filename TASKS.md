@@ -7,6 +7,32 @@ Tick a box by changing `- [ ]` to `- [x]`, then run `push-to-github.bat`.
 
 ---
 
+## App v1.17 (2026-12-26)
+
+- [x] New Game page: Play Zone and Scoreboard tabs; Chess, Ludo, Call Break, 29 and Carrom each with Offline (computer), Online and Create room
+- [x] Home: smaller "Hey, Traveller", "Quick Service" without ":-", My Favourite Bus with a blinking heart, "How To Use GO-GO Ride" without "Watch", the Bengali line highlighted, the two boxes under it have only the buttons "Add Bus Info" and "Add Bus Route Info", the whole section smaller, the ticket photo line is now an outlined button, no grey box in From/To, places suggested only after a letter is typed
+- [x] Play Zone: smaller "Join a friend's room" box, "Play Online / With Other Online Players" instead of "Online / Any player", "Play" instead of "Offline", colourful game pictures
+- [x] Daily News: a Share Market News section with prices (TradingView box) and market stories in both languages
+- [x] Daily News: a picture beside each story (the paper's own small copy; text only when there is none)
+- [x] Website go-goride.com: About, Contact, Terms and Privacy pages, robots.txt, sitemap.xml, llms.txt and facts for search engines and AI tools (Hostinger "AI readiness" was 36); no sample phone or email any more
+- [x] My Bookings shows "Coming Soon" (someone with an open booking still sees the list, to cancel it)
+- [x] Bus Details: no "Your trip" box and no red "not on the road" box (the green one stays while the bus is on the road)
+- [x] Bus Details: no "0.0 km" at the stops or beside the times (the bus list has no distances); one time per stop, no "Leaves 03:37 AM"
+- [x] Bus Details: smaller Contact for Booking / Add Alarm box
+- [x] Search results: smaller "From → To" heading, no date line under it (the row of days stays), "Modify search" as an outlined blue button with a "Filters" button at the right end of its line (it was a small icon at the top)
+- [x] Search results and Set Alarm show the bus name instead of the number (a search by number still shows the number, small)
+- [x] Search results: Add Bus opens the same page as Add Bus Info on Home (`/add-bus`); no "Add your preferred bus" under it
+- [x] Add Bus form: no "Ownership Proof" any more; a bus can be sent without a document (owners can still add one in My Buses > Documents)
+- [x] Add Bus form: "Bus Owner Information" is now "Bus Booking Contact" with only the mobile number (shown to passengers) and the booking call times, above Bus & Ticket Photos
+- [x] Add Bus form: Bus Type and Bus Category are buttons under their own heading, no drop-downs
+- [x] Add Bus form: the box on top is small, only the bus picture and "All buses are verified before being listed on GO-GO Ride"
+- [x] Add Bus Info: the second choice is "Upload Ticket Photo" only, no bus photo there (the bus form still takes one)
+- [x] Emergency Call List: 112 is a normal row like Police and Fire, no red box; Local police comes first, with a Bengali line under it; the SOS set-up box is gone (it stays on Home as 1 Click Help)
+- [x] SOS 1 Click Help: smaller SOS button, no Call 112 button, the contact form opens only on "Add contact"
+- [ ] The 23 left-out buses (5,867 becomes 5,890)
+- [ ] Owner: test v1.17 on a real phone, also the offline games (speed of the chess and carrom computer)
+- [ ] Owner: hPanel > AI readiness > Scan again (was 36)
+
 ## New bus list (2026-12-26)
 
 - The Excel `bus-import-template-25-12-26-updated.xlsx` (5,890 rows) replaced the 1,092 old buses on 2026-12-26: 5,867 buses, 1,431 of them "Time not known", 23 left out
@@ -18,6 +44,7 @@ Tick a box by changing `- [ ]` to `- [x]`, then run `push-to-github.bat`.
 
 ## Now — owner
 
+- [ ] Admin → Settings → General Settings: put in your real helpline number and email. The live app still shows the sample ones to users (Emergency Call List, Help & Support, Forgot password), seen 2026-12-26
 - [ ] Admin panel → Local Vehicles: set the right Type (Toto/Auto, Car, Tourist Bus) for listings made before v1.7 — they all start as Car
 - [ ] Test the app on a real phone and note problems:
   - [ ] Search Howrah Station → Esplanade, open bus S12

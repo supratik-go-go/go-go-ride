@@ -21,6 +21,7 @@ const ForgotPassword = p(() => import('./pages/auth/ForgotPassword'))
 const DailyNews = p(() => import('./pages/passenger/DailyNews'))
 const Game = p(() => import('./pages/passenger/Game'))
 const OnlineRoom = p(() => import('./pages/passenger/OnlineRoom'))
+const OfflineGame = p(() => import('./pages/passenger/OfflineGame'))
 const Emergency = p(() => import('./pages/passenger/Emergency'))
 const Sos = p(() => import('./pages/passenger/Sos'))
 const LiveLocation = p(() => import('./pages/passenger/LiveLocation'))
@@ -128,6 +129,7 @@ export default function App() {
             <Route path="local-cars" element={<LocalCars />} />
             <Route path="local-cars/:id" element={<LocalCarDetails />} />
             <Route path="game" element={<Game />} />
+            <Route path="game/offline/:game" element={<OfflineGame />} />
             <Route path="emergency" element={<Emergency />} />
             <Route path="sos" element={<Sos />} />
             <Route path="add-bus" element={<AddBusInfo />} />

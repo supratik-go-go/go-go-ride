@@ -1,7 +1,7 @@
 {
-  "version": "1.16",
-  "versionCode": 18,
-  "notes": "Thousands more buses. Buses whose times we don't know yet are listed too, marked \"Time not known\". Search is faster, and long lists open smoothly.",
+  "version": "1.17",
+  "versionCode": 19,
+  "notes": "Play Chess, Ludo, Call Break, 29 and Carrom against the computer, even without internet. Daily News has photos and share market news. Clearer bus search, bus details and Add Bus pages.",
   "sizeMB": 6.8,
-  "builtAt": "2026-12-26T11:31:42.972Z"
+  "builtAt": "2026-12-26T18:32:09.030Z"
 }

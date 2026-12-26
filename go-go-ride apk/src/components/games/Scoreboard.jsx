@@ -4,15 +4,15 @@ import { gameService } from '../../services'
 import { useAsync } from '../../hooks/useAsync'
 import './games.css'
 
-/** Most points across all online games and Ping Ball. */
-export function Leaderboard() {
+/** Most points across online games, rooms and Ping Ball. */
+export function Scoreboard() {
   const board = useAsync(() => gameService.leaderboard(), [])
   const rows = board.data?.rows ?? []
   const me = board.data?.me
 
   if (board.loading) return <Skeleton height={240} radius={14} />
   if (board.error) return <ErrorState error={board.error} onRetry={board.reload} />
-  if (!rows.length) return <EmptyState icon={<Trophy size={26} />} title="No scores yet" message="Play a game to be the first on the board." />
+  if (!rows.length) return <EmptyState icon={<Trophy size={26} />} title="No scores yet" message="Play an online game to be the first on the Scoreboard." />
 
   return (
     <div className="game-list">

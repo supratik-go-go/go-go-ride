@@ -59,7 +59,7 @@ Icons come from `lucide-react` only. More in [`go-go-ride apk/CONVENTIONS.md`](g
 | `app.js` | Sets up Express: allowed origins, rate limits, static files, mounts every route file under `/api` |
 | `routes/<area>.js` | The addresses for one area: reads and checks the request, checks who may call it, replies |
 | `services/` | Logic shared by several routes or too big for one: bus import, bus search, games, news, reports |
-| `games/` | One engine per game (`seats`, `start`, `turn`, `view`, `move`); `view` never reveals hidden cards |
+| `games/` | One engine per game (`seats`, `start`, `turn`, `view`, `move`); `view` never reveals hidden cards. The app uses the same files for offline games, with the computer players in `bots.js` |
 | `db.js` | The MySQL connection and helpers (`all`, `get`, `run`, `insert`, `update`, `tx`); makes the tables in an empty database on start |
 | `serialize.js` | Turns database rows into the JSON the app receives |
 | `auth.js` | Passwords, sign-in tokens and the guards `requireUser`, `requireAdmin`, ... |

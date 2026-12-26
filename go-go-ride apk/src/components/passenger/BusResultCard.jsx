@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { BusFront, CalendarDays, ChevronRight, Clock, Clock3, IndianRupee, Info, Route as RouteIcon, Star, Timer, CircleX } from 'lucide-react'
 import { Button } from '../ui/Button'
-import { busBadge, formatDateLong, formatMinutes } from '../../utils/format'
+import { busTitle, formatDateLong, formatMinutes } from '../../utils/format'
 import { ratingText } from './helpers'
 import './passenger-ui.css'
 
@@ -18,9 +18,9 @@ export function busDetailsUrl(bus, date) {
 /**
  * One bus on the Search Results screen (design 05): name, its route, the three
  * times and View Details. Not-running buses are greyed with the reason
- * and Change Date / View Other Buses actions.
+ * and Change Date / View Other Buses actions. `showNumber` adds the bus number, for a search by number.
  */
-export function BusResultCard({ bus, date, onChangeDate, onViewOthers }) {
+export function BusResultCard({ bus, date, showNumber = false, onChangeDate, onViewOthers }) {
   const running = bus.isRunning !== false
   const url = busDetailsUrl(bus, date)
   const count = bus.rating?.count ?? 0
@@ -29,13 +29,14 @@ export function BusResultCard({ bus, date, onChangeDate, onViewOthers }) {
   const untimed = bus.departureTime == null
 
   return (
-    <article className={`card px-result ${running ? '' : 'is-off'}`} aria-label={`${busBadge(bus)} ${bus.routeName || ''}`}>
+    <article className={`card px-result ${running ? '' : 'is-off'}`} aria-label={`${busTitle(bus)} ${bus.routeName || ''}`}>
       <div className="px-result-top">
         <span className="px-result-icon" aria-hidden="true">
           <BusFront size={18} />
         </span>
         <Link to={url} className="px-result-title">
-          <span className={`px-result-badge ${bus.routeNumber || bus.route?.routeNumber || bus.busNumber ? '' : 'is-name'}`}>{busBadge(bus)}</span>
+          <span className="px-result-badge">{busTitle(bus)}</span>
+          {showNumber && bus.busNumber && bus.busName && <span className="px-result-number">{bus.busNumber}</span>}
           {/* No "Your trip" chip here (owner, 2026-12-11: too tall on a phone); the search above already shows it. */}
           {bus.routeName && (
             <span className="px-result-route" title="Bus route">

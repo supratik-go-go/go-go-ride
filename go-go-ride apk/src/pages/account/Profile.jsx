@@ -147,7 +147,7 @@ export default function Profile() {
                 <MenuRow to="/owner/buses" icon={BusFront} hint="Track approval status and timetables">
                   My Buses
                 </MenuRow>
-                <MenuRow to="/owner/buses/new" icon={SquarePlus} hint="List a new bus with its route and documents">
+                <MenuRow to="/owner/buses/new" icon={SquarePlus} hint="List a new bus with its route and timings">
                   Add Bus
                 </MenuRow>
               </>

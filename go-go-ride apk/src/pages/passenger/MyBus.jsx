@@ -20,7 +20,7 @@ function BusCard({ bus, onRemove }) {
           <strong className="truncate">{name}</strong>
           {bus.route?.name && <span className="px-x-bus-route">{bus.route.name}</span>}
         </Link>
-        <button type="button" className="icon-btn px-x-heart" onClick={() => onRemove(bus)} aria-label={`Remove ${name} from My Bus`} title="Remove from My Bus">
+        <button type="button" className="icon-btn px-x-heart" onClick={() => onRemove(bus)} aria-label={`Remove ${name} from My Favourite Bus`} title="Remove from My Favourite Bus">
           <Heart size={22} fill="currentColor" />
         </button>
       </div>
@@ -72,7 +72,7 @@ export default function MyBus() {
     try {
       await profileService.removeFavorite('BUS', bus.id)
       updateFavoriteCache('BUS', bus.id, false)
-      toast.success(`Removed ${bus.busName || bus.busNumber} from My Bus`)
+      toast.success(`Removed ${bus.busName || bus.busNumber} from My Favourite Bus`)
     } catch (err) {
       // put it back where it was
       q.setData((d) => {
@@ -87,7 +87,7 @@ export default function MyBus() {
   const count = buses.length
   return (
     <div className="px-page px-narrow">
-      <PageHeader title="My Bus" subtitle={count ? `${count} saved ${count === 1 ? 'bus' : 'buses'}` : 'Your favourite buses'} />
+      <PageHeader title="My Favourite Bus" subtitle={count ? `${count} saved ${count === 1 ? 'bus' : 'buses'}` : 'Buses you have saved'} />
 
       {q.loading && !q.data ? (
         <div className="stack">
@@ -100,7 +100,7 @@ export default function MyBus() {
       ) : !count ? (
         <EmptyState
           icon={<Heart size={26} />}
-          title="No buses in My Bus yet"
+          title="No favourite buses yet"
           message="Tap the heart on any bus to add it here"
           action={
             <Button to="/home" icon={<Search size={17} />}>
@@ -115,7 +115,7 @@ export default function MyBus() {
           ))}
           <p className="px-x-note">
             <Heart size={16} aria-hidden="true" />
-            <span>Tap the heart on a card to remove that bus from My Bus.</span>
+            <span>Tap the heart on a card to remove that bus from here.</span>
           </p>
         </div>
       )}

@@ -21,6 +21,8 @@ import games from './routes/games.js'
 import community from './routes/community.js'
 import myRides from './routes/myRides.js'
 import morningQuotes from './routes/morningQuotes.js'
+import busUpdate from './routes/busUpdate.js'
+import site from './routes/site.js'
 
 export const app = express()
 
@@ -81,17 +83,16 @@ app.use(
   }),
 )
 
-// Link required by the App Store and Google Play listings.
-app.get('/privacy', (req, res) => res.sendFile('privacy.html', { root: config.publicDir }))
-
-// go-goride.com itself: a one-page "Download the app" site (no other website is hosted).
-app.use(express.static(config.publicDir, { index: 'index.html', maxAge: '1h' }))
+// go-goride.com itself: the "Download the app" page with About, Contact, Terms and Privacy (the last
+// is required by the App Store and Google Play). robots.txt, sitemap.xml and llms.txt are plain files.
+app.use(site)
+app.use(express.static(config.publicDir, { index: false, maxAge: '1h' }))
 
 app.get(config.apiPrefix, (req, res) =>
   res.json({ name: 'GO-GO Ride API', tagline: 'Smart local transport for West Bengal', version: '1.0.0' }),
 )
 
-for (const router of [platform, auth, profile, buses, network, alarms, cars, bookings, messaging, admin, contributions, games, community, myRides, morningQuotes]) {
+for (const router of [platform, auth, profile, buses, network, alarms, cars, bookings, messaging, admin, contributions, games, community, myRides, morningQuotes, busUpdate]) {
   app.use(config.apiPrefix, router)
 }
 

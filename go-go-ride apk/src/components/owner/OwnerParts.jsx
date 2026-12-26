@@ -1,36 +1,29 @@
-import { BadgeCheck, CircleCheck, FileSearch, Hourglass, ShieldCheck, XCircle } from 'lucide-react'
+import { BadgeCheck, FileSearch, Hourglass, ShieldCheck, XCircle } from 'lucide-react'
 import busSide from '../../assets/brand/bus-side.jpg'
 import '../../pages/owner/owner.css'
 
 const cx = (...c) => c.filter(Boolean).join(' ')
 
-/** Design 08 hero: "For Bus Owners Only" with the verified-listing promise. */
-export function OwnerOnlyBanner({ title = 'For Bus Owners Only', children, compact }) {
+/** The small box on top of the Add Bus form: a bus and the verified-listing promise. */
+export function VerifiedBanner() {
   return (
-    <div className={cx('own-banner', compact && 'compact')}>
+    <div className="own-banner">
       <div className="own-banner-art" aria-hidden="true">
         <img src={busSide} alt="" draggable="false" />
         <span className="own-banner-shield">
-          <ShieldCheck size={26} />
+          <ShieldCheck size={15} />
         </span>
       </div>
-      <div className="own-banner-text">
-        <h2>{title}</h2>
-        {children || (
-          <p>Only authorized bus owners can add their bus. We verify your details to keep our platform safe and reliable.</p>
-        )}
-        <div className="own-banner-pill">
-          <CircleCheck size={18} />
-          <span>All buses are verified before being listed on GO-GO Ride</span>
-        </div>
-      </div>
+      <p className="own-banner-text">
+        All buses are verified before being listed on <span className="nowrap">GO-GO</span> Ride
+      </p>
     </div>
   )
 }
 
 const STEPS = [
   { key: 'PENDING', icon: Hourglass, title: 'Pending', text: 'Submitted and waiting in the queue' },
-  { key: 'UNDER_REVIEW', icon: FileSearch, title: 'Under review', text: 'Our team is checking your documents' },
+  { key: 'UNDER_REVIEW', icon: FileSearch, title: 'Under review', text: 'Our team is checking your bus details' },
   { key: 'APPROVED', icon: BadgeCheck, title: 'Approved', text: 'Live — passengers can find your bus' },
 ]
 

@@ -18,7 +18,7 @@ const ROLES = [
 
 const SUBTITLES = {
   PASSENGER: 'Save favourite routes, set arrival alarms and keep your bookings in one place.',
-  BUS_OWNER: 'Create your owner account, then add your first bus with its timetable and documents.',
+  BUS_OWNER: 'Create your owner account, then add your first bus with its timetable.',
   DRIVER: 'Create your driver account, then list your car so passengers nearby can call you.',
 }
 
@@ -316,7 +316,7 @@ export default function Register() {
         {role !== 'PASSENGER' && (
           <p className="text-xs text-muted row" style={{ '--gap': '6px', justifyContent: 'center' }}>
             <ShieldCheck size={14} />
-            {role === 'BUS_OWNER' ? 'Buses go live after our team reviews the documents.' : 'Our team checks listings and adds a Verified badge.'}
+            {role === 'BUS_OWNER' ? 'Buses go live after our team checks them.' : 'Our team checks listings and adds a Verified badge.'}
           </p>
         )}
       </form>

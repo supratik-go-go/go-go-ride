@@ -4,7 +4,9 @@ import {
   ArrowUpDown,
   Bell,
   BusFront,
+  Camera,
   CaseSensitive,
+  ChevronRight,
   Crosshair,
   FileText,
   Hash,
@@ -221,7 +223,7 @@ export default function Home() {
       <section className="px-hello">
         <div>
           <h1>
-            Hello{greetingName ? `, ${greetingName}` : ''} <span aria-hidden="true">👋</span>
+            Hey{greetingName ? `, ${greetingName}` : ''} <span aria-hidden="true">👋</span>
           </h1>
           <p>Where do you want to go today?</p>
         </div>
@@ -381,7 +383,7 @@ export default function Home() {
           {/* ---------------- quick actions ---------------- */}
           <section className="card px-quick-card" aria-labelledby="px-quick-title" style={{ order: 2 }}>
             <h2 id="px-quick-title" className="px-quick-title">
-              Quick Service :-
+              Quick Service
             </h2>
             <nav className="px-quick" aria-label="Quick actions">
               <Link to="/emergency" className="px-quick-tile">
@@ -401,12 +403,14 @@ export default function Home() {
                 <span>Live Location Track</span>
               </Link>
               <Link to="/my-bus" className="px-quick-tile">
-                <span className="px-quick-emoji" aria-hidden="true">🚍</span>
-                <span>My Bus</span>
+                <span className="px-quick-emoji px-quick-heart" aria-hidden="true">❤️</span>
+                <span>My Favourite Bus</span>
               </Link>
               <Link to="/how-to-use" className="px-quick-tile">
                 <span className="px-quick-emoji" aria-hidden="true">🎬</span>
-                <span>Watch How to Use GO-GO Ride</span>
+                <span>
+                  How To Use <span className="nowrap">GO-GO</span> Ride
+                </span>
               </Link>
             </nav>
           </section>
@@ -420,18 +424,20 @@ export default function Home() {
             </p>
             <div className="px-help-grid">
               <Link to="/add-bus" className="px-help-tile">
-                <BusFront size={26} />
-                <span className="px-help-name">Missing Bus Info..</span>
-                <span className="px-help-add">+ Add</span>
+                <BusFront size={22} />
+                <span className="px-help-add">Add Bus Info</span>
               </Link>
               <Link to="/add-route" className="px-help-tile">
-                <Route size={26} />
-                <span className="px-help-name">Missing Bus Route Info..</span>
-                <span className="px-help-add">+ Add</span>
+                <Route size={22} />
+                <span className="px-help-add">Add Bus Route Info</span>
               </Link>
             </div>
             <Link to="/add-bus/ticket" className="px-help-ticket">
-              Just Upload your Ticket <span aria-hidden="true">🎫</span> photo
+              <Camera size={18} className="px-help-ticket-icon" aria-hidden="true" />
+              <span>
+                Just Upload your Ticket <span aria-hidden="true">🎫</span> photo
+              </span>
+              <ChevronRight size={17} className="px-help-ticket-icon" aria-hidden="true" />
             </Link>
           </section>
 

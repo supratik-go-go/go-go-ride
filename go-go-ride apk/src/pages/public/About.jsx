@@ -58,13 +58,13 @@ const OFFERS = [
     icon: BusFront,
     tone: '',
     title: 'For bus owners',
-    text: 'List your bus with its route, timetable and documents. Once approved, riders across the city can find it - and you can mark non-operating days.',
+    text: 'List your bus with its route and timetable. Once approved, riders across the city can find it - and you can mark non-operating days.',
   },
 ]
 
 const STEPS = [
-  { icon: Upload, title: 'Owner submits', text: 'Bus number, route, timetable and service days - with RC book, route permit and insurance documents.' },
-  { icon: FileCheck2, title: 'Documents checked', text: 'Our admin team reviews the documents and the timetable before anything goes public.' },
+  { icon: Upload, title: 'Owner submits', text: 'Bus number, route, timetable and service days.' },
+  { icon: FileCheck2, title: 'Details checked', text: 'Our admin team reviews the details and the timetable before anything goes public.' },
   { icon: BadgeCheck, title: 'Approved & listed', text: 'Only approved buses appear in search. Rejections always come with a reason the owner can fix.' },
   { icon: RefreshCw, title: 'Re-reviewed on change', text: 'When an owner edits an approved bus, it goes back to review - so timings stay trustworthy.' },
 ]

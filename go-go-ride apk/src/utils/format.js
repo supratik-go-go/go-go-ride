@@ -153,6 +153,9 @@ export function initials(name) {
 // Many buses are known only by name (no route or registration number), so the name is the last resort.
 export const busBadge = (bus) => bus?.routeNumber || bus?.route?.routeNumber || bus?.busNumber || bus?.busName || ''
 
+/** What passengers know a bus by: its name, or its number when it has no name (owner, 2026-12-26). */
+export const busTitle = (bus) => bus?.busName || busBadge(bus)
+
 /** serviceDays arrives as "MON,TUE" and is sent as ["MON","TUE"]. */
 export const splitDays = (value) => (Array.isArray(value) ? value : String(value || '').split(',').filter(Boolean))
 

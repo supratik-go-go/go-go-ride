@@ -28,6 +28,6 @@ export const morningQuoteService = {
 }
 
 export const newsService = {
-  /** { lang: 'en' | 'bn', category: 'national' | 'international' | 'local' } */
+  /** { lang: 'en' | 'bn', category: 'national' | 'international' | 'local' | 'market' } */
   latest: (params) => http.get('/news', params),
 }

@@ -21,10 +21,10 @@ function Face({ card }) {
   )
 }
 
-function TableCard({ card }) {
+function TableCard({ card, faded }) {
   if (!card) return <span className="game-callbreak-slot" />
   return (
-    <span className={`game-callbreak-card ${red(card) ? 'red' : ''}`} aria-label={cardName(card)}>
+    <span className={`game-callbreak-card ${red(card) ? 'red' : ''} ${faded ? 'faded' : ''}`} aria-label={cardName(card)}>
       <Face card={card} />
     </span>
   )
@@ -34,7 +34,9 @@ function TableCard({ card }) {
 export function CallbreakBoard({ view, seat, myTurn, disabled, finished, players, onMove }) {
   const name = (s) => (s === seat ? 'You' : players.find((p) => p.seat === s)?.name ?? 'Player')
   const blocked = disabled || !myTurn
-  const inTrick = (s) => view.trick.find((p) => p.seat === s)?.card
+  // A finished trick stays on the table, faded, until someone leads the next one.
+  const stale = view.phase === 'play' && !view.trick.length
+  const inTrick = (s) => (stale ? view.last?.plays ?? [] : view.trick).find((p) => p.seat === s)?.card
   const trickNo = Math.min(view.won.reduce((sum, w) => sum + w, 0) + 1, 13)
 
   const status = () => {
@@ -74,7 +76,7 @@ export function CallbreakBoard({ view, seat, myTurn, disabled, finished, players
                   Bid {view.bids[s] ?? '–'} · Won {view.won[s]}
                 </small>
               </div>
-              <TableCard card={inTrick(s)} />
+              <TableCard card={inTrick(s)} faded={stale} />
             </div>
           )
         })}

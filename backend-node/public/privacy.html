@@ -4,6 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Privacy Policy - GO-GO Ride</title>
+    <meta name="description" content="What information the GO-GO Ride app collects, why, and the choices you have." />
+    <link rel="canonical" href="https://go-goride.com/privacy" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <style>
       body { margin: 0; background: #fff; color: #0f1b3d; font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
       main { max-width: 720px; margin: 0 auto; padding: 32px 16px 56px; }
@@ -17,7 +20,7 @@
   <body>
     <main>
       <h1>Privacy Policy</h1>
-      <p class="updated">GO-GO Ride · Last updated 3 November 2026</p>
+      <p class="updated">GO-GO Ride · Last updated 26 December 2026</p>
       <p>GO-GO Ride is a local transport app for West Bengal. This policy explains what information the app collects, why, and the choices you have.</p>
 
       <h2>Information we collect</h2>
@@ -37,7 +40,7 @@
       <ul>
         <li><strong>Hosting:</strong> our server and database are hosted by Hostinger.</li>
         <li><strong>Maps:</strong> map images are loaded from OpenStreetMap, which can see your device's IP address when they load.</li>
-        <li><strong>Daily News:</strong> tapping a headline opens the publisher's website, where their own privacy policy applies.</li>
+        <li><strong>Daily News:</strong> the pictures beside the headlines load from the publishers' own servers, which receive your phone's internet address. Tapping a headline opens the publisher's website, where their own privacy policy applies. Share Market News shows prices in a box from TradingView, which loads only when you open that section. TradingView then receives your phone's internet address, and its own privacy policy applies.</li>
         <li><strong>Drivers and bus owners:</strong> if you call a driver or a bus operator, they will see your phone number.</li>
       </ul>
 
@@ -52,15 +55,8 @@
       <p>If this policy changes we will update this page and the date at the top.</p>
 
       <h2>Contact us</h2>
-      <p id="contact">Use Help &amp; Support in the app.</p>
+      <p><!--contact--></p>
+      <p><a href="/">GO-GO Ride home page</a></p>
     </main>
-    <script>
-      fetch('/api/settings')
-        .then((r) => r.json())
-        .then(({ data }) => {
-          if (data?.platformEmail) document.getElementById('contact').textContent = `Email ${data.platformEmail}, or use Help & Support in the app.`
-        })
-        .catch(() => {})
-    </script>
   </body>
 </html>

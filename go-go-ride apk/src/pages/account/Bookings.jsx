@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { CalendarDays, CalendarX2, Search, Ticket, Users, Wallet } from 'lucide-react'
+import { CalendarCheck, CalendarDays, CalendarX2, Search, Ticket, Users, Wallet } from 'lucide-react'
 import { Button, EmptyState, ErrorState, RouteBadge, SkeletonList, StatusBadge, Tabs } from '../../components/ui'
+import { useAuth } from '../../context/AuthContext'
 import { useAsync } from '../../hooks/useAsync'
 import { bookingService } from '../../services'
 import { busBadge, formatCurrency, formatDate, label, relativeDayLabel } from '../../utils/format'
@@ -122,7 +123,44 @@ function BookingCard({ booking: b }) {
   )
 }
 
+/**
+ * "Coming Soon" (owner, 2026-12-26): seat booking is off for now. Local vehicles can still be
+ * booked, so someone with an open booking keeps the list, to see or cancel it. Not admins:
+ * the server sends them everyone's bookings, and they have Admin > Bookings.
+ */
 export default function Bookings() {
+  const { isAdmin } = useAuth()
+  const mine = useAsync(async () => {
+    if (isAdmin) return false
+    const res = await Promise.all(['CONFIRMED', 'PENDING'].map((status) => bookingService.list({ limit: 1, status })))
+    return res.some((r) => r.meta?.total > 0)
+  }, [isAdmin])
+  if (mine.data) return <BookingList />
+  return (
+    <AccountPage title="My Bookings">
+      {mine.loading ? (
+        <SkeletonList count={1} height={220} />
+      ) : mine.error ? (
+        <ErrorState error={mine.error} onRetry={() => mine.reload()} />
+      ) : (
+        <div className="card acc-soon">
+          <EmptyState
+            icon={<CalendarCheck size={28} />}
+            title="Coming Soon"
+            message="Soon you can book your bus seat here. For now, call the booking number on the bus's page."
+            action={
+              <Button to="/home" icon={<Search size={17} />}>
+                Find a bus
+              </Button>
+            }
+          />
+        </div>
+      )}
+    </AccountPage>
+  )
+}
+
+function BookingList() {
   const [params, setParams] = useSearchParams()
   const tab = TABS.some((t) => t.value === params.get('tab')) ? params.get('tab') : 'all'
   const current = TABS.find((t) => t.value === tab)

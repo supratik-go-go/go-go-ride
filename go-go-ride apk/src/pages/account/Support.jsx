@@ -70,8 +70,8 @@ const FAQS = [
     q: 'How do I book or cancel a seat?',
     a: (
       <>
-        Book from a bus or ride page and choose to pay cash on board or online. To cancel, open the booking in <Link to="/bookings">My Bookings</Link> and tap{' '}
-        <strong>Cancel booking</strong>. Paid bookings are marked for a refund to the original payment method. Completed trips can&apos;t be cancelled.
+        Booking a bus seat in the app is coming soon. For now, open the bus and call its booking number. If you booked a local vehicle here, open it in{' '}
+        <Link to="/bookings">My Bookings</Link> and tap <strong>Cancel booking</strong> to cancel.
       </>
     ),
   },
@@ -79,8 +79,7 @@ const FAQS = [
     q: 'How can I list my bus on GO-GO Ride?',
     a: (
       <>
-        <Link to="/register?role=BUS_OWNER">Register as a bus owner</Link>, then add your bus with its number, stops and timings, service days and documents (RC book, route
-        permit, insurance). Our team reviews every submission - approved buses appear in search. Editing an approved bus sends it back for a quick review.
+        <Link to="/register?role=BUS_OWNER">Register as a bus owner</Link>, then add your bus with its number, stops and timings, and service days. Our team reviews every submission - approved buses appear in search. Editing an approved bus sends it back for a quick review.
       </>
     ),
   },

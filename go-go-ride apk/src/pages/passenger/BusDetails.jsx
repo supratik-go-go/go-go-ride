@@ -119,8 +119,6 @@ export default function BusDetails() {
   const first = timetable[0]
   const last = timetable[timetable.length - 1]
   const untimed = Boolean(first) && !first.departureTime
-  const boarding = timetable.find((t) => (t.stop?.id ?? t.stopId) === fromId)
-  const dropping = timetable.find((t) => (t.stop?.id ?? t.stopId) === toId)
   const availability = bus.availability ?? { isRunning: true }
   const running = availability.isRunning !== false
   // Where the bus should be now, from the timetable (no GPS); only for today's date.
@@ -190,11 +188,11 @@ export default function BusDetails() {
               {/* The icon calls too, not only the number. */}
               {bus.contactNumber ? (
                 <a href={`tel:${contactDigits}`} className="px-cr-icon" aria-label={`Call ${formatContact(bus.contactNumber)}`}>
-                  <Phone size={24} />
+                  <Phone size={18} />
                 </a>
               ) : (
                 <span className="px-cr-icon">
-                  <Phone size={24} />
+                  <Phone size={18} />
                 </span>
               )}
               <div className="px-cr-text">
@@ -215,7 +213,7 @@ export default function BusDetails() {
             </div>
             <button type="button" className="px-cr-cell px-cr-rating px-cr-alarm" onClick={goAlarm} aria-label="Add an alarm for this bus">
               <span className="px-cr-icon px-alarm-bell">
-                <BellRing size={24} />
+                <BellRing size={18} />
               </span>
               <div className="px-cr-text">
                 <span className="px-cr-value">+ Add Alarm</span>
@@ -223,7 +221,7 @@ export default function BusDetails() {
                   এখন যাত্রা হবে নিশ্চিন্তে 😀
                 </span>
               </div>
-              <ChevronRight size={22} className="px-cr-chev" />
+              <ChevronRight size={18} className="px-cr-chev" />
             </button>
           </section>
 
@@ -247,16 +245,8 @@ export default function BusDetails() {
                   {first.departureTime12h} <ArrowRight size={14} /> {last.arrivalTime12h}
                 </span>
                 {bus.journey?.durationLabel && <span>· {bus.journey.durationLabel}</span>}
-                {bus.journey?.totalDistanceKm != null && <span>· {Number(bus.journey.totalDistanceKm).toFixed(1)} km</span>}
+                {bus.journey?.totalDistanceKm > 0 && <span>· {Number(bus.journey.totalDistanceKm).toFixed(1)} km</span>}
               </p>
-            )}
-            {boarding && dropping && (boarding.sequence ?? 0) < (dropping.sequence ?? 0) && (
-              <div className="px-mytrip">
-                <span className="text-xs fw-600 text-accent">YOUR TRIP</span>
-                <span className="fw-600 text-sm">
-                  {boarding.stop?.name} {!untimed && boarding.departureTime12h} <ArrowRight size={13} /> {dropping.stop?.name} {!untimed && dropping.arrivalTime12h}
-                </span>
-              </div>
             )}
             {live && <BusNow est={live} />}
             {items.length ? (
@@ -360,25 +350,17 @@ export default function BusDetails() {
   )
 }
 
-/** One line over the stops: green while the bus is on the road, red when it isn't (owner, 2026-12-10). */
+/** One line over the stops while the bus is on the road; nothing otherwise (owner, 2026-12-26: no red box). */
 function BusNow({ est }) {
-  if (est.status === 'NO_DATA') return null
-  const onRoad = est.status === 'AT_STOP' || est.status === 'MOVING'
+  if (est.status !== 'AT_STOP' && est.status !== 'MOVING') return null
   const next = est.nextIndex != null ? est.stops[est.nextIndex] : null
-  const title = onRoad
-    ? 'Bus is on the road now'
-    : est.status === 'NOT_STARTED'
-      ? 'Not started yet'
-      : est.status === 'COMPLETED'
-        ? "Today's trip has finished"
-        : 'Not running today'
-  let sub = est.status === 'NOT_RUNNING' ? '' : est.label
+  let sub = est.label
   if (est.status === 'MOVING' && next && est.minutesToNext != null) sub += ` · ${next.name} in ${est.minutesToNext} min`
   return (
-    <div className={`px-busnow ${onRoad ? 'is-on' : 'is-off'}`} role="status">
+    <div className="px-busnow" role="status">
       <span className="px-busnow-dot" aria-hidden="true" />
       <div style={{ minWidth: 0 }}>
-        <div className="fw-600">{title}</div>
+        <div className="fw-600">Bus is on the road now</div>
         <div className="text-xs">{sub ? `${sub} · ` : ''}Estimated from the timetable</div>
       </div>
     </div>

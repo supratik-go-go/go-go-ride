@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ExternalLink, Newspaper } from 'lucide-react'
+import { MarketPrices } from '../../components/passenger/MarketPrices'
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '../../components/ui'
 import { newsService } from '../../services'
 import { useAsync } from '../../hooks/useAsync'
@@ -18,6 +19,7 @@ const TEXT = {
     national: 'National',
     international: 'International',
     local: 'West Bengal',
+    market: 'Share Market News',
     empty: 'No news right now',
     tryLater: 'Please check again in a little while.',
     note: 'Tap a headline to read it on the publisher’s site.',
@@ -26,13 +28,14 @@ const TEXT = {
     national: 'জাতীয়',
     international: 'আন্তর্জাতিক',
     local: 'পশ্চিমবঙ্গ',
+    market: 'শেয়ার বাজারের খবর',
     empty: 'এখন কোনও খবর নেই',
     tryLater: 'একটু পরে আবার দেখুন।',
     note: 'পুরো খবর পড়তে শিরোনামে ট্যাপ করুন।',
   },
 }
 
-const CATEGORIES = ['national', 'international', 'local']
+const CATEGORIES = ['national', 'international', 'local', 'market']
 
 function savedLanguage() {
   try {
@@ -40,6 +43,25 @@ function savedLanguage() {
   } catch {
     return 'en'
   }
+}
+
+/** The paper's own photo. A story without one, or whose photo doesn't load, is shown as text only. */
+function NewsPicture({ src }) {
+  const [failed, setFailed] = useState(false)
+  if (!src || failed) return null
+  return (
+    <img
+      className="px-news-pic"
+      src={src}
+      alt=""
+      width="104"
+      height="78"
+      loading="lazy"
+      decoding="async"
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+    />
+  )
 }
 
 export default function DailyNews() {
@@ -78,10 +100,12 @@ export default function DailyNews() {
         ))}
       </div>
 
+      {category === 'market' && <MarketPrices lang={lang} />}
+
       {news.loading ? (
         <div className="px-news-list" aria-busy="true">
           {Array.from({ length: 6 }, (_, i) => (
-            <Skeleton key={i} height={86} radius={14} />
+            <Skeleton key={i} height={102} radius={14} />
           ))}
         </div>
       ) : news.error && !items.length ? (
@@ -93,14 +117,17 @@ export default function DailyNews() {
           <div className="px-news-list" lang={lang}>
             {items.map((item) => (
               <a key={item.url} className="card px-news-item" href={item.url} target="_blank" rel="noopener noreferrer">
-                <h2>{item.title}</h2>
-                <p>
-                  <span>
-                    {item.source}
-                    {item.publishedAt ? ` · ${timeAgo(item.publishedAt)}` : ''}
-                  </span>
-                  <ExternalLink size={15} aria-hidden="true" />
-                </p>
+                <NewsPicture src={item.image} />
+                <div>
+                  <h2>{item.title}</h2>
+                  <p>
+                    <span>
+                      {item.source}
+                      {item.publishedAt ? ` · ${timeAgo(item.publishedAt)}` : ''}
+                    </span>
+                    <ExternalLink size={15} aria-hidden="true" />
+                  </p>
+                </div>
               </a>
             ))}
           </div>

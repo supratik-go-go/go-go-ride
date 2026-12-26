@@ -246,6 +246,8 @@
   color: var(--text);
   padding: 4px 0;
 }
+/* The caret already shows which box is active (owner: no grey box around it). */
+.stop-input-field:focus { box-shadow: none; }
 .stop-input-field::placeholder { color: var(--placeholder); font-weight: 400; }
 .stop-suggest {
   position: absolute;

@@ -9,7 +9,8 @@ import { Button } from '../ui/Button'
 import { Spinner } from '../ui/LoadingSpinner'
 
 /**
- * Bus-stop autocomplete backed by GET /stops?search=.
+ * Bus-stop autocomplete backed by GET /stops?search=. Places are suggested only once a letter is
+ * typed, never on a tap alone (owner's design).
  * `value` is { id, name } | null; typing clears the id until a suggestion is picked
  * (the search API also accepts a free-text name, so an unpicked name still works).
  */
@@ -27,8 +28,11 @@ export function StopInput({ value, onChange, placeholder = 'Enter stop', label, 
     setText(value?.name ?? '')
   }, [value?.id, value?.name])
 
+  // For a moment after each letter the list still belongs to the text before it.
+  const waiting = loading || debounced !== text
+
   useEffect(() => {
-    if (!open) return undefined
+    if (!open || !debounced.trim()) return undefined
     let alive = true
     setLoading(true)
     stopService
@@ -82,10 +86,11 @@ export function StopInput({ value, onChange, placeholder = 'Enter stop', label, 
           aria-expanded={open}
           aria-controls={listId}
           aria-autocomplete="list"
-          onFocus={() => setOpen(true)}
           onChange={(e) => {
+            const typed = Boolean(e.target.value.trim())
             setText(e.target.value)
-            setOpen(true)
+            setOpen(typed)
+            if (!typed) setItems([])
             setActive(-1)
             onChange?.(e.target.value ? { id: null, name: e.target.value } : null)
           }}
@@ -99,12 +104,12 @@ export function StopInput({ value, onChange, placeholder = 'Enter stop', label, 
       </div>
       {open && (
         <ul className="stop-suggest" id={listId} role="listbox">
-          {loading && !items.length && (
+          {waiting && !items.length && (
             <li className="stop-suggest-empty">
               <Spinner size={16} /> Searching…
             </li>
           )}
-          {!loading && !items.length && <li className="stop-suggest-empty">No stops match “{text}”</li>}
+          {!waiting && !items.length && <li className="stop-suggest-empty">No stops match “{text}”</li>}
           {items.map((s, i) => (
             <li
               key={s.id}
@@ -121,7 +126,7 @@ export function StopInput({ value, onChange, placeholder = 'Enter stop', label, 
                 <span className="fw-500">{s.name}</span>
                 {s.area && <span className="text-xs text-muted"> · {s.area}</span>}
               </span>
-              {s.busesAvailable > 0 && <span className="text-xs text-muted nowrap">{s.busesAvailable} buses</span>}
+              {s.busesAvailable > 0 && <span className="text-xs text-muted nowrap">{s.busesAvailable} {s.busesAvailable === 1 ? 'bus' : 'buses'}</span>}
             </li>
           ))}
         </ul>

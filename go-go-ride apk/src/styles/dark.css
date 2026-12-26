@@ -229,8 +229,7 @@
 /* bus details */
 [data-theme='dark'] .px-avail.is-ok { color: var(--success-ink); border-color: var(--success-line); }
 [data-theme='dark'] .px-avail.is-off { color: var(--danger-ink); border-color: var(--danger-line); }
-[data-theme='dark'] .px-busnow.is-on { color: var(--success-ink); border-color: var(--success-line); }
-[data-theme='dark'] .px-busnow.is-off { color: var(--danger-ink); border-color: var(--danger-line); }
+[data-theme='dark'] .px-busnow { color: var(--success-ink); border-color: var(--success-line); }
 [data-theme='dark'] .px-bus-actions { background: rgba(22, 29, 48, 0.94); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
 [data-theme='dark'] .px-notice,
 [data-theme='dark'] .px-notice.is-link:hover { color: var(--accent-ink); }
@@ -279,19 +278,15 @@
 
 [data-theme='dark'] .own-banner { background: linear-gradient(135deg, #172242 0%, var(--surface) 60%, var(--surface) 100%); }
 [data-theme='dark'] .own-banner-shield { border-color: var(--surface); }
-[data-theme='dark'] .own-banner-pill { background: rgba(111, 143, 240, 0.14); }
+[data-theme='dark'] .own-banner-art img { mix-blend-mode: normal; border-radius: 8px; }
 [data-theme='dark'] .own-icon-btn.danger:hover:not(:disabled),
 [data-theme='dark'] .own-status-card.rejected,
 [data-theme='dark'] .own-up-item.failed { border-color: var(--danger-line); }
-[data-theme='dark'] .own-doc-tiles.own-invalid .own-doc-tile:not(.has-file),
 [data-theme='dark'] .own-days.own-invalid .own-day:not(.on) { border-color: var(--danger); }
 [data-theme='dark'] .own-choice-chip.active.green { color: var(--success-ink); }
 [data-theme='dark'] .own-choice-chip.active.blue { color: var(--info-ink); }
 [data-theme='dark'] .own-choice-chip.active.violet { border-color: #8f74ff; background: #262046; color: #c9baff; }
-[data-theme='dark'] .own-choice-chip.violet svg,
-[data-theme='dark'] .own-doc-icon.violet { color: #a48bff; }
-[data-theme='dark'] .own-doc-file { background: var(--surface); border-color: var(--success-line); color: var(--success-ink); }
-[data-theme='dark'] .own-doc-remove:hover { background: var(--danger-50); }
+[data-theme='dark'] .own-choice-chip.violet svg { color: #a48bff; }
 [data-theme='dark'] .own-notice.orange { color: var(--accent-ink); }
 [data-theme='dark'] .own-notice.orange .own-notice-icon { background: var(--surface); }
 [data-theme='dark'] .own-notice.green { border-color: var(--success-line); color: var(--success-ink); }

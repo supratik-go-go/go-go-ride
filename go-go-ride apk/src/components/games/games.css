@@ -1,13 +1,31 @@
-/* Online games: lobby, room, chess board and leaderboard. Classes are prefixed `game-`. */
+/* Games: Play Zone, table, chess board and Scoreboard. Classes are prefixed `game-`. */
 
 .game-list { display: flex; flex-direction: column; gap: 10px; }
 .game-card { display: flex; flex-direction: column; gap: 12px; padding: 14px; }
 .game-card-head { display: flex; align-items: center; gap: 12px; }
+.game-art { width: 54px; height: 54px; flex-shrink: 0; border-radius: 13.5px; box-shadow: 0 4px 10px rgba(11, 28, 74, 0.22); }
 .game-card-head h2 { margin: 0; font-size: var(--fs-md); font-weight: 700; color: var(--text); }
 .game-card-head p { margin: 0; font-size: var(--fs-xs); color: var(--muted); }
-.game-card-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.game-card-row { flex-direction: row; align-items: center; justify-content: space-between; }
+.game-card-row .game-card-head { min-width: 0; }
+.game-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.game-mode { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; min-width: 0; min-height: 76px; padding: 8px 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--primary-50); color: var(--primary); text-align: center; }
+.game-mode b { margin-top: 2px; font-size: var(--fs-sm); font-weight: 600; line-height: 1.25; }
+.game-mode small { font-size: var(--fs-xs); line-height: 1.25; color: var(--muted); text-wrap: balance; }
+.game-mode:active { border-color: var(--primary); }
+@media (max-width: 350px) {
+  .game-modes { gap: 6px; }
+  .game-mode { padding: 8px 2px; }
+  .game-mode b { font-size: 11.5px; }
+  .game-mode small { font-size: 11px; }
+}
+.game-mode:disabled { opacity: 0.6; }
+.game-more { margin: 8px 0 0; font-size: var(--fs-md); font-weight: 700; color: var(--text); }
+.game-card.game-join-card { gap: 6px; padding: 9px 12px 10px; }
+.game-join-label { font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.3; }
 .game-join { display: flex; gap: 8px; }
-.game-join input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: 2px; }
+.game-join .input { flex: 1; min-width: 0; min-height: 36px; padding: 5px 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; }
+.game-join .btn { min-height: 36px; padding: 0 16px; font-size: 13.5px; }
 
 .game-room { display: flex; flex-direction: column; gap: 12px; }
 .game-players { display: flex; align-items: center; justify-content: space-between; gap: 10px; }

@@ -1,0 +1,13 @@
+# GO-GO Ride
+
+> A free Android app for local transport in West Bengal, India: bus search and timetables, alarms before your bus arrives, and local vehicles (Toto/Auto, car, tourist bus) whose drivers you call directly.
+
+The website only offers the app and the pages below. Bus search, alarms and local vehicles are in the app. Times come from timetables, not from live GPS, so buses can run early or late. Some buses are listed without times.
+
+## Pages
+
+- [Download the app](https://go-goride.com/index.md): what the app does and how to install it on Android
+- [About](https://go-goride.com/about): what GO-GO Ride is and where its information comes from
+- [Contact](https://go-goride.com/contact): how to reach us and how to report a wrong timetable
+- [Terms of use](https://go-goride.com/terms)
+- [Privacy policy](https://go-goride.com/privacy): what the app collects and why

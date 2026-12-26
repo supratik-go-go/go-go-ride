@@ -1,21 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import {
   ArrowDown,
   ArrowUp,
   ArrowUpDown,
-  BadgeCheck,
   Check,
-  FileText,
-  FileUp,
   GripVertical,
   MapPin,
   Plus,
-  ShieldCheck,
   Trash2,
-  X,
 } from 'lucide-react'
 import { StopInput } from '../navigation/SearchBar'
-import { formatBytes, DOC_ACCEPT, DAY_ORDER, validateUpload } from './ownerUtils'
+import { DAY_ORDER } from './ownerUtils'
 import { LABELS, to12h } from '../../utils/format'
 import '../../pages/owner/owner.css'
 
@@ -44,27 +39,35 @@ function StopField({ value, onChange, placeholder = 'Type a stop name', ariaLabe
   )
 }
 
-/** Toggle chips bound to a single value (Bus Type / Category quick pickers). */
-export function ChoiceChips({ options, value, onChange, ariaLabel }) {
+/** Buttons to pick one value, under their own heading (Bus Type, Bus Category). */
+export function ChoiceChips({ label, required, options, value, onChange, error }) {
+  const id = useId()
   return (
-    <div className="own-choice" role="radiogroup" aria-label={ariaLabel}>
-      {options.map((o) => {
-        const Icon = o.icon
-        const active = value === o.value
-        return (
-          <button
-            key={o.value}
-            type="button"
-            role="radio"
-            aria-checked={active}
-            className={cx('own-choice-chip', active && 'active', o.tone)}
-            onClick={() => onChange(o.value)}
-          >
-            {Icon && <Icon size={18} />}
-            <span>{o.label}</span>
-          </button>
-        )
-      })}
+    <div className="field">
+      <span className="field-label" id={id}>
+        {label}
+        {required && <span className="req">*</span>}
+      </span>
+      <div className="own-choice" role="radiogroup" aria-labelledby={id} aria-invalid={error ? 'true' : undefined} style={{ '--cols': options.length }}>
+        {options.map((o) => {
+          const Icon = o.icon
+          const active = value === o.value
+          return (
+            <button
+              key={o.value}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              className={cx('own-choice-chip', active && 'active', o.tone)}
+              onClick={() => onChange(o.value)}
+            >
+              {Icon && <Icon size={18} />}
+              <span>{o.label}</span>
+            </button>
+          )
+        })}
+      </div>
+      {error && <span className="field-error">{error}</span>}
     </div>
   )
 }
@@ -106,88 +109,6 @@ export function ServiceDaysPicker({ value, onChange, error }) {
         </button>
       </div>
       {error && <span className="field-error">{error}</span>}
-    </div>
-  )
-}
-
-export const DOC_TILES = [
-  { type: 'RC_BOOK', title: 'RC Book', sub: '(Registration Certificate)', icon: FileText, tone: 'violet' },
-  { type: 'ROUTE_PERMIT', title: 'Route Permit', sub: '(Valid Permit)', icon: ShieldCheck, tone: 'primary' },
-  { type: 'INSURANCE', title: 'Insurance', sub: '(Certificate)', icon: BadgeCheck, tone: 'success' },
-  { type: 'OTHER', title: 'Other Document', sub: '(Any official proof)', icon: FileUp, tone: 'accent' },
-]
-
-/** Four dashed upload tiles (design 08). `files` / `errors` are keyed by docType. */
-export function DocTiles({ files, errors = {}, existing = [], onChange, invalid }) {
-  const pick = (type, e) => {
-    const file = e.target.files?.[0]
-    e.target.value = ''
-    if (!file) return
-    onChange(type, file, validateUpload(file))
-  }
-  return (
-    <div className={cx('own-doc-tiles', invalid && 'own-invalid')}>
-      {DOC_TILES.map(({ type, title, sub, icon: Icon, tone }) => {
-        const file = files[type]
-        const err = errors[type]
-        const already = existing.filter((d) => d.docType === type).length
-        return (
-          <label key={type} className={cx('own-doc-tile', file && !err && 'has-file', err && 'has-error')}>
-            <input
-              type="file"
-              accept={DOC_ACCEPT}
-              className="own-sr-only"
-              onChange={(e) => pick(type, e)}
-              aria-label={`Upload ${title}`}
-              aria-invalid={Boolean(err)}
-            />
-            <span className={cx('own-doc-icon', tone)}>
-              <Icon size={22} />
-            </span>
-            <span className="own-doc-title">{title}</span>
-            <span className="own-doc-sub">{sub}</span>
-            {already > 0 && !file && <span className="own-doc-existing">{already} on file</span>}
-            {file ? (
-              <span className="own-doc-file">
-                <span className="truncate" title={file.name}>
-                  {file.name}
-                </span>
-                <span className="own-doc-size">{formatBytes(file.size)}</span>
-                <button
-                  type="button"
-                  className="own-doc-remove"
-                  aria-label={`Remove ${title} file`}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    onChange(type, null, null)
-                  }}
-                >
-                  <X size={14} />
-                </button>
-              </span>
-            ) : (
-              <span className="own-doc-up" aria-hidden="true">
-                <ArrowUp size={14} />
-              </span>
-            )}
-            {err && (
-              <span className="own-doc-err">
-                {err}
-                <button
-                  type="button"
-                  className="link-btn own-doc-clear"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    onChange(type, null, null)
-                  }}
-                >
-                  Clear
-                </button>
-              </span>
-            )}
-          </label>
-        )
-      })}
     </div>
   )
 }

@@ -22,7 +22,7 @@ import { Button, ErrorState, Skeleton, Spinner, useToast } from '../../component
 import { openPicker, safeDate, toMinutes } from '../../components/passenger'
 import { alarmService, busService } from '../../services'
 import { useAsync } from '../../hooks/useAsync'
-import { busBadge, dateParts, formatDateLong, label, relativeDayLabel, to12h, todayISO } from '../../utils/format'
+import { busTitle, dateParts, formatDateLong, label, relativeDayLabel, to12h, todayISO } from '../../utils/format'
 import './passenger.css'
 
 const OPTIONS = [
@@ -154,7 +154,7 @@ export default function SetAlarm() {
                 <dt>Bus</dt>
                 <dd>
                   <span className="route-badge" style={{ fontSize: 13, padding: '2px 10px' }}>
-                    {busBadge(saved.bus || bus)}
+                    {busTitle(bus)}
                   </span>{' '}
                   {routeNameOf(bus)}
                 </dd>
@@ -238,9 +238,9 @@ export default function SetAlarm() {
             <BusFront size={38} />
           </span>
           <div style={{ minWidth: 0 }}>
-            <span className="text-sm text-muted">Bus Number</span>
+            <span className="text-sm text-muted">Bus Name</span>
             <div className="row wrap" style={{ '--gap': '10px' }}>
-              <span className="px-alarm-badge">{busBadge(bus)}</span>
+              <span className="px-alarm-badge">{busTitle(bus)}</span>
               <span className="px-type-chip">
                 <Snowflake size={15} /> {label('busType', bus.type)}
               </span>

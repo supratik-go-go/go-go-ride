@@ -1,33 +1,29 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import {
   AlertTriangle,
   ArrowLeft,
   BellRing,
   BusFront,
+  Camera,
   CheckCircle2,
   CircleCheck,
   CircleHelp,
   Crown,
-  ExternalLink,
   Fan,
-  FileText,
   Gauge,
   IndianRupee,
   Loader2,
   Lock,
-  Mail,
   Phone,
   Rocket,
   Route,
   Snowflake,
   Ticket,
   Users,
-  UserRound,
   XCircle,
   Zap,
 } from 'lucide-react'
-import { assetUrl } from '../../api/client'
 import { busService, communityService, routeService } from '../../services'
 import { useAsync } from '../../hooks/useAsync'
 import { useAuth } from '../../context/AuthContext'
@@ -44,15 +40,12 @@ import {
   Select,
   Skeleton,
   StatusBadge,
-  optionsFrom,
   useToast,
 } from '../../components/ui'
-import { OwnerOnlyBanner, VerificationSteps } from '../../components/owner/OwnerParts'
+import { VerifiedBanner, VerificationSteps } from '../../components/owner/OwnerParts'
 import { PhotoBox } from '../../components/passenger'
 import {
   ChoiceChips,
-  DOC_TILES,
-  DocTiles,
   JourneySummary,
   RouteEnds,
   ServiceDaysPicker,
@@ -60,7 +53,7 @@ import {
   newStopRow,
 } from '../../components/owner/BusFormParts'
 import { DEFAULT_DAYS, focusFirstError, serverFieldErrors } from '../../components/owner/ownerUtils'
-import { LABELS, formatDate, formatPhone, label, splitDays, to12h } from '../../utils/format'
+import { formatDate, splitDays, to12h } from '../../utils/format'
 import './owner.css'
 
 const cx = (...c) => c.filter(Boolean).join(' ')
@@ -80,9 +73,8 @@ const INITIAL = {
   routeId: '',
 }
 
-const EMPTY_FILES = { RC_BOOK: null, ROUTE_PERMIT: null, INSURANCE: null, OTHER: null }
 // A photo of the bus and of a ticket, sent with a new bus (owner, v1.16). They go to the team's
-// Ticket & Bus Photos list, linked to the bus, not to its ownership documents.
+// Ticket & Bus Photos list, linked to the bus.
 const EMPTY_PHOTOS = { BUS: null, TICKET: null }
 const PHOTO_LABEL = { BUS: 'Bus photo', TICKET: 'Bus ticket' }
 
@@ -137,7 +129,6 @@ function FormSkeleton() {
 }
 
 function UploadStatus({ item }) {
-  const tile = DOC_TILES.find((t) => t.type === item.type)
   return (
     <li className={cx('own-up-item', item.status)}>
       <span className="own-up-icon">
@@ -148,12 +139,12 @@ function UploadStatus({ item }) {
         ) : item.status === 'uploading' ? (
           <Loader2 size={18} className="own-spin" />
         ) : (
-          <FileText size={18} />
+          <Camera size={18} />
         )}
       </span>
       <span className="grow" style={{ minWidth: 0 }}>
         <span className="fw-600" style={{ display: 'block' }}>
-          {item.label || tile?.title || label('docType', item.type)}
+          {item.label}
         </span>
         <span className="text-xs text-muted truncate" style={{ display: 'block' }}>
           {item.status === 'failed' ? item.error || 'Upload failed' : item.file.name}
@@ -185,9 +176,7 @@ function BusFormScreen({ admin, id, contributor }) {
 
   const [form, setForm] = useState(INITIAL)
   const [rows, setRows] = useState(initialRows)
-  const [files, setFiles] = useState(EMPTY_FILES)
   const [photos, setPhotos] = useState(EMPTY_PHOTOS)
-  const [fileErrors, setFileErrors] = useState({})
   const [errors, setErrors] = useState({})
   const [formError, setFormError] = useState(null)
   const [phase, setPhase] = useState('form') // form | saving | done
@@ -261,13 +250,6 @@ function BusFormScreen({ admin, id, contributor }) {
     })
   }
 
-  const onFile = (type, file, error) => {
-    setFiles((f) => ({ ...f, [type]: error ? null : file }))
-    setFileErrors((fe) => ({ ...fe, [type]: error || undefined }))
-    setErrors((e) => ({ ...e, documents: undefined }))
-    setDirty(true)
-  }
-
   const onPhoto = (kind, file) => {
     setPhotos((p) => ({ ...p, [kind]: file }))
     setDirty(true)
@@ -339,10 +321,6 @@ function BusFormScreen({ admin, id, contributor }) {
       }
     })
 
-    if (Object.values(fileErrors).some(Boolean)) e.documents = 'Fix or remove the highlighted file'
-    else if (!editing && !admin && !contributor && !Object.values(files).some(Boolean)) {
-      e.documents = 'Upload at least one ownership document so we can verify your bus'
-    }
     return e
   }
 
@@ -378,8 +356,7 @@ function BusFormScreen({ admin, id, contributor }) {
       out[i] = { ...out[i], status: 'uploading', error: null }
       onUpdate([...out])
       try {
-        if (out[i].photoKind) await communityService.sendTicketPhoto(out[i].file, null, out[i].photoKind, busId)
-        else await busService.uploadDocument(busId, out[i].file, out[i].type)
+        await communityService.sendTicketPhoto(out[i].file, null, out[i].photoKind, busId)
         out[i] = { ...out[i], status: 'done' }
       } catch (err) {
         out[i] = { ...out[i], status: 'failed', error: err.message }
@@ -420,16 +397,12 @@ function BusFormScreen({ admin, id, contributor }) {
   async function save() {
     setFormError(null)
     const payload = buildPayload()
-    const queued = [
-      ...Object.entries(files)
-        .filter(([, f]) => f)
-        .map(([type, file]) => ({ type, file, status: 'pending', error: null })),
-      ...(editing || admin
+    const queued =
+      editing || admin
         ? []
         : Object.entries(photos)
             .filter(([, f]) => f)
-            .map(([kind, file]) => ({ type: `PHOTO_${kind}`, photoKind: kind, label: PHOTO_LABEL[kind], file, status: 'pending', error: null }))),
-    ]
+            .map(([kind, file]) => ({ type: `PHOTO_${kind}`, photoKind: kind, label: PHOTO_LABEL[kind], file, status: 'pending', error: null }))
     setProgress({ saved: false, uploads: queued })
     setPhase('saving')
     let saved
@@ -445,11 +418,8 @@ function BusFormScreen({ admin, id, contributor }) {
     const results = await uploadAll(saved.id, queued, (uploads) => setProgress((p) => ({ ...p, uploads })))
     setProgress({ saved: true, uploads: results })
     setCreated(saved)
-    const failed = results.filter((r) => r.status === 'failed').length
-
     if (editing) {
-      if (failed) toast.error(`Bus saved, but ${failed} document${failed > 1 ? 's' : ''} failed to upload. Retry from Documents on My Buses.`)
-      else if (!admin && bus?.status === 'APPROVED' && saved.status === 'UNDER_REVIEW') toast.success('Changes saved. Your bus is back under review.')
+      if (!admin && bus?.status === 'APPROVED' && saved.status === 'UNDER_REVIEW') toast.success('Changes saved. Your bus is back under review.')
       else toast.success('Bus updated')
       navigate(listPath)
       return
@@ -485,9 +455,7 @@ function BusFormScreen({ admin, id, contributor }) {
   const startAnother = () => {
     setForm(INITIAL)
     setRows(initialRows())
-    setFiles(EMPTY_FILES)
     setPhotos(EMPTY_PHOTOS)
-    setFileErrors({})
     setErrors({})
     setFormError(null)
     setCreated(null)
@@ -526,8 +494,7 @@ function BusFormScreen({ admin, id, contributor }) {
       <Modal open={helpOpen} onClose={() => setHelpOpen(false)} title="How adding a bus works">
         <div className="stack" style={{ '--gap': '14px' }}>
           <p className="text-sm text-2">
-            Every bus is checked by the GO-GO Ride team before passengers can see it. Fill in the details, add the route with stop timings, and upload at least
-            one ownership document.
+            Every bus is checked by the GO-GO Ride team before passengers can see it. Fill in the details and add the route with stop timings.
           </p>
           <VerificationSteps />
           <div className="alert alert-warning">
@@ -569,14 +536,14 @@ function BusFormScreen({ admin, id, contributor }) {
             ? 'Approve it from Bus Requests to make it visible to passengers.'
             : contributor
               ? "Thank you! Our team will check this information. You'll get a notification once the bus is approved and live."
-              : "Our team will verify your documents. You'll get a notification as soon as your bus is approved and live."}
+              : "Our team will check your bus details. You'll get a notification as soon as your bus is approved and live."}
         </p>
         <VerificationSteps status={created.status || 'PENDING'} />
 
         {progress.uploads.length > 0 && (
           <div className="own-success-uploads">
             <div className="fw-600" style={{ marginBottom: 8 }}>
-              {progress.uploads.some((u) => u.photoKind) ? 'Photos & documents' : 'Documents'}
+              Photos
             </div>
             <ul className="own-up-list">
               {progress.uploads.map((u) => (
@@ -587,8 +554,7 @@ function BusFormScreen({ admin, id, contributor }) {
               <div className="alert alert-warning" style={{ marginTop: 12 }}>
                 <AlertTriangle size={16} />
                 <div className="grow">
-                  {failed.length} file{failed.length > 1 ? 's' : ''} didn&apos;t upload. Your bus is saved — retry now
-                  {failed.some((u) => !u.photoKind) ? <>, or upload documents later from {admin ? 'the bus list' : 'My Buses → Documents'}</> : null}.
+                  {failed.length} file{failed.length > 1 ? 's' : ''} didn&apos;t upload. Your bus is saved, so you can retry now.
                   <div style={{ marginTop: 8 }}>
                     <Button size="sm" variant="outline" onClick={retryFailed} loading={retrying}>
                       Retry failed uploads
@@ -617,13 +583,11 @@ function BusFormScreen({ admin, id, contributor }) {
     )
   }
 
-  const ownerInfo = admin ? (editing ? bus?.owner : user) : user
-  const existingDocs = bus?.documents || []
   const submitLabel = editing ? 'Save Changes' : admin ? 'Create Bus' : 'Submit for Verification'
 
   return wrap(
     <>
-      {!admin && !editing && !contributor && <OwnerOnlyBanner />}
+      {!admin && !editing && !contributor && <VerifiedBanner />}
 
       {editing && bus && (
         <div className={cx('own-status-card card', bus.status === 'REJECTED' && 'rejected')}>
@@ -690,29 +654,9 @@ function BusFormScreen({ admin, id, contributor }) {
               maxLength={80}
               error={errors.busName}
             />
-            <Select
-              label="Bus Type"
-              required
-              placeholder="Select bus type"
-              options={optionsFrom(LABELS.busType)}
-              value={form.type}
-              onChange={(e) => setField('type', e.target.value)}
-              error={errors.type}
-            />
-            <Select
-              label="Bus Category"
-              required
-              placeholder="Select category"
-              options={optionsFrom(LABELS.busCategory)}
-              value={form.category}
-              onChange={(e) => setField('category', e.target.value)}
-              error={errors.category}
-            />
           </div>
-          <div className="own-chips-row">
-            <ChoiceChips options={TYPE_CHIPS} value={form.type} onChange={(v) => setField('type', v)} ariaLabel="Bus type" />
-            <ChoiceChips options={CATEGORY_CHIPS} value={form.category} onChange={(v) => setField('category', v)} ariaLabel="Bus category" />
-          </div>
+          <ChoiceChips label="Bus Type" required options={TYPE_CHIPS} value={form.type} onChange={(v) => setField('type', v)} error={errors.type} />
+          <ChoiceChips label="Bus Category" required options={CATEGORY_CHIPS} value={form.category} onChange={(v) => setField('category', v)} error={errors.category} />
           <div className="own-grid three">
             <Input
               label="Operator"
@@ -748,6 +692,42 @@ function BusFormScreen({ admin, id, contributor }) {
           </div>
         </Section>
 
+        {/* ---------------- booking contact */}
+        {!contributor && (
+          <Section title="Bus Booking Contact" subtitle="Passengers will see this number and call it for bookings.">
+            <div className="own-grid three">
+              <Input
+                label="Mobile Number"
+                required
+                icon={<Phone size={17} />}
+                type="tel"
+                inputMode="tel"
+                placeholder="98765 43210"
+                value={form.contactNumber}
+                onChange={(e) => setField('contactNumber', e.target.value)}
+                maxLength={20}
+                error={errors.contactNumber}
+              />
+              <Input
+                label="Booking calls from"
+                type="time"
+                required
+                value={form.contactStart}
+                onChange={(e) => setField('contactStart', e.target.value)}
+                error={errors.contactStart}
+              />
+              <Input
+                label="Booking calls until"
+                type="time"
+                required
+                value={form.contactEnd}
+                onChange={(e) => setField('contactEnd', e.target.value)}
+                error={errors.contactEnd}
+              />
+            </div>
+          </Section>
+        )}
+
         {/* ---------------- bus and ticket photos (new buses only) */}
         {!editing && !admin && (
           <Section title="Bus & Ticket Photos" subtitle="Optional. A photo of the bus and of a ticket helps our team check the details faster.">
@@ -776,92 +756,6 @@ function BusFormScreen({ admin, id, contributor }) {
               />
             </div>
           </Section>
-        )}
-
-        {/* ---------------- owner + booking contact */}
-        {!contributor && (
-        <Section title="Bus Owner Information">
-          {admin && !editing && (
-            <div className="alert alert-info">
-              <UserRound size={16} />
-              <span>Buses created from the admin panel are registered under your admin account.</span>
-            </div>
-          )}
-          <div className="own-grid">
-            <Input label="Owner Name" icon={<UserRound size={17} />} value={ownerInfo?.name || ''} disabled readOnly />
-            <Input label="Mobile Number" icon={<Phone size={17} />} value={formatPhone(ownerInfo?.phone) || ''} disabled readOnly />
-            <Input
-              label="Alternate Contact Number (For Booking)"
-              required
-              icon={<Phone size={17} />}
-              type="tel"
-              inputMode="tel"
-              placeholder="Enter contact number"
-              value={form.contactNumber}
-              onChange={(e) => setField('contactNumber', e.target.value)}
-              maxLength={20}
-              error={errors.contactNumber}
-              hint="This number will be shown to passengers for booking inquiries."
-            />
-            <Input label="Email (Optional)" icon={<Mail size={17} />} value={ownerInfo?.email || ''} placeholder="No email on account" disabled readOnly />
-          </div>
-          <div className="own-grid">
-            <Input
-              label="Booking calls from"
-              type="time"
-              required
-              value={form.contactStart}
-              onChange={(e) => setField('contactStart', e.target.value)}
-              error={errors.contactStart}
-            />
-            <Input
-              label="Booking calls until"
-              type="time"
-              required
-              value={form.contactEnd}
-              onChange={(e) => setField('contactEnd', e.target.value)}
-              error={errors.contactEnd}
-            />
-          </div>
-          {!admin && (
-            <p className="text-xs text-muted">
-              Owner name, mobile and email come from your account. To change them, <Link to="/profile/edit">edit your profile</Link>.
-            </p>
-          )}
-        </Section>
-        )}
-
-        {/* ---------------- documents */}
-        {!contributor && (
-        <Section title="Ownership Proof" subtitle="Upload any one of the following documents">
-          {existingDocs.length > 0 && (
-            <ul className="own-doc-list compact">
-              {existingDocs.map((d) => (
-                <li key={d.id}>
-                  <a href={assetUrl(d.fileUrl)} target="_blank" rel="noopener noreferrer" className="own-doc-link">
-                    <span className="icon-tile sm">
-                      <FileText size={16} />
-                    </span>
-                    <span className="grow" style={{ minWidth: 0 }}>
-                      <span className="fw-600" style={{ display: 'block' }}>
-                        {label('docType', d.docType)}
-                      </span>
-                      <span className="text-xs text-muted truncate" style={{ display: 'block' }}>
-                        {d.originalName || 'Document'} · {formatDate(d.uploadedAt)}
-                      </span>
-                    </span>
-                    <ExternalLink size={15} className="text-muted" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-          <DocTiles files={files} errors={fileErrors} existing={existingDocs} onChange={onFile} invalid={Boolean(errors.documents)} />
-          {errors.documents && <span className="field-error">{errors.documents}</span>}
-          <p className="own-secure-note">
-            <Lock size={13} /> Your documents are secure and will only be used for verification purposes. JPG, PNG, WEBP or PDF, up to 5 MB each.
-          </p>
-        </Section>
         )}
 
         {/* ---------------- route */}
@@ -913,7 +807,7 @@ function BusFormScreen({ admin, id, contributor }) {
                 ? 'New buses start as Pending. Approve them from Bus Requests to list them for passengers.'
                 : contributor
                   ? 'After you submit, our team will check the information. You will be notified once the bus is live.'
-                  : 'After you submit the details, our team will verify your documents and approve your bus. You will be notified once your bus is live.'}
+                  : 'After you submit the details, our team will check them and approve your bus. You will be notified once your bus is live.'}
             </div>
           </div>
         </div>
