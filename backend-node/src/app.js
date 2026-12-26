@@ -83,7 +83,7 @@ app.use(
 )
 
 // go-goride.com itself: the "Download the app" page with About, Contact, Terms and Privacy (the last
-// is required by the App Store and Google Play). robots.txt, sitemap.xml and llms.txt are plain files.
+// is required by the App Store and Google Play). robots.txt and llms.txt are plain files.
 app.use(site)
 app.use(express.static(config.publicDir, { index: false, maxAge: '1h' }))
 

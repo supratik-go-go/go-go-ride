@@ -14,9 +14,9 @@ function base36(value, width) {
 }
 
 function randomChars(n, alphabet) {
-  const bytes = crypto.randomBytes(n)
   let out = ''
-  for (let i = 0; i < n; i += 1) out += alphabet[bytes[i] % alphabet.length]
+  // randomInt, because a random byte % 36 would pick some letters more often.
+  for (let i = 0; i < n; i += 1) out += alphabet[crypto.randomInt(alphabet.length)]
   return out
 }
 

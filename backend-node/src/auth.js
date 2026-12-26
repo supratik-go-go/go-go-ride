@@ -68,7 +68,7 @@ export const hashToken = (token) => crypto.createHash('sha256').update(token).di
 
 function bearer(req) {
   const h = req.headers.authorization || ''
-  const m = /^Bearer\s+(.+)$/i.exec(h)
+  const m = /^Bearer\s+(\S.*)$/i.exec(h)
   return m ? m[1].trim() : null
 }
 

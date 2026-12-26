@@ -30,8 +30,8 @@ Tick a box by changing `- [ ]` to `- [x]`, then run `push-to-github.bat`.
 - [x] Emergency Call List: 112 is a normal row like Police and Fire, no red box; Local police comes first, with a Bengali line under it; the SOS set-up box is gone (it stays on Home as 1 Click Help)
 - [x] SOS 1 Click Help: smaller SOS button, no Call 112 button, the contact form opens only on "Add contact"
 - [x] The 23 left-out buses (5,867 became 5,890)
-- [ ] Owner: test v1.17 on a real phone, also the offline games (speed of the chess and carrom computer)
-- [ ] Owner: hPanel > AI readiness > Scan again (was 36)
+- [x] Owner: tried v1.17 on a real phone (2026-12-27): works well
+- [x] Owner: hPanel > AI readiness > Scan again: 89 on 2026-12-27 (was 36). Next: dates in the sitemap (done in the same update); real phone, email and address in Admin > Settings; links to social pages if there are any
 
 ## New bus list (2026-12-26)
 

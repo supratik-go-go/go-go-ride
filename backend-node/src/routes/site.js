@@ -11,7 +11,14 @@ import { loadSettings } from '../serialize.js'
 const SITE = 'https://go-goride.com'
 const router = Router()
 const page = (name) => readFileSync(join(config.publicDir, name), 'utf8')
-const PAGES = { '/': page('index.html'), '/about': page('about.html'), '/contact': page('contact.html'), '/terms': page('terms.html'), '/privacy': page('privacy.html') }
+// With the day each page's text last changed, for the sitemap.
+const PAGES = {
+  '/': [page('index.html'), '2026-12-27'],
+  '/about': [page('about.html'), '2026-12-27'],
+  '/contact': [page('contact.html'), '2026-12-27'],
+  '/terms': [page('terms.html'), '2026-12-27'],
+  '/privacy': [page('privacy.html'), '2026-12-27'],
+}
 const HOME_MARKDOWN = page('index.md')
 
 // The values the server started with. They are nobody's real contact, so they are never published.
@@ -36,8 +43,11 @@ function contactHtml({ email, phone, address }) {
   return parts.join(' · ')
 }
 
+/** The app version on offer: { version, builtAt, ... } */
+const appInfo = () => readFile(join(config.downloadDir, 'app-info.json'), 'utf8').then(JSON.parse, () => null)
+
 async function facts({ email, phone, address }) {
-  const app = await readFile(join(config.downloadDir, 'app-info.json'), 'utf8').then(JSON.parse, () => null)
+  const app = await appInfo()
   const area = { '@type': 'State', name: 'West Bengal', containedInPlace: { '@type': 'Country', name: 'India' } }
   const graph = [
     {
@@ -47,11 +57,12 @@ async function facts({ email, phone, address }) {
       url: `${SITE}/`,
       logo: `${SITE}/assets/logo.png`,
       image: `${SITE}/assets/hero.jpg`,
+      slogan: 'Your Journey, Our Responsibility',
       description: 'GO-GO Ride makes a free Android app for local transport in West Bengal, India.',
       areaServed: area,
       ...(email && { email }),
       ...(phone && { telephone: dialable(phone) }),
-      ...(address && { address }),
+      ...(address && { address: { '@type': 'PostalAddress', streetAddress: address, addressCountry: 'IN' } }),
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'customer support',
@@ -82,7 +93,7 @@ async function facts({ email, phone, address }) {
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`
 }
 
-for (const [path, html] of Object.entries(PAGES)) {
+for (const [path, [html]] of Object.entries(PAGES)) {
   router.get(path, async (req, res) => {
     // Hostinger's cache keeps one copy per address, so it could hand the Markdown copy to a browser.
     res.set('Cache-Control', 'private, no-cache')
@@ -99,5 +110,16 @@ for (const [path, html] of Object.entries(PAGES)) {
   })
 }
 router.get('/index.html', (req, res) => res.redirect(301, '/'))
+
+router.get('/sitemap.xml', async (req, res) => {
+  const built = (await appInfo())?.builtAt?.slice(0, 10) ?? ''
+  const urls = Object.entries(PAGES).map(([path, [, changed]]) => {
+    // The download page also changes with every app version.
+    const day = path === '/' && built > changed ? built : changed
+    return `  <url><loc>${SITE}${path}</loc><lastmod>${day}</lastmod></url>\n`
+  })
+  res.set('Cache-Control', 'public, max-age=3600')
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('')}</urlset>\n`)
+})
 
 export default router
