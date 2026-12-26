@@ -21,6 +21,7 @@ import games from './routes/games.js'
 import community from './routes/community.js'
 import myRides from './routes/myRides.js'
 import morningQuotes from './routes/morningQuotes.js'
+import busUpdate from './routes/busUpdate.js'
 
 export const app = express()
 
@@ -91,7 +92,7 @@ app.get(config.apiPrefix, (req, res) =>
   res.json({ name: 'GO-GO Ride API', tagline: 'Smart local transport for West Bengal', version: '1.0.0' }),
 )
 
-for (const router of [platform, auth, profile, buses, network, alarms, cars, bookings, messaging, admin, contributions, games, community, myRides, morningQuotes]) {
+for (const router of [platform, auth, profile, buses, network, alarms, cars, bookings, messaging, admin, contributions, games, community, myRides, morningQuotes, busUpdate]) {
   app.use(config.apiPrefix, router)
 }
 
