@@ -22,8 +22,12 @@ export function toHHMM(minutes) {
   return `${String(Math.floor(wrapped / 60)).padStart(2, '0')}:${String(wrapped % 60).padStart(2, '0')}`
 }
 
-/** "07:30" -> "07:30 AM" */
+/** What the app shows for a bus time nobody knows yet (saved empty by the Excel import). */
+export const UNKNOWN_TIME = '--:--'
+
+/** "07:30" -> "07:30 AM"; "--:--" when the time is not known. */
 export function to12h(hhmm) {
+  if (hhmm === null || hhmm === undefined) return UNKNOWN_TIME
   const [hs, ms = '0'] = String(hhmm).split(':')
   const h = Number(hs)
   const suffix = h >= 12 ? 'PM' : 'AM'
@@ -31,15 +35,17 @@ export function to12h(hhmm) {
   return `${String(hour12).padStart(2, '0')}:${String(Number(ms || 0)).padStart(2, '0')} ${suffix}`
 }
 
-/** Minutes between two clock times, crossing midnight if needed. */
+/** Minutes between two clock times, crossing midnight if needed; null when either is not known. */
 export function durationMinutes(start, end) {
+  if (start == null || end == null) return null
   const s = toMinutes(start)
   const e = toMinutes(end)
   return e >= s ? e - s : 1440 - s + e
 }
 
-/** 75 -> "1h 15m" */
+/** 75 -> "1h 15m"; "--" when not known. */
 export function formatDuration(minutes) {
+  if (minutes === null || minutes === undefined) return '--'
   const hours = Math.floor(minutes / 60)
   const mins = minutes % 60
   if (hours === 0) return `${mins}m`
@@ -93,8 +99,9 @@ export const parseServiceDays = (csv) =>
 
 export const runsOnDay = (csv, ms) => parseServiceDays(csv).includes(dayCode(ms))
 
-/** Minutes from now (Kolkata) until that clock time today; null once it has passed. */
+/** Minutes from now (Kolkata) until that clock time today; null once it has passed or when not known. */
 export function minutesUntil(hhmm) {
+  if (hhmm === null || hhmm === undefined) return null
   const now = kolkataNow().minutes
   const target = toMinutes(hhmm)
   return target >= now ? target - now : null

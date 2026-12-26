@@ -83,6 +83,7 @@ router.post('/alarms', requireUser, async (req, res) => {
   if (!boarding) throw ApiError.badRequest('This bus does not stop at the boarding stop')
   if (!arrival) throw ApiError.badRequest('This bus does not stop at the arrival stop')
   if (boarding.stopOrder >= arrival.stopOrder) throw ApiError.badRequest('The arrival stop must come after the boarding stop')
+  if (!boarding.arrivalTime) throw ApiError.badRequest('The times of this bus are not known yet, so an alarm can\'t be set')
 
   if (!runsOnDay(bus.runsOn, alarmDate)) throw ApiError.badRequest('This bus does not operate on the selected day')
   if (await get('SELECT id FROM bus_off_days WHERE bus_id = ? AND off_date = ?', bus.id, day(alarmDate))) {

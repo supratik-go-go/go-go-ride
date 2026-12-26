@@ -101,7 +101,7 @@ Settings live outside the code.
 
 | Task | How |
 | --- | --- |
-| Run everything on this PC | Double-click `start-gogo-ride.bat` (the test database MariaDB from `C:\GoGoTools`, filled with demo data on the first run; API on port 8000; app in a phone-sized window). `start-gogo-ride.bat phone` also prints the address for testing the APK on a phone. Stop with `stop-gogo-ride.bat` |
+| Run everything on this PC | Double-click `start-gogo-ride.bat` (the test database MariaDB from `D:\GoGoTools`, filled with demo data on the first run; API on port 8000; app in a phone-sized window). `start-gogo-ride.bat phone` also prints the address for testing the APK on a phone. Stop with `stop-gogo-ride.bat` |
 | Release a new app version | Double-click `release-app.bat`: version number, update note, build (15-25 min), then publish |
 | Publish a server-only change | `push-to-github.bat` |
 | Undo a release | `rollback.bat` |

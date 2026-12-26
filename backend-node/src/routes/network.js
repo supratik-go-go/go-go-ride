@@ -230,7 +230,7 @@ router.get('/stops/:stopId', async (req, res) => {
   const stop = await byId('bus_stops', req.params.stopId)
   if (!stop) throw ApiError.notFound('Bus stop not found')
 
-  const stopages = await all('SELECT * FROM bus_timetable WHERE stop_id = ? ORDER BY departure_time, id', stop.id)
+  const stopages = await all('SELECT * FROM bus_timetable WHERE stop_id = ? ORDER BY departure_time IS NULL, departure_time, id', stop.id)
   // Every bus and route in one question each: a busy stop has hundreds of bus times.
   const byIds = async (table, ids) => {
     const unique = [...new Set(ids.filter(Boolean))]

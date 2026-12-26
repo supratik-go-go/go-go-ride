@@ -170,9 +170,9 @@ export async function resolveStopId({ stopId, stopName }, status = 'ACTIVE') {
 const stopRef = (stop) => (stop ? { id: stop.id, name: stop.name ?? null } : null)
 
 const SORTERS = {
-  departure: (r) => r.departureTime,
+  departure: (r) => r.departureTime ?? '99:99', // time not known: last
   fare: (r) => r.fare ?? Infinity, // fare not known: last
-  duration: (r) => r.durationMinutes,
+  duration: (r) => r.durationMinutes ?? Infinity,
   rating: (r) => -r.rating.average,
 }
 
@@ -223,23 +223,22 @@ export async function searchBuses({
     where.push('b.fare <= ?')
     params.push(maxFare)
   }
-  const servesStop = '(EXISTS (SELECT 1 FROM bus_timetable t WHERE t.bus_id = b.id AND t.stop_id = ?))'
   if (searchType === 'BUS_NUMBER' && q) {
     where.push('b.bus_number LIKE ?')
     params.push(like(q.toUpperCase()))
   } else if (searchType === 'BUS_NAME' && q) {
     where.push('(b.bus_name LIKE ? OR b.other_name LIKE ?)')
     params.push(like(q), like(q))
-  } else if (fromId && toId) {
-    where.push(servesStop, servesStop)
-    params.push(fromId, toId)
-  } else if (fromId) {
-    where.push(servesStop)
-    params.push(fromId)
-  } else if (toId) {
-    // Only "To" filled in: buses that stop there (before 2026-12-06 this returned every bus).
-    where.push(servesStop)
-    params.push(toId)
+  } else if (fromId || toId) {
+    // The buses that stop at every place given (only "To" filled in counts too). Asked from the timetable
+    // first: with EXISTS here, MySQL wrote a temporary table to disk on every search.
+    let serving = null
+    for (const stopId of new Set([fromId, toId].filter(Boolean))) {
+      const here = new Set((await all('SELECT bus_id FROM bus_timetable WHERE stop_id = ?', stopId)).map((t) => t.busId))
+      serving = serving ? serving.filter((id) => here.has(id)) : [...here]
+    }
+    where.push(serving.length ? `b.id IN (${placeholders(serving)})` : 'FALSE')
+    params.push(...serving)
   }
 
   const buses = await all(`SELECT b.* FROM buses b WHERE ${where.join(' AND ')} ORDER BY b.created_at, b.id`, ...params)
@@ -312,7 +311,7 @@ export async function searchBuses({
   }
 
   if (!includeNotRunning) results = results.filter((r) => r.isRunning)
-  if (time) results = results.filter((r) => r.departureTime >= time)
+  if (time) results = results.filter((r) => r.departureTime !== null && r.departureTime >= time)
 
   const key = SORTERS[sort] || SORTERS.departure
   results.sort((a, b) => cmp(key(a), key(b))) // stable, like Python's sort

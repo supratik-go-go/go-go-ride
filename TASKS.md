@@ -7,6 +7,15 @@ Tick a box by changing `- [ ]` to `- [x]`, then run `push-to-github.bat`.
 
 ---
 
+## New bus list (2026-12-26)
+
+- The Excel `bus-import-template-25-12-26-updated.xlsx` (5,890 rows) is ready to replace the 1,092 old buses: 5,867 buses, 1,431 of them "Time not known", 23 left out. Rehearsed on a copy of the live data: backup, import and undo all work
+- [x] Release app v1.16 with the server change (2026-12-26; the import checks for it)
+- [ ] Owner, in hPanel → Databases → phpMyAdmin → Import, with "Allow the interruption of an import" **unticked**: first `1-backup-2026-12-26.sql`, then `2-new-buses-2026-12-26.sql.gz` (both in `backend-node\data\bus-import-2026-12-26\`). If something is wrong afterwards: `undo-2026-12-26.sql`
+- [ ] Owner: fill in the times in `buses-without-times-2026-12-26.xlsx` (yellow cells) and import it in Admin → Buses → Import
+- [ ] Owner: look through `buses-to-check-2026-12-26.xlsx` (buses left out, and times that were out of order)
+- [ ] When the new list has been fine for a few weeks: delete the `..._backup_2026_12_26` tables
+
 ## Now — owner
 
 - [ ] Admin panel → Local Vehicles: set the right Type (Toto/Auto, Car, Tourist Bus) for listings made before v1.7 — they all start as Car

@@ -224,6 +224,7 @@ export default function SetAlarm() {
   }
 
   const tooShort = ids.length < 2
+  const untimed = !tooShort && !timetable[0].arrivalTime
 
   // ---------------------------------------------------------------- form
   return (
@@ -248,10 +249,12 @@ export default function SetAlarm() {
           </div>
         </section>
 
-        {tooShort ? (
+        {tooShort || untimed ? (
           <div className="alert alert-warning">
             <Info size={18} />
-            <span>This bus has no published timetable yet, so an alarm can&apos;t be set.</span>
+            <span>
+              {untimed ? 'The times of this bus are not known yet' : 'This bus has no published timetable yet'}, so an alarm can&apos;t be set.
+            </span>
           </div>
         ) : (
           <>

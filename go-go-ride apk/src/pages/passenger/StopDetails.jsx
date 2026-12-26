@@ -23,6 +23,9 @@ import { directionsUrl, inMinutes } from '../../components/tracking/trackingUtil
 import { busBadge, formatCurrency, label, to12h } from '../../utils/format'
 import '../../components/tracking/tracking.css'
 
+// Rows drawn at a time: Esplanade has over 1,600, too many for a phone at once.
+const PAGE = 50
+
 const minutesOf = (hhmm) => {
   if (!hhmm) return null
   const [h, m] = hhmm.split(':').map(Number)
@@ -74,11 +77,13 @@ export default function StopDetails() {
       const mins = minutesOf(t)
       return { ...b, time: t, minsAway: mins != null ? mins - nowMin : null }
     })
-    return list.sort((a, b) => (a.time || '').localeCompare(b.time || ''))
+    // Buses whose time is not known come last.
+    return list.sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'))
   }, [stop, nowMin])
   const upcoming = buses.filter((b) => b.minsAway == null || b.minsAway >= 0)
   const shown = filter === 'upcoming' ? upcoming : buses
   const nextBusId = upcoming[0]?.id
+  const [rows, setRows] = useState(PAGE)
 
   const toggleFavorite = async () => {
     if (!isAuthenticated) {
@@ -263,11 +268,11 @@ export default function StopDetails() {
             />
           ) : (
             <div>
-              {shown.map((b) => {
+              {shown.slice(0, rows).map((b, i) => {
                 const past = b.minsAway != null && b.minsAway < 0
                 const sameTime = b.arrivalTime === b.departureTime
                 return (
-                  <Link key={`${b.id}-${b.time}`} to={`/bus/${b.id}?from=${id}`} className={`trk-busrow ${past ? 'past' : ''}`}>
+                  <Link key={`${b.id}-${b.time ?? i}`} to={`/bus/${b.id}?from=${id}`} className={`trk-busrow ${past ? 'past' : ''}`}>
                     <div className="grow" style={{ minWidth: 0 }}>
                       <div className="row" style={{ '--gap': '8px' }}>
                         <RouteBadge size="sm">{busBadge(b)}</RouteBadge>
@@ -288,13 +293,20 @@ export default function StopDetails() {
                       </div>
                     </div>
                     <div className="trk-busrow-time">
-                      <div className="t tabular">{to12h(b.time)}</div>
-                      <div className="text-xs text-muted">{sameTime ? (past ? 'Departed' : 'Departs') : `Arrives ${to12h(b.arrivalTime)}`}</div>
+                      <div className="t tabular">{b.time ? to12h(b.time) : '--:--'}</div>
+                      <div className="text-xs text-muted">
+                        {!b.time ? 'Time not known' : sameTime ? (past ? 'Departed' : 'Departs') : `Arrives ${to12h(b.arrivalTime)}`}
+                      </div>
                     </div>
                     <ChevronRight size={18} className="text-muted hide-mobile" />
                   </Link>
                 )
               })}
+              {shown.length > rows && (
+                <Button variant="outline" block onClick={() => setRows((n) => n + PAGE)}>
+                  Show more buses ({shown.length - rows} left)
+                </Button>
+              )}
             </div>
           )}
         </Card>

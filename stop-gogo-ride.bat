@@ -25,7 +25,7 @@ set "ENVFILE=%~dp0backend-node\data\mysql-test.env"
 if not exist "%ENVFILE%" exit /b 0
 for /f "usebackq tokens=1,* delims==" %%A in ("%ENVFILE%") do set "%%A=%%B"
 set "MYSQL_PWD=%MYSQL_PASSWORD%"
-"C:\GoGoTools\mariadb\bin\mariadb-admin.exe" --host=127.0.0.1 --port=3307 -u "%MYSQL_USER%" shutdown >nul 2>nul
+"D:\GoGoTools\mariadb\bin\mariadb-admin.exe" --host=127.0.0.1 --port=3307 -u "%MYSQL_USER%" shutdown >nul 2>nul
 if errorlevel 1 (echo  [warn]    Test database did not stop - close its window) else (echo  [stopped] Test database - port 3307)
 set "MYSQL_PWD="
 set "MYSQL_PASSWORD="

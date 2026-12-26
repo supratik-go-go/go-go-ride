@@ -17,13 +17,14 @@ const DAY_MS = 86400000
 
 /**
  * When a trip on `dateMs` (a date-only value) reaches `toStopId`, in real ms; null when this bus
- * does not go from one stop to the other.
+ * does not go from one stop to the other, or its times are not known.
  */
 export async function busRideEnd(busId, fromStopId, toStopId, dateMs) {
   for (const trip of await tripsOf(busId)) {
     if (!findLeg(trip, fromStopId, toStopId)) continue
     const on = trip.find((s) => s.stopId === fromStopId)
     const off = trip.find((s) => s.stopId === toStopId)
+    if (!(off.arrivalTime || off.departureTime) || !(on.departureTime || on.arrivalTime)) continue
     let minutes = toMinutes(off.arrivalTime || off.departureTime)
     if (minutes < toMinutes(on.departureTime || on.arrivalTime)) minutes += 1440 // past midnight
     return dateMs + (minutes - IST_MINUTES) * 60000

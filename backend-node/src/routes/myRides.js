@@ -39,7 +39,7 @@ router.post('/my-rides', requireUser, async (req, res) => {
   const bus = await byId('buses', b.busId)
   if (!bus || bus.status !== 'APPROVED') throw ApiError.notFound('Bus not found')
   const ride = await noteBusRide(req.user.id, bus.id, b.fromStopId, b.toStopId, todayMs())
-  if (!ride) throw ApiError.badRequest('This bus does not go from that stop to that stop')
+  if (!ride) throw ApiError.badRequest('This bus does not go from that stop to that stop, or its times are not known yet')
   ok(res, { id: ride.id, endsAt: isoZ(ride.endsAt) }, 'Ride noted', 201)
 })
 

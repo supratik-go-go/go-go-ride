@@ -137,7 +137,7 @@
       "ac": true,
       "action": "create",
       "busName": "Test Express",
-      "busNumber": "WB 99 T 1234",
+      "busNumber": "WB99T1234",
       "days": [
        "MON",
        "TUE",
@@ -188,7 +188,7 @@
        "SUN"
       ],
       "errors": [
-       "No trip has at least 2 stops and a known time"
+       "No trip has at least 2 stops"
       ],
       "estimatedTimes": 0,
       "fare": null,
@@ -214,7 +214,7 @@
        "SUN"
       ],
       "errors": [
-       "Same bus as row 2 (same name, first stop and time)"
+       "Same bus as row 2 (same name, first and last stop and time)"
       ],
       "estimatedTimes": 0,
       "fare": null,
@@ -306,7 +306,7 @@
       "ac": true,
       "action": "create",
       "busName": "Test Express",
-      "busNumber": "WB 99 T 1234",
+      "busNumber": "WB99T1234",
       "days": [
        "MON",
        "TUE",
@@ -357,7 +357,7 @@
        "SUN"
       ],
       "errors": [
-       "No trip has at least 2 stops and a known time"
+       "No trip has at least 2 stops"
       ],
       "estimatedTimes": 0,
       "fare": null,
@@ -383,7 +383,7 @@
        "SUN"
       ],
       "errors": [
-       "Same bus as row 2 (same name, first stop and time)"
+       "Same bus as row 2 (same name, first and last stop and time)"
       ],
       "estimatedTimes": 0,
       "fare": null,
@@ -465,7 +465,7 @@
       "ac": true,
       "action": "update",
       "busName": "Test Express",
-      "busNumber": "WB 99 T 1234",
+      "busNumber": "WB99T1234",
       "days": [
        "MON",
        "TUE",
@@ -516,7 +516,7 @@
        "SUN"
       ],
       "errors": [
-       "No trip has at least 2 stops and a known time"
+       "No trip has at least 2 stops"
       ],
       "estimatedTimes": 0,
       "fare": null,
@@ -542,7 +542,7 @@
        "SUN"
       ],
       "errors": [
-       "Same bus as row 2 (same name, first stop and time)"
+       "Same bus as row 2 (same name, first and last stop and time)"
       ],
       "estimatedTimes": 0,
       "fare": null,
@@ -680,7 +680,7 @@
       "arrivalTime": "09:10",
       "arrivalTime12h": "09:10 AM",
       "busName": "Test Express",
-      "busNumber": "WB 99 T 1234",
+      "busNumber": "WB99T1234",
       "category": "EXPRESS",
       "departureTime": "08:02",
       "departureTime12h": "08:02 AM",

@@ -114,6 +114,7 @@
 .px-stat-value { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: 12.5px; line-height: 1.25; color: var(--text); white-space: nowrap; }
 .px-stat-label { font-size: 9.5px; line-height: 1.15; color: var(--muted); }
 .px-stat svg { flex-shrink: 0; }
+.px-result-untimed { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
 .px-result.is-off { background: #fbfbfd; }
 .px-result.is-off .px-result-icon { background: #eef0f5; color: #8a93ab; }
 .px-result.is-off .px-result-badge { color: #6b7591; }

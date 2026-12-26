@@ -24,6 +24,8 @@ import { LABELS, addDays, formatCurrency, formatDate, formatDateLong, relativeDa
 import './passenger.css'
 
 const SEARCH_TYPES = ['ROUTE', 'BUS_NUMBER', 'BUS_NAME']
+// Cards drawn at a time: a busy stop like Esplanade has over a thousand buses, too many for a phone at once.
+const PAGE = 50
 const SORTS = [
   { value: 'departure', label: 'Departure' },
   { value: 'fare', label: 'Fare' },
@@ -83,6 +85,8 @@ export default function SearchResults() {
 
   const apiKey = JSON.stringify(apiParams)
   const res = useAsync(() => busService.search(apiParams), [apiKey])
+  const [shown, setShown] = useState(PAGE)
+  useEffect(() => setShown(PAGE), [apiKey])
 
   /** Patch the URL query (replace keeps the back button pointing at the previous page). */
   const update = (patch, { push = false } = {}) => {
@@ -239,9 +243,14 @@ export default function SearchResults() {
             </span>
             {res.loading && <Spinner size={16} className="text-primary" />}
           </div>
-          {buses.map((bus) => (
+          {buses.slice(0, shown).map((bus) => (
             <BusResultCard key={bus.id} bus={bus} date={res.data.date || date} onChangeDate={changeDate} onViewOthers={viewOthers} />
           ))}
+          {buses.length > shown && (
+            <Button variant="outline" onClick={() => setShown((n) => n + PAGE)}>
+              Show more buses ({buses.length - shown} left)
+            </Button>
+          )}
           <p className="text-xs text-muted px-results-foot">
             Timings are from the published timetable. Can&apos;t find your bus? <Link to="/routes">Browse all routes</Link> or{' '}
             <Link to="/owner/buses/new">add it</Link>.

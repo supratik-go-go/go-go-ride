@@ -7,6 +7,7 @@ import {
   CalendarX,
   ChevronRight,
   CircleCheck,
+  Clock,
   Gauge,
   Landmark,
   Navigation,
@@ -117,6 +118,7 @@ export default function BusDetails() {
   const timetable = bus.timetable ?? []
   const first = timetable[0]
   const last = timetable[timetable.length - 1]
+  const untimed = Boolean(first) && !first.departureTime
   const boarding = timetable.find((t) => (t.stop?.id ?? t.stopId) === fromId)
   const dropping = timetable.find((t) => (t.stop?.id ?? t.stopId) === toId)
   const availability = bus.availability ?? { isRunning: true }
@@ -233,7 +235,13 @@ export default function BusDetails() {
               </h2>
               <span className="text-xs text-muted">{timetable.length} stops</span>
             </div>
-            {first && last && (
+            {untimed && (
+              <div className="alert alert-warning" role="note" style={{ marginBottom: 12 }}>
+                <Clock size={18} />
+                <span>The times of this bus are not known yet. Please ask at the bus stop before you travel.</span>
+              </div>
+            )}
+            {first && last && !untimed && (
               <p className="px-journey">
                 <span>
                   {first.departureTime12h} <ArrowRight size={14} /> {last.arrivalTime12h}
@@ -246,7 +254,7 @@ export default function BusDetails() {
               <div className="px-mytrip">
                 <span className="text-xs fw-600 text-accent">YOUR TRIP</span>
                 <span className="fw-600 text-sm">
-                  {boarding.stop?.name} {boarding.departureTime12h} <ArrowRight size={13} /> {dropping.stop?.name} {dropping.arrivalTime12h}
+                  {boarding.stop?.name} {!untimed && boarding.departureTime12h} <ArrowRight size={13} /> {dropping.stop?.name} {!untimed && dropping.arrivalTime12h}
                 </span>
               </div>
             )}

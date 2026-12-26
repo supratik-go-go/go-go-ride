@@ -164,7 +164,7 @@ Removed: `Ride`, `RideWaitlist` (Running Car), saved to a backup file during the
 - Kept for easy reading and so today's code keeps working: `bus_id` next to `trip_id` in `bus_timetable`, `alarms` and `bookings`. Favorites keep the stored value `LOCAL_CAR`.
 - Support: the opening question stays in `support_tickets.message`; replies (today's `response`) go to `support_ticket_messages`.
 - Dates and times are stored in India time (`DATETIME(3)`, millisecond precision); date-only values as `DATE`; times of day as `TIME`.
-- Local test database on this PC: MariaDB 11.4 in `C:\GoGoTools\mariadb`, data in `C:\GoGoTools\mariadb-data`, port 3307, local only. Start it in the Terminal panel with `& 'C:\GoGoTools\mariadb\bin\mariadbd.exe' --defaults-file='C:\GoGoTools\mariadb-data\my.ini' --console`. Its password is in `backend-node/data/mysql-test.env` (git-ignored).
+- Local test database on this PC: MariaDB 11.4 in `D:\GoGoTools\mariadb`, data in `D:\GoGoTools\mariadb-data`, port 3307, local only. Start it in the Terminal panel with `& 'D:\GoGoTools\mariadb\bin\mariadbd.exe' --defaults-file='D:\GoGoTools\mariadb-data\my.ini' --console`. Its password is in `backend-node/data/mysql-test.env` (git-ignored).
 - Server package: `mysql2`.
 
 ### Owner's order (2026-11-24)

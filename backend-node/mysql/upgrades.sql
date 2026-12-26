@@ -263,3 +263,11 @@ SET @add_kind = IF(@kind_missing, "ALTER TABLE ticket_photos ADD COLUMN kind ENU
 PREPARE add_kind FROM @add_kind;
 EXECUTE add_kind;
 DEALLOCATE PREPARE add_kind;
+
+-- v1.16: buses whose times nobody knows yet are shown as "time not known" (owner, 2026-12-26), so a
+-- timetable row may have no times. The ALTER runs only while the column still says NOT NULL.
+SET @time_required = (SELECT IS_NULLABLE = 'NO' FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'bus_timetable' AND column_name = 'arrival_time');
+SET @make_time_optional = IF(@time_required, "ALTER TABLE bus_timetable MODIFY arrival_time TIME NULL COMMENT 'Empty = time not known yet', MODIFY departure_time TIME NULL COMMENT 'Empty = time not known yet'", 'DO 0');
+PREPARE make_time_optional FROM @make_time_optional;
+EXECUTE make_time_optional;
+DEALLOCATE PREPARE make_time_optional;

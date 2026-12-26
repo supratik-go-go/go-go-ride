@@ -1,1 +1,1 @@
-Smaller bus cards, and Add Bus now takes a photo of the bus and the ticket. Also: rate your ride, a 5 AM morning quote, Bus Details in your direction, and a new Local Vehicle page.
+Thousands more buses. Buses whose times we don't know yet are listed too, marked "Time not known". Search is faster, and long lists open smoothly.

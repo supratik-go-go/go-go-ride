@@ -2,8 +2,11 @@
 // trip). A bus that goes out and back has two trips; each trip's Stop Order starts again at 1.
 // Times that are unknown ('--:--') or out of order are worked out from the stops around them and
 // from how long that stretch of road takes the buses whose times are known, and saved marked as
-// estimated so they can be checked later. A bus number with no letters (1, 2, 3...) only links
-// the two tabs: those buses are saved without a bus number.
+// estimated so they can be checked later. A bus with no time at all is saved without times, and the
+// app shows "time not known". An ID that is not a registration number (1, 2, bus12, SBSTC40) only
+// links the two tabs: those buses are saved without a bus number. A registration number on several
+// rows is one vehicle making more trips; each row is its own bus ("WB33C9785", "WB33C9785 (2)"), so
+// search shows every departure.
 import { all, at, insertMany, run, tx, update } from '../db.js'
 import { ApiError } from '../errors.js'
 import { newId } from '../ids.js'
@@ -11,12 +14,12 @@ import { to12h } from '../time.js'
 import { readDays, text } from './busImport.js'
 import { logActivity } from './common.js'
 
-const MAX_BUSES = 2000
+const MAX_BUSES = 10000
 const CATEGORIES = ['NORMAL', 'SUPER_FAST', 'EXPRESS', 'DELUXE']
 
 // Header text for each column. Matching is loose so a renamed header still works.
 const BUS_COLUMNS = {
-  busNumber: /bus\s*(number|no)/i,
+  busNumber: /bus\s*(number|no|id)/i,
   busName: /bus\s*name/i,
   type: /^\s*(type|ac)\b/i,
   category: /categor/i,
@@ -29,15 +32,27 @@ const BUS_COLUMNS = {
   runsOn: /days|runs/i,
 }
 const STOP_COLUMNS = {
-  busNumber: /bus\s*(number|no)/i,
+  busNumber: /bus\s*(number|no|id)/i,
   order: /order|sequence/i,
-  stop: /stop\s*name/i,
+  stop: /stop\s*name|stoppage/i,
   arrival: /arriv/i,
   departure: /depart/i,
   distance: /distance|\bkm\b/i,
 }
 
-const norm = (name) => text(name).toLowerCase().replace(/\s+/g, ' ')
+// Accents on English letters don't count ("Galsí" is Galsi), as in the database's own comparison.
+const norm = (name) => text(name).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ')
+
+/**
+ * The registration number in a bus ID, without spaces and dashes ("WB-67A-1912" -> "WB67A1912", and
+ * the old kind "WGH 8409"); null for an ID that only links the two tabs. Two joined by & are both kept.
+ */
+function plateOf(id) {
+  const plates = id.replace(/TYPE$/, '').split('&').map((p) => p.replace(/[^A-Z0-9]/g, ''))
+  const isPlate = (p) => /^[A-Z]{2}\d{1,2}[A-Z]{0,3}\d{3,4}$/.test(p) || /^W[A-Z]{2}\d{3,4}$/.test(p)
+  return plates.every(isPlate) ? plates.join('/') : null
+}
+const compact = (busNumber) => busNumber.toUpperCase().replace(/[\s-]/g, '')
 
 // A header row names at least three of the columns (a help tab may mention one or two in its text).
 const headerIndex = (data, columns) =>
@@ -211,12 +226,14 @@ export async function planTripImport(sheet) {
       if (other.trim() && !stopsByName.has(norm(other))) stopsByName.set(norm(other), s)
     }
   }
-  const numbered = new Map((await all('SELECT id, bus_number FROM buses WHERE bus_number IS NOT NULL')).map((b) => [b.busNumber, b.id]))
+  const numbered = new Map((await all('SELECT id, bus_number FROM buses WHERE bus_number IS NOT NULL')).map((b) => [compact(b.busNumber), b]))
+  // A bus without a number is known again by its name, ends and first time; several may share those.
   const unnumbered = new Map()
   for (const b of await all(
-    'SELECT b.id, b.bus_name, r.from_stop_id, r.departs_at FROM buses b JOIN bus_trips r ON r.bus_id = b.id AND r.trip_number = 1 WHERE b.bus_number IS NULL',
+    'SELECT b.id, b.bus_name, r.from_stop_id, r.to_stop_id, r.departs_at FROM buses b JOIN bus_trips r ON r.bus_id = b.id AND r.trip_number = 1 WHERE b.bus_number IS NULL ORDER BY b.created_at, b.id',
   )) {
-    unnumbered.set(`${norm(b.busName)}|${b.fromStopId}|${b.departsAt}`, b.id)
+    const k = `${norm(b.busName)}|${b.fromStopId}|${b.toStopId}|${b.departsAt}`
+    unnumbered.set(k, [...(unnumbered.get(k) ?? []), b.id])
   }
 
   // A new stop typed in several ways ("khatra", "Khatra") is saved once, with a capital if any spelling has one.
@@ -235,7 +252,7 @@ export async function planTripImport(sheet) {
   }
 
   // Stop rows grouped by the bus key, in sheet order, split into trips where the order starts again.
-  const key = (v) => text(v).toUpperCase().replace(/\s+/g, ' ')
+  const key = (v) => text(v).normalize('NFKC').toUpperCase().replace(/\s+/g, ' ')
   const tripsOf = new Map()
   for (const r of sheet.stops) {
     const k = key(r.busNumber)
@@ -259,10 +276,25 @@ export async function planTripImport(sheet) {
     tripsOf.set(k, trips)
   }
 
+  // The same bus ID on several rows: its trips on the Stops tab are shared out in the same order.
+  const rowsOf = new Map()
+  for (const r of sheet.buses) rowsOf.set(key(r.busNumber), [...(rowsOf.get(key(r.busNumber)) ?? []), r])
+  const tripsOfRow = new Map()
+  for (const [k, rows] of rowsOf) {
+    const trips = tripsOf.get(k) ?? []
+    const each = trips.length / rows.length
+    rows.forEach((r, i) => {
+      if (!Number.isInteger(each)) return tripsOfRow.set(r.row, i === 0 && rows.length === 1 ? trips : null)
+      const mine = trips.slice(i * each, (i + 1) * each)
+      mine.forEach((t, n) => (t.number = n + 1))
+      tripsOfRow.set(r.row, mine)
+    })
+  }
+
   // Pass 1 on every trip, then the usual minutes for each stretch of road from all kept times.
   const warnings = new Map()
-  const warner = (k) => (message) => warnings.set(k, [...(warnings.get(k) ?? []), message])
-  for (const [k, trips] of tripsOf) for (const trip of trips) if (trip.stops.length > 1) readTrip(trip, warner(k))
+  const warner = (row) => (message) => warnings.set(row, [...(warnings.get(row) ?? []), message])
+  for (const [row, trips] of tripsOfRow) for (const trip of trips ?? []) if (trip.stops.length > 1) readTrip(trip, warner(row))
   const stretches = new Map()
   const allStretches = []
   const pair = (a, b) => [norm(a), norm(b)].sort().join('|')
@@ -284,19 +316,17 @@ export async function planTripImport(sheet) {
 
   const plan = []
   const seen = new Map()
+  const twins = new Map()
+  const plateCount = new Map()
   for (const r of sheet.buses) {
     const errors = []
     const k = key(r.busNumber)
-    const warn = warner(k)
-    // Registration numbers have letters; a plain 1, 2, 3 only links the Buses and Stops tabs.
-    const busNumber = /[A-Z]/.test(k) ? k : null
-    if (busNumber && !/^[A-Z0-9 -]{4,20}$/.test(busNumber)) errors.push('Bus number should be 4 to 20 letters and numbers')
+    const warn = warner(r.row)
+    const plate = plateOf(k)
     if (!k) errors.push('Bus number (or a row number like 1, 2, 3) is missing: it links the bus to its stops')
-    else if (seen.has(`n:${k}`)) errors.push(`Row ${seen.get(`n:${k}`)} has the same bus number`)
-    seen.set(`n:${k}`, r.row)
 
     const busName = text(r.busName) || null
-    if (!busName && !busNumber) errors.push('Bus name is missing')
+    if (!busName && !plate) errors.push('Bus name is missing')
 
     const fareText = text(r.fare).replace(/^(rs\.?|₹)\s*/i, '')
     const fare = fareText === '' ? null : Number(fareText)
@@ -311,25 +341,53 @@ export async function planTripImport(sheet) {
     const category = text(r.category).toUpperCase().replace(/[\s-]+/g, '_')
 
     const trips = []
-    for (const trip of tripsOf.get(k) ?? []) {
+    const sheetTrips = tripsOfRow.get(r.row)
+    const hasTime = (trip) => trip.stops.some((s) => s.t !== undefined)
+    // With no time on any trip the bus is still shown, with its stops and "time not known".
+    const timed = (sheetTrips ?? []).some((trip) => trip.stops.length > 1 && hasTime(trip))
+    for (const trip of sheetTrips ?? []) {
       if (trip.stops.length < 2) warn(`Trip ${trip.number} has only one stop, left out`)
-      else if (!trip.stops.some((s) => s.t !== undefined)) warn(`Trip ${trip.number} has no times, left out`)
-      else {
+      else if (hasTime(trip)) {
         fillTrip(trip, gap, warn)
+        trips.push(trip)
+      } else if (timed) warn(`Trip ${trip.number} has no times, left out`)
+      else {
+        for (const s of trip.stops) Object.assign(s, { arrival: null, departure: null, time: null, estimated: false })
         trips.push(trip)
       }
     }
-    if (k && !tripsOf.has(k)) errors.push('No stops for this bus on the Stops tab')
-    else if (k && !trips.length) errors.push('No trip has at least 2 stops and a known time')
+    if (trips.length && !timed) warn('No times in the sheet: shown as "time not known"')
+    if (sheetTrips === null) errors.push('Several rows have this bus ID, and their stops on the Stops tab can\'t be told apart')
+    else if (k && !sheetTrips?.length) errors.push('No stops for this bus on the Stops tab')
+    else if (k && !trips.length) errors.push('No trip has at least 2 stops')
 
     const first = trips[0]?.stops[0]
-    const sameBus = first ? `${norm(busName)}|${norm(first.name)}|${first.departure}` : null
-    if (!busNumber && sameBus && seen.has(sameBus)) errors.push(`Same bus as row ${seen.get(sameBus)} (same name, first stop and time)`)
-    if (sameBus) seen.set(sameBus, r.row)
+    const last = trips[0]?.stops.at(-1)
+    const sameBus = first ? `${plate ?? ''}|${norm(busName)}|${trips[0].stops.map((s) => norm(s.name)).join('>')}|${first.departure}` : null
+    if (sameBus && seen.has(sameBus)) errors.push(`Same bus as row ${seen.get(sameBus)} (same name, stops and time)`)
+    else if (sameBus) seen.set(sameBus, r.row)
+    // The same bus listed twice with a stop more or less. Two different numbers are two buses, so only
+    // a row without a number is left out; a numbered row after one is kept, with a note.
+    const twin = first?.departure ? `${norm(busName)}|${norm(first.name)}|${norm(last.name)}|${first.departure}` : null
+    const other = twin ? twins.get(twin) : null
+    if (other && !plate && !errors.length) errors.push(`Same bus as row ${other.row} (same name, first and last stop and time)`)
+    else if (other && plate && !other.plate) warn(`May be the same bus as row ${other.row} (same name, first and last stop and time)`)
+    if (twin && !other && !errors.length) twins.set(twin, { row: r.row, plate })
+
+    let busNumber = plate
+    if (plate && !errors.length) {
+      const nth = (plateCount.get(plate) ?? 0) + 1
+      plateCount.set(plate, nth)
+      if (nth > 1) busNumber = `${plate} (${nth})`
+    }
+    const known = busNumber && !errors.length ? numbered.get(compact(busNumber)) : null
+    if (known) busNumber = known.busNumber // keep how the number is written in the app
+    // A bus saved without times is found again when a later sheet has them.
+    const ends = `${norm(busName)}|${first?.stopId}|${last?.stopId}`
     const existingId = busNumber
-      ? (numbered.get(busNumber) ?? null)
-      : first?.stopId
-        ? (unnumbered.get(`${norm(busName)}|${first.stopId}|${first.departure}`) ?? null)
+      ? (known?.id ?? null)
+      : first?.stopId && last?.stopId && !errors.length
+        ? (unnumbered.get(`${ends}|${first.departure}`)?.shift() ?? unnumbered.get(`${ends}|null`)?.shift() ?? null)
         : null
 
     plan.push({
@@ -348,7 +406,7 @@ export async function planTripImport(sheet) {
       trips: trips.map((t) => ({ number: t.number, stops: t.stops })),
       stops: trips[0]?.stops ?? [],
       estimated: trips.reduce((n, t) => n + t.stops.filter((s) => s.estimated).length, 0),
-      warnings: warnings.get(k) ?? [],
+      warnings: warnings.get(r.row) ?? [],
       action: errors.length ? 'error' : existingId ? 'update' : 'create',
       existingId,
       errors,

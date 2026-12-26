@@ -25,6 +25,8 @@ export function BusResultCard({ bus, date, onChangeDate, onViewOthers }) {
   const url = busDetailsUrl(bus, date)
   const count = bus.rating?.count ?? 0
   const avg = bus.rating?.average ?? 0
+  // Some buses are listed before anyone knows their times (owner, 2026-12-26).
+  const untimed = bus.departureTime == null
 
   return (
     <article className={`card px-result ${running ? '' : 'is-off'}`} aria-label={`${busBadge(bus)} ${bus.routeName || ''}`}>
@@ -67,6 +69,11 @@ export function BusResultCard({ bus, date, onChangeDate, onViewOthers }) {
 
       {/* The three times and View Details on one line (owner, 2026-12-11: no "Next" chip). */}
       <div className="px-result-row">
+        {untimed ? (
+          <div className="px-result-untimed">
+            <Clock size={14} aria-hidden="true" /> Time not known
+          </div>
+        ) : (
         <div className="px-result-stats">
           <div className="px-stat">
             <span className="px-stat-value">
@@ -87,6 +94,7 @@ export function BusResultCard({ bus, date, onChangeDate, onViewOthers }) {
             <span className="px-stat-label">Approx. Duration</span>
           </div>
         </div>
+        )}
         {running && (
           <Button to={url} size="sm" className="px-result-go" iconRight={<ChevronRight size={14} />}>
             View Details

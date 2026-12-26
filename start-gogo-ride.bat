@@ -3,7 +3,7 @@ setlocal EnableExtensions
 title GO-GO Ride launcher
 cd /d "%~dp0"
 
-rem Runs GO-GO Ride on this PC: the test database (MariaDB in C:\GoGoTools, port 3307), the API
+rem Runs GO-GO Ride on this PC: the test database (MariaDB in D:\GoGoTools, port 3307), the API
 rem (port 8000, on the local database gogoride_local, never the live one) and the app in a
 rem phone-sized window (port 5174). The first run fills gogoride_local with the demo data.
 rem "start-gogo-ride.bat phone" also shows the address for testing the APK on a phone
@@ -12,8 +12,8 @@ rem on the same Wi-Fi. Phone-only features (alarm sounds, back button) need the 
 set "API=%~dp0backend-node"
 set "APP=%~dp0go-go-ride apk"
 set "URL=http://localhost:5174"
-set "MARIADB=C:\GoGoTools\mariadb\bin\mariadbd.exe"
-set "MARIADB_INI=C:\GoGoTools\mariadb-data\my.ini"
+set "MARIADB=D:\GoGoTools\mariadb\bin\mariadbd.exe"
+set "MARIADB_INI=D:\GoGoTools\mariadb-data\my.ini"
 
 echo.
 echo  ===============================================

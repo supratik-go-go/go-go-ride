@@ -1,0 +1,1697 @@
+{
+ "bus ID sheet: check": {
+  "status": 200,
+  "body": {
+   "data": {
+    "applied": null,
+    "rows": [
+     {
+      "ac": false,
+      "action": "create",
+      "busName": "Twice Daily",
+      "busNumber": "WB67A1912",
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [],
+      "estimatedTimes": 1,
+      "fare": null,
+      "row": 2,
+      "stops": [
+       {
+        "isNew": true,
+        "name": "Untimed Ghat",
+        "time": "06:22"
+       },
+       {
+        "isNew": true,
+        "name": "Untimed More",
+        "time": "06:50"
+       },
+       {
+        "isNew": true,
+        "name": "Untimed Bazar",
+        "time": "07:22"
+       }
+      ],
+      "trips": 1,
+      "warnings": [
+       "Trip 1: 1 of 3 times worked out",
+       "Trip 2 has no times, left out"
+      ]
+     },
+     {
+      "ac": false,
+      "action": "create",
+      "busName": "Twice Daily",
+      "busNumber": "WB67A1912 (2)",
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [],
+      "estimatedTimes": 0,
+      "fare": null,
+      "row": 3,
+      "stops": [
+       {
+        "isNew": true,
+        "name": "Untimed Ghat",
+        "time": "12:17"
+       },
+       {
+        "isNew": true,
+        "name": "Untimed More",
+        "time": "12:47"
+       },
+       {
+        "isNew": true,
+        "name": "Untimed Bazar",
+        "time": "13:17"
+       }
+      ],
+      "trips": 1,
+      "warnings": [
+       "Trip 2 has no times, left out"
+      ]
+     },
+     {
+      "ac": false,
+      "action": "create",
+      "busName": "No Times Yet",
+      "busNumber": null,
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [],
+      "estimatedTimes": 0,
+      "fare": null,
+      "row": 4,
+      "stops": [
+       {
+        "isNew": true,
+        "name": "Untimed Ghat",
+        "time": null
+       },
+       {
+        "isNew": true,
+        "name": "Untimed More",
+        "time": null
+       },
+       {
+        "isNew": true,
+        "name": "Untimed Bazar",
+        "time": null
+       }
+      ],
+      "trips": 2,
+      "warnings": [
+       "No times in the sheet: shown as \"time not known\""
+      ]
+     },
+     {
+      "ac": false,
+      "action": "create",
+      "busName": "Half Known",
+      "busNumber": null,
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [],
+      "estimatedTimes": 0,
+      "fare": null,
+      "row": 5,
+      "stops": [
+       {
+        "isNew": true,
+        "name": "Untimed Ghat",
+        "time": "09:02"
+       },
+       {
+        "isNew": true,
+        "name": "Untimed Bazar",
+        "time": "10:02"
+       }
+      ],
+      "trips": 1,
+      "warnings": [
+       "Trip 2 has no times, left out"
+      ]
+     },
+     {
+      "ac": false,
+      "action": "error",
+      "busName": "No Stops",
+      "busNumber": null,
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [
+       "No stops for this bus on the Stops tab"
+      ],
+      "estimatedTimes": 0,
+      "fare": null,
+      "row": 6,
+      "stops": [],
+      "trips": 0,
+      "warnings": []
+     },
+     {
+      "ac": false,
+      "action": "error",
+      "busName": "Half Known",
+      "busNumber": null,
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [
+       "Same bus as row 5 (same name, stops and time)"
+      ],
+      "estimatedTimes": 0,
+      "fare": null,
+      "row": 7,
+      "stops": [
+       {
+        "isNew": true,
+        "name": "Untimed Ghat",
+        "time": "09:02"
+       },
+       {
+        "isNew": true,
+        "name": "Untimed Bazar",
+        "time": "10:02"
+       }
+      ],
+      "trips": 1,
+      "warnings": [
+       "Trip 2 has no times, left out"
+      ]
+     }
+    ],
+    "summary": {
+     "create": 4,
+     "error": 2,
+     "update": 0
+    }
+   },
+   "message": "Success",
+   "success": true
+  }
+ },
+ "bus ID sheet: import": {
+  "status": 200,
+  "body": {
+   "data": {
+    "applied": {
+     "created": 4,
+     "skipped": 2,
+     "updated": 0
+    },
+    "rows": [
+     {
+      "ac": false,
+      "action": "create",
+      "busName": "Twice Daily",
+      "busNumber": "WB67A1912",
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [],
+      "estimatedTimes": 1,
+      "fare": null,
+      "row": 2,
+      "stops": [
+       {
+        "isNew": true,
+        "name": "Untimed Ghat",
+        "time": "06:22"
+       },
+       {
+        "isNew": true,
+        "name": "Untimed More",
+        "time": "06:50"
+       },
+       {
+        "isNew": true,
+        "name": "Untimed Bazar",
+        "time": "07:22"
+       }
+      ],
+      "trips": 1,
+      "warnings": [
+       "Trip 1: 1 of 3 times worked out",
+       "Trip 2 has no times, left out"
+      ]
+     },
+     {
+      "ac": false,
+      "action": "create",
+      "busName": "Twice Daily",
+      "busNumber": "WB67A1912 (2)",
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [],
+      "estimatedTimes": 0,
+      "fare": null,
+      "row": 3,
+      "stops": [
+       {
+        "isNew": true,
+        "name": "Untimed Ghat",
+        "time": "12:17"
+       },
+       {
+        "isNew": true,
+        "name": "Untimed More",
+        "time": "12:47"
+       },
+       {
+        "isNew": true,
+        "name": "Untimed Bazar",
+        "time": "13:17"
+       }
+      ],
+      "trips": 1,
+      "warnings": [
+       "Trip 2 has no times, left out"
+      ]
+     },
+     {
+      "ac": false,
+      "action": "create",
+      "busName": "No Times Yet",
+      "busNumber": null,
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [],
+      "estimatedTimes": 0,
+      "fare": null,
+      "row": 4,
+      "stops": [
+       {
+        "isNew": true,
+        "name": "Untimed Ghat",
+        "time": null
+       },
+       {
+        "isNew": true,
+        "name": "Untimed More",
+        "time": null
+       },
+       {
+        "isNew": true,
+        "name": "Untimed Bazar",
+        "time": null
+       }
+      ],
+      "trips": 2,
+      "warnings": [
+       "No times in the sheet: shown as \"time not known\""
+      ]
+     },
+     {
+      "ac": false,
+      "action": "create",
+      "busName": "Half Known",
+      "busNumber": null,
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [],
+      "estimatedTimes": 0,
+      "fare": null,
+      "row": 5,
+      "stops": [
+       {
+        "isNew": true,
+        "name": "Untimed Ghat",
+        "time": "09:02"
+       },
+       {
+        "isNew": true,
+        "name": "Untimed Bazar",
+        "time": "10:02"
+       }
+      ],
+      "trips": 1,
+      "warnings": [
+       "Trip 2 has no times, left out"
+      ]
+     },
+     {
+      "ac": false,
+      "action": "error",
+      "busName": "No Stops",
+      "busNumber": null,
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [
+       "No stops for this bus on the Stops tab"
+      ],
+      "estimatedTimes": 0,
+      "fare": null,
+      "row": 6,
+      "stops": [],
+      "trips": 0,
+      "warnings": []
+     },
+     {
+      "ac": false,
+      "action": "error",
+      "busName": "Half Known",
+      "busNumber": null,
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [
+       "Same bus as row 5 (same name, stops and time)"
+      ],
+      "estimatedTimes": 0,
+      "fare": null,
+      "row": 7,
+      "stops": [
+       {
+        "isNew": true,
+        "name": "Untimed Ghat",
+        "time": "09:02"
+       },
+       {
+        "isNew": true,
+        "name": "Untimed Bazar",
+        "time": "10:02"
+       }
+      ],
+      "trips": 1,
+      "warnings": [
+       "Trip 2 has no times, left out"
+      ]
+     }
+    ],
+    "summary": {
+     "create": 4,
+     "error": 2,
+     "update": 0
+    }
+   },
+   "message": "Success",
+   "success": true
+  }
+ },
+ "bus ID sheet again: updates, no copies": {
+  "status": 200,
+  "body": {
+   "data": {
+    "applied": null,
+    "rows": [
+     {
+      "ac": false,
+      "action": "update",
+      "busName": "Twice Daily",
+      "busNumber": "WB67A1912",
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [],
+      "estimatedTimes": 1,
+      "fare": null,
+      "row": 2,
+      "stops": [
+       {
+        "isNew": false,
+        "name": "Untimed Ghat",
+        "time": "06:22"
+       },
+       {
+        "isNew": false,
+        "name": "Untimed More",
+        "time": "06:50"
+       },
+       {
+        "isNew": false,
+        "name": "Untimed Bazar",
+        "time": "07:22"
+       }
+      ],
+      "trips": 1,
+      "warnings": [
+       "Trip 1: 1 of 3 times worked out",
+       "Trip 2 has no times, left out"
+      ]
+     },
+     {
+      "ac": false,
+      "action": "update",
+      "busName": "Twice Daily",
+      "busNumber": "WB67A1912 (2)",
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [],
+      "estimatedTimes": 0,
+      "fare": null,
+      "row": 3,
+      "stops": [
+       {
+        "isNew": false,
+        "name": "Untimed Ghat",
+        "time": "12:17"
+       },
+       {
+        "isNew": false,
+        "name": "Untimed More",
+        "time": "12:47"
+       },
+       {
+        "isNew": false,
+        "name": "Untimed Bazar",
+        "time": "13:17"
+       }
+      ],
+      "trips": 1,
+      "warnings": [
+       "Trip 2 has no times, left out"
+      ]
+     },
+     {
+      "ac": false,
+      "action": "update",
+      "busName": "No Times Yet",
+      "busNumber": null,
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [],
+      "estimatedTimes": 0,
+      "fare": null,
+      "row": 4,
+      "stops": [
+       {
+        "isNew": false,
+        "name": "Untimed Ghat",
+        "time": null
+       },
+       {
+        "isNew": false,
+        "name": "Untimed More",
+        "time": null
+       },
+       {
+        "isNew": false,
+        "name": "Untimed Bazar",
+        "time": null
+       }
+      ],
+      "trips": 2,
+      "warnings": [
+       "No times in the sheet: shown as \"time not known\""
+      ]
+     },
+     {
+      "ac": false,
+      "action": "update",
+      "busName": "Half Known",
+      "busNumber": null,
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [],
+      "estimatedTimes": 0,
+      "fare": null,
+      "row": 5,
+      "stops": [
+       {
+        "isNew": false,
+        "name": "Untimed Ghat",
+        "time": "09:02"
+       },
+       {
+        "isNew": false,
+        "name": "Untimed Bazar",
+        "time": "10:02"
+       }
+      ],
+      "trips": 1,
+      "warnings": [
+       "Trip 2 has no times, left out"
+      ]
+     },
+     {
+      "ac": false,
+      "action": "error",
+      "busName": "No Stops",
+      "busNumber": null,
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [
+       "No stops for this bus on the Stops tab"
+      ],
+      "estimatedTimes": 0,
+      "fare": null,
+      "row": 6,
+      "stops": [],
+      "trips": 0,
+      "warnings": []
+     },
+     {
+      "ac": false,
+      "action": "error",
+      "busName": "Half Known",
+      "busNumber": null,
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [
+       "Same bus as row 5 (same name, stops and time)"
+      ],
+      "estimatedTimes": 0,
+      "fare": null,
+      "row": 7,
+      "stops": [
+       {
+        "isNew": false,
+        "name": "Untimed Ghat",
+        "time": "09:02"
+       },
+       {
+        "isNew": false,
+        "name": "Untimed Bazar",
+        "time": "10:02"
+       }
+      ],
+      "trips": 1,
+      "warnings": [
+       "Trip 2 has no times, left out"
+      ]
+     }
+    ],
+    "summary": {
+     "create": 0,
+     "error": 2,
+     "update": 4
+    }
+   },
+   "message": "Success",
+   "success": true
+  }
+ },
+ "search: both runs of one number, unknown times last": {
+  "status": 200,
+  "body": {
+   "data": {
+    "buses": [
+     {
+      "arrivalTime": "07:20",
+      "arrivalTime12h": "07:20 AM",
+      "busName": "Twice Daily",
+      "busNumber": "WB67A1912",
+      "category": "NORMAL",
+      "departureTime": "06:22",
+      "departureTime12h": "06:22 AM",
+      "durationLabel": "58m",
+      "durationMinutes": 58,
+      "fare": null,
+      "from": {
+       "name": "Untimed Ghat"
+      },
+      "isRunning": true,
+      "nextDepartureInMinutes": null,
+      "notRunningReason": null,
+      "operator": null,
+      "rating": {
+       "average": 0,
+       "count": 0
+      },
+      "routeName": "Untimed Ghat - Untimed Bazar",
+      "routeNumber": null,
+      "to": {
+       "name": "Untimed Bazar"
+      },
+      "totalSeats": 0,
+      "type": "NON_AC"
+     },
+     {
+      "arrivalTime": "10:00",
+      "arrivalTime12h": "10:00 AM",
+      "busName": "Half Known",
+      "busNumber": null,
+      "category": "NORMAL",
+      "departureTime": "09:02",
+      "departureTime12h": "09:02 AM",
+      "durationLabel": "58m",
+      "durationMinutes": 58,
+      "fare": null,
+      "from": {
+       "name": "Untimed Ghat"
+      },
+      "isRunning": true,
+      "nextDepartureInMinutes": null,
+      "notRunningReason": null,
+      "operator": null,
+      "rating": {
+       "average": 0,
+       "count": 0
+      },
+      "routeName": "Untimed Ghat - Untimed Bazar",
+      "routeNumber": null,
+      "to": {
+       "name": "Untimed Bazar"
+      },
+      "totalSeats": 0,
+      "type": "NON_AC"
+     },
+     {
+      "arrivalTime": "13:15",
+      "arrivalTime12h": "01:15 PM",
+      "busName": "Twice Daily",
+      "busNumber": "WB67A1912 (2)",
+      "category": "NORMAL",
+      "departureTime": "12:17",
+      "departureTime12h": "12:17 PM",
+      "durationLabel": "58m",
+      "durationMinutes": 58,
+      "fare": null,
+      "from": {
+       "name": "Untimed Ghat"
+      },
+      "isRunning": true,
+      "nextDepartureInMinutes": 137,
+      "notRunningReason": null,
+      "operator": null,
+      "rating": {
+       "average": 0,
+       "count": 0
+      },
+      "routeName": "Untimed Ghat - Untimed Bazar",
+      "routeNumber": null,
+      "to": {
+       "name": "Untimed Bazar"
+      },
+      "totalSeats": 0,
+      "type": "NON_AC"
+     },
+     {
+      "arrivalTime": null,
+      "arrivalTime12h": "--:--",
+      "busName": "No Times Yet",
+      "busNumber": null,
+      "category": "NORMAL",
+      "departureTime": null,
+      "departureTime12h": "--:--",
+      "durationLabel": "--",
+      "durationMinutes": null,
+      "fare": null,
+      "from": {
+       "name": "Untimed Ghat"
+      },
+      "isRunning": true,
+      "nextDepartureInMinutes": null,
+      "notRunningReason": null,
+      "operator": null,
+      "rating": {
+       "average": 0,
+       "count": 0
+      },
+      "routeName": "Untimed Ghat - Untimed Bazar",
+      "routeNumber": null,
+      "to": {
+       "name": "Untimed Bazar"
+      },
+      "totalSeats": 0,
+      "type": "NON_AC"
+     }
+    ],
+    "date": "2026-09-22",
+    "from": {
+     "name": "Untimed Ghat"
+    },
+    "to": {
+     "name": "Untimed Bazar"
+    },
+    "total": 4
+   },
+   "message": "4 buses found",
+   "success": true
+  }
+ },
+ "search by duration: unknown times last": {
+  "status": 200,
+  "body": {
+   "data": {
+    "buses": [
+     {
+      "arrivalTime": "07:20",
+      "arrivalTime12h": "07:20 AM",
+      "busName": "Twice Daily",
+      "busNumber": "WB67A1912",
+      "category": "NORMAL",
+      "departureTime": "06:22",
+      "departureTime12h": "06:22 AM",
+      "durationLabel": "58m",
+      "durationMinutes": 58,
+      "fare": null,
+      "from": {
+       "name": "Untimed Ghat"
+      },
+      "isRunning": true,
+      "nextDepartureInMinutes": null,
+      "notRunningReason": null,
+      "operator": null,
+      "rating": {
+       "average": 0,
+       "count": 0
+      },
+      "routeName": "Untimed Ghat - Untimed Bazar",
+      "routeNumber": null,
+      "to": {
+       "name": "Untimed Bazar"
+      },
+      "totalSeats": 0,
+      "type": "NON_AC"
+     },
+     {
+      "arrivalTime": "13:15",
+      "arrivalTime12h": "01:15 PM",
+      "busName": "Twice Daily",
+      "busNumber": "WB67A1912 (2)",
+      "category": "NORMAL",
+      "departureTime": "12:17",
+      "departureTime12h": "12:17 PM",
+      "durationLabel": "58m",
+      "durationMinutes": 58,
+      "fare": null,
+      "from": {
+       "name": "Untimed Ghat"
+      },
+      "isRunning": true,
+      "nextDepartureInMinutes": 137,
+      "notRunningReason": null,
+      "operator": null,
+      "rating": {
+       "average": 0,
+       "count": 0
+      },
+      "routeName": "Untimed Ghat - Untimed Bazar",
+      "routeNumber": null,
+      "to": {
+       "name": "Untimed Bazar"
+      },
+      "totalSeats": 0,
+      "type": "NON_AC"
+     },
+     {
+      "arrivalTime": "10:00",
+      "arrivalTime12h": "10:00 AM",
+      "busName": "Half Known",
+      "busNumber": null,
+      "category": "NORMAL",
+      "departureTime": "09:02",
+      "departureTime12h": "09:02 AM",
+      "durationLabel": "58m",
+      "durationMinutes": 58,
+      "fare": null,
+      "from": {
+       "name": "Untimed Ghat"
+      },
+      "isRunning": true,
+      "nextDepartureInMinutes": null,
+      "notRunningReason": null,
+      "operator": null,
+      "rating": {
+       "average": 0,
+       "count": 0
+      },
+      "routeName": "Untimed Ghat - Untimed Bazar",
+      "routeNumber": null,
+      "to": {
+       "name": "Untimed Bazar"
+      },
+      "totalSeats": 0,
+      "type": "NON_AC"
+     },
+     {
+      "arrivalTime": null,
+      "arrivalTime12h": "--:--",
+      "busName": "No Times Yet",
+      "busNumber": null,
+      "category": "NORMAL",
+      "departureTime": null,
+      "departureTime12h": "--:--",
+      "durationLabel": "--",
+      "durationMinutes": null,
+      "fare": null,
+      "from": {
+       "name": "Untimed Ghat"
+      },
+      "isRunning": true,
+      "nextDepartureInMinutes": null,
+      "notRunningReason": null,
+      "operator": null,
+      "rating": {
+       "average": 0,
+       "count": 0
+      },
+      "routeName": "Untimed Ghat - Untimed Bazar",
+      "routeNumber": null,
+      "to": {
+       "name": "Untimed Bazar"
+      },
+      "totalSeats": 0,
+      "type": "NON_AC"
+     }
+    ],
+    "date": "2026-09-22",
+    "from": {
+     "name": "Untimed Ghat"
+    },
+    "to": {
+     "name": "Untimed Bazar"
+    },
+    "total": 4
+   },
+   "message": "4 buses found",
+   "success": true
+  }
+ },
+ "search after a time leaves unknown times out": {
+  "status": 200,
+  "body": {
+   "data": {
+    "buses": [
+     {
+      "arrivalTime": "10:00",
+      "arrivalTime12h": "10:00 AM",
+      "busName": "Half Known",
+      "busNumber": null,
+      "category": "NORMAL",
+      "departureTime": "09:02",
+      "departureTime12h": "09:02 AM",
+      "durationLabel": "58m",
+      "durationMinutes": 58,
+      "fare": null,
+      "from": {
+       "name": "Untimed Ghat"
+      },
+      "isRunning": true,
+      "nextDepartureInMinutes": null,
+      "notRunningReason": null,
+      "operator": null,
+      "rating": {
+       "average": 0,
+       "count": 0
+      },
+      "routeName": "Untimed Ghat - Untimed Bazar",
+      "routeNumber": null,
+      "to": {
+       "name": "Untimed Bazar"
+      },
+      "totalSeats": 0,
+      "type": "NON_AC"
+     },
+     {
+      "arrivalTime": "13:15",
+      "arrivalTime12h": "01:15 PM",
+      "busName": "Twice Daily",
+      "busNumber": "WB67A1912 (2)",
+      "category": "NORMAL",
+      "departureTime": "12:17",
+      "departureTime12h": "12:17 PM",
+      "durationLabel": "58m",
+      "durationMinutes": 58,
+      "fare": null,
+      "from": {
+       "name": "Untimed Ghat"
+      },
+      "isRunning": true,
+      "nextDepartureInMinutes": 137,
+      "notRunningReason": null,
+      "operator": null,
+      "rating": {
+       "average": 0,
+       "count": 0
+      },
+      "routeName": "Untimed Ghat - Untimed Bazar",
+      "routeNumber": null,
+      "to": {
+       "name": "Untimed Bazar"
+      },
+      "totalSeats": 0,
+      "type": "NON_AC"
+     }
+    ],
+    "date": "2026-09-22",
+    "from": {
+     "name": "Untimed Ghat"
+    },
+    "to": {
+     "name": "Untimed Bazar"
+    },
+    "total": 2
+   },
+   "message": "2 buses found",
+   "success": true
+  }
+ },
+ "search back: only the bus without times": {
+  "status": 200,
+  "body": {
+   "data": {
+    "buses": [
+     {
+      "arrivalTime": null,
+      "arrivalTime12h": "--:--",
+      "busName": "No Times Yet",
+      "busNumber": null,
+      "category": "NORMAL",
+      "departureTime": null,
+      "departureTime12h": "--:--",
+      "durationLabel": "--",
+      "durationMinutes": null,
+      "fare": null,
+      "from": {
+       "name": "Untimed Bazar"
+      },
+      "isRunning": true,
+      "nextDepartureInMinutes": null,
+      "notRunningReason": null,
+      "operator": null,
+      "rating": {
+       "average": 0,
+       "count": 0
+      },
+      "routeName": "Untimed Bazar - Untimed Ghat",
+      "routeNumber": null,
+      "to": {
+       "name": "Untimed Ghat"
+      },
+      "totalSeats": 0,
+      "type": "NON_AC"
+     }
+    ],
+    "date": "2026-09-22",
+    "from": {
+     "name": "Untimed Bazar"
+    },
+    "to": {
+     "name": "Untimed Ghat"
+    },
+    "total": 1
+   },
+   "message": "1 buses found",
+   "success": true
+  }
+ },
+ "search by number finds both runs": {
+  "status": 200,
+  "body": {
+   "data": {
+    "buses": [
+     {
+      "arrivalTime": "07:20",
+      "arrivalTime12h": "07:20 AM",
+      "busName": "Twice Daily",
+      "busNumber": "WB67A1912",
+      "category": "NORMAL",
+      "departureTime": "06:22",
+      "departureTime12h": "06:22 AM",
+      "durationLabel": "58m",
+      "durationMinutes": 58,
+      "fare": null,
+      "from": {
+       "name": "Untimed Ghat"
+      },
+      "isRunning": true,
+      "nextDepartureInMinutes": null,
+      "notRunningReason": null,
+      "operator": null,
+      "rating": {
+       "average": 0,
+       "count": 0
+      },
+      "routeName": "Untimed Ghat - Untimed Bazar",
+      "routeNumber": null,
+      "to": {
+       "name": "Untimed Bazar"
+      },
+      "totalSeats": 0,
+      "type": "NON_AC"
+     },
+     {
+      "arrivalTime": "13:15",
+      "arrivalTime12h": "01:15 PM",
+      "busName": "Twice Daily",
+      "busNumber": "WB67A1912 (2)",
+      "category": "NORMAL",
+      "departureTime": "12:17",
+      "departureTime12h": "12:17 PM",
+      "durationLabel": "58m",
+      "durationMinutes": 58,
+      "fare": null,
+      "from": {
+       "name": "Untimed Ghat"
+      },
+      "isRunning": true,
+      "nextDepartureInMinutes": 137,
+      "notRunningReason": null,
+      "operator": null,
+      "rating": {
+       "average": 0,
+       "count": 0
+      },
+      "routeName": "Untimed Ghat - Untimed Bazar",
+      "routeNumber": null,
+      "to": {
+       "name": "Untimed Bazar"
+      },
+      "totalSeats": 0,
+      "type": "NON_AC"
+     }
+    ],
+    "date": "2026-09-22",
+    "from": null,
+    "to": null,
+    "total": 2
+   },
+   "message": "2 buses found",
+   "success": true
+  }
+ },
+ "bus details without times": {
+  "status": 200,
+  "body": {
+   "data": {
+    "availability": {
+     "date": "2026-09-22",
+     "isRunning": true,
+     "reason": null
+    },
+    "busName": "No Times Yet",
+    "busNumber": null,
+    "category": "NORMAL",
+    "contactEnd": "21:00",
+    "contactNumber": null,
+    "contactStart": "07:00",
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "documents": [],
+    "exceptions": [],
+    "fare": null,
+    "imageUrl": null,
+    "journey": {
+     "arrivalTime": null,
+     "departureTime": null,
+     "durationLabel": "--",
+     "durationMinutes": null,
+     "totalDistanceKm": 0
+    },
+    "operator": null,
+    "owner": {
+     "avatarUrl": null,
+     "email": null,
+     "name": "Operations Admin",
+     "phone": null
+    },
+    "ownerId": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "rejectionReason": null,
+    "reviewedAt": "2026-09-22T04:30:00.000Z",
+    "reviewedById": "cmua7ig2h00022qtjqg7pglpb",
+    "reviews": [],
+    "route": null,
+    "routeId": null,
+    "serviceDays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+    "status": "APPROVED",
+    "stopages": [
+     {
+      "arrivalTime": null,
+      "arrivalTime12h": "--:--",
+      "departureTime": null,
+      "departureTime12h": "--:--",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": true,
+      "sequence": 1,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Untimed Ghat",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     },
+     {
+      "arrivalTime": null,
+      "arrivalTime12h": "--:--",
+      "departureTime": null,
+      "departureTime12h": "--:--",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": false,
+      "sequence": 2,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Untimed More",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     },
+     {
+      "arrivalTime": null,
+      "arrivalTime12h": "--:--",
+      "departureTime": null,
+      "departureTime12h": "--:--",
+      "distanceKm": 0,
+      "isEnd": true,
+      "isStart": false,
+      "sequence": 3,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Untimed Bazar",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     }
+    ],
+    "submittedAt": "2026-09-22T04:30:00.000Z",
+    "timetable": [
+     {
+      "arrivalTime": null,
+      "arrivalTime12h": "--:--",
+      "departureTime": null,
+      "departureTime12h": "--:--",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": true,
+      "sequence": 1,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Untimed Ghat",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     },
+     {
+      "arrivalTime": null,
+      "arrivalTime12h": "--:--",
+      "departureTime": null,
+      "departureTime12h": "--:--",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": false,
+      "sequence": 2,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Untimed More",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     },
+     {
+      "arrivalTime": null,
+      "arrivalTime12h": "--:--",
+      "departureTime": null,
+      "departureTime12h": "--:--",
+      "distanceKm": 0,
+      "isEnd": true,
+      "isStart": false,
+      "sequence": 3,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Untimed Bazar",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     }
+    ],
+    "totalSeats": 0,
+    "type": "NON_AC",
+    "updatedAt": "2026-09-22T04:30:00.000Z"
+   },
+   "message": "Success",
+   "success": true
+  }
+ },
+ "stop page: unknown times last": {
+  "status": 200,
+  "body": {
+   "data": {
+    "area": null,
+    "buses": [
+     {
+      "arrivalTime": "06:20",
+      "busName": "Twice Daily",
+      "busNumber": "WB67A1912",
+      "category": "NORMAL",
+      "departureTime": "06:22",
+      "fare": null,
+      "ratingAvg": 0,
+      "route": null,
+      "status": "APPROVED",
+      "type": "NON_AC"
+     },
+     {
+      "arrivalTime": "09:00",
+      "busName": "Half Known",
+      "busNumber": null,
+      "category": "NORMAL",
+      "departureTime": "09:02",
+      "fare": null,
+      "ratingAvg": 0,
+      "route": null,
+      "status": "APPROVED",
+      "type": "NON_AC"
+     },
+     {
+      "arrivalTime": "12:15",
+      "busName": "Twice Daily",
+      "busNumber": "WB67A1912 (2)",
+      "category": "NORMAL",
+      "departureTime": "12:17",
+      "fare": null,
+      "ratingAvg": 0,
+      "route": null,
+      "status": "APPROVED",
+      "type": "NON_AC"
+     },
+     {
+      "arrivalTime": null,
+      "busName": "No Times Yet",
+      "busNumber": null,
+      "category": "NORMAL",
+      "departureTime": null,
+      "fare": null,
+      "ratingAvg": 0,
+      "route": null,
+      "status": "APPROVED",
+      "type": "NON_AC"
+     },
+     {
+      "arrivalTime": null,
+      "busName": "No Times Yet",
+      "busNumber": null,
+      "category": "NORMAL",
+      "departureTime": null,
+      "fare": null,
+      "ratingAvg": 0,
+      "route": null,
+      "status": "APPROVED",
+      "type": "NON_AC"
+     }
+    ],
+    "city": "Kolkata",
+    "latitude": null,
+    "longitude": null,
+    "name": "Untimed Ghat",
+    "status": "ACTIVE"
+   },
+   "message": "Success",
+   "success": true
+  }
+ },
+ "no alarm for a bus without times": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "message": "The times of this bus are not known yet, so an alarm can't be set",
+   "success": false
+  }
+ },
+ "Track Live on a bus without times notes no ride": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "message": "This bus does not go from that stop to that stop, or its times are not known yet",
+   "success": false
+  }
+ },
+ "a later sheet with the times updates that bus": {
+  "status": 200,
+  "body": {
+   "data": {
+    "applied": {
+     "created": 0,
+     "skipped": 0,
+     "updated": 1
+    },
+    "rows": [
+     {
+      "ac": false,
+      "action": "update",
+      "busName": "No Times Yet",
+      "busNumber": null,
+      "days": [
+       "MON",
+       "TUE",
+       "WED",
+       "THU",
+       "FRI",
+       "SAT",
+       "SUN"
+      ],
+      "errors": [],
+      "estimatedTimes": 0,
+      "fare": null,
+      "row": 2,
+      "stops": [
+       {
+        "isNew": false,
+        "name": "Untimed Ghat",
+        "time": "15:02"
+       },
+       {
+        "isNew": false,
+        "name": "Untimed More",
+        "time": "15:32"
+       },
+       {
+        "isNew": false,
+        "name": "Untimed Bazar",
+        "time": "16:02"
+       }
+      ],
+      "trips": 1,
+      "warnings": []
+     }
+    ],
+    "summary": {
+     "create": 0,
+     "error": 0,
+     "update": 1
+    }
+   },
+   "message": "Success",
+   "success": true
+  }
+ },
+ "bus details once the times are known": {
+  "status": 200,
+  "body": {
+   "data": {
+    "availability": {
+     "date": "2026-09-22",
+     "isRunning": true,
+     "reason": null
+    },
+    "busName": "No Times Yet",
+    "busNumber": null,
+    "category": "NORMAL",
+    "contactEnd": "21:00",
+    "contactNumber": null,
+    "contactStart": "07:00",
+    "createdAt": "2026-09-22T04:30:00.000Z",
+    "documents": [],
+    "exceptions": [],
+    "fare": null,
+    "imageUrl": null,
+    "journey": {
+     "arrivalTime": "16:00",
+     "departureTime": "15:02",
+     "durationLabel": "58m",
+     "durationMinutes": 58,
+     "totalDistanceKm": 0
+    },
+    "operator": null,
+    "owner": {
+     "avatarUrl": null,
+     "email": null,
+     "name": "Operations Admin",
+     "phone": null
+    },
+    "ownerId": null,
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "rejectionReason": null,
+    "reviewedAt": "2026-09-22T04:30:00.000Z",
+    "reviewedById": "cmua7ig2h00022qtjqg7pglpb",
+    "reviews": [],
+    "route": null,
+    "routeId": null,
+    "serviceDays": "MON,TUE,WED,THU,FRI,SAT,SUN",
+    "status": "APPROVED",
+    "stopages": [
+     {
+      "arrivalTime": "15:00",
+      "arrivalTime12h": "03:00 PM",
+      "departureTime": "15:02",
+      "departureTime12h": "03:02 PM",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": true,
+      "sequence": 1,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Untimed Ghat",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     },
+     {
+      "arrivalTime": "15:30",
+      "arrivalTime12h": "03:30 PM",
+      "departureTime": "15:32",
+      "departureTime12h": "03:32 PM",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": false,
+      "sequence": 2,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Untimed More",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     },
+     {
+      "arrivalTime": "16:00",
+      "arrivalTime12h": "04:00 PM",
+      "departureTime": "16:02",
+      "departureTime12h": "04:02 PM",
+      "distanceKm": 0,
+      "isEnd": true,
+      "isStart": false,
+      "sequence": 3,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Untimed Bazar",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     }
+    ],
+    "submittedAt": "2026-09-22T04:30:00.000Z",
+    "timetable": [
+     {
+      "arrivalTime": "15:00",
+      "arrivalTime12h": "03:00 PM",
+      "departureTime": "15:02",
+      "departureTime12h": "03:02 PM",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": true,
+      "sequence": 1,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Untimed Ghat",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     },
+     {
+      "arrivalTime": "15:30",
+      "arrivalTime12h": "03:30 PM",
+      "departureTime": "15:32",
+      "departureTime12h": "03:32 PM",
+      "distanceKm": 0,
+      "isEnd": false,
+      "isStart": false,
+      "sequence": 2,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Untimed More",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     },
+     {
+      "arrivalTime": "16:00",
+      "arrivalTime12h": "04:00 PM",
+      "departureTime": "16:02",
+      "departureTime12h": "04:02 PM",
+      "distanceKm": 0,
+      "isEnd": true,
+      "isStart": false,
+      "sequence": 3,
+      "stop": {
+       "area": null,
+       "city": "Kolkata",
+       "createdAt": "2026-09-22T04:30:00.000Z",
+       "latitude": null,
+       "longitude": null,
+       "name": "Untimed Bazar",
+       "status": "ACTIVE",
+       "updatedAt": "2026-09-22T04:30:00.000Z"
+      }
+     }
+    ],
+    "totalSeats": 0,
+    "type": "NON_AC",
+    "updatedAt": "2026-09-22T04:30:00.000Z"
+   },
+   "message": "Success",
+   "success": true
+  }
+ }
+}

@@ -162,7 +162,7 @@ await db.close()
 // ---------------------------------------------------------------- 5. file for phpMyAdmin
 const out = path.join(root, 'data', 'gogoride-switch.sql')
 const dump = spawnSync(
-  'C:\\GoGoTools\\mariadb\\bin\\mariadb-dump.exe',
+  'D:\\GoGoTools\\mariadb\\bin\\mariadb-dump.exe',
   ['--host', server.host, '--port', String(server.port), '--user', server.user, '--single-transaction', '--skip-lock-tables', '--no-tablespaces', '--default-character-set=utf8mb4', database],
   { env: { ...process.env, MYSQL_PWD: server.password }, maxBuffer: 1 << 30 },
 )
