@@ -29,13 +29,13 @@ Tick a box by changing `- [ ]` to `- [x]`, then run `push-to-github.bat`.
 - [x] Add Bus Info: the second choice is "Upload Ticket Photo" only, no bus photo there (the bus form still takes one)
 - [x] Emergency Call List: 112 is a normal row like Police and Fire, no red box; Local police comes first, with a Bengali line under it; the SOS set-up box is gone (it stays on Home as 1 Click Help)
 - [x] SOS 1 Click Help: smaller SOS button, no Call 112 button, the contact form opens only on "Add contact"
-- [ ] The 23 left-out buses (5,867 becomes 5,890)
+- [x] The 23 left-out buses (5,867 became 5,890)
 - [ ] Owner: test v1.17 on a real phone, also the offline games (speed of the chess and carrom computer)
 - [ ] Owner: hPanel > AI readiness > Scan again (was 36)
 
 ## New bus list (2026-12-26)
 
-- The Excel `bus-import-template-25-12-26-updated.xlsx` (5,890 rows) replaced the 1,092 old buses on 2026-12-26: 5,867 buses, 1,431 of them "Time not known", 23 left out
+- The Excel `bus-import-template-25-12-26-updated.xlsx` (5,890 rows) replaced the 1,092 old buses on 2026-12-26: 5,867 buses, 1,431 of them "Time not known"; the 23 left-out rows were added the same night (4 have times): 5,890 buses
 - [x] Release app v1.16 with the server change (2026-12-26; the import checks for it)
 - [x] Backup of all old bus data (12 tables ending in `_backup_2026_12_26`, all counts equal) and import of the new buses, done by the live server itself on 2026-12-26. If something is wrong: `undo-2026-12-26.sql` in `backend-node\data\bus-import-2026-12-26\`
 - [ ] Owner: fill in the times in `buses-without-times-2026-12-26.xlsx` (yellow cells) and import it in Admin → Buses → Import
