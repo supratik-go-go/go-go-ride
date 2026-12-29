@@ -24,7 +24,7 @@ const PHONE_RE = /^(\+91)?[6-9]\d{9}$/
 const TRUE = new Set(['1', 'on', 't', 'true', 'y', 'yes'])
 const FALSE = new Set(['0', 'off', 'f', 'false', 'n', 'no'])
 const INT_STR = /^[+-]?\d+(\.0*)?$/
-const FLOAT_STR = /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/
+const FLOAT_STR = /^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/ // one way to read each text, so a very long one can't stall the server
 const SPECIAL_FLOAT = /^([+-]?)(inf|infinity|nan)$/i
 
 export const fail = (details) => {

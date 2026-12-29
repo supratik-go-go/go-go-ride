@@ -14,6 +14,8 @@ Everything for Google Play is in `play-store/`; start with `play-store/1-STEPS.m
 - [ ] **Owner, first: copy the signing key and `production-secrets.txt` off the D: pen drive** (it is failing; see "Now" below for the two paths). Without the key the app can never be updated again
 - [x] Security review of the server and the app, holes closed and tested (2026-12-29); folders tidied
 - [x] "Take a Photo" opens the camera on Android 11 and newer (it opened the gallery)
+- [x] Vulnerability scan of the code and all libraries (2026-12-29): very long texts can no longer stall the server, voice search is about 4 times lighter
+- [ ] Owner: on GitHub (`supratik0000`) → the repo → Settings → Advanced Security → turn **Dependabot alerts** off and on again; the 4 alerts there are about versions we no longer use
 - [x] v1.18 pushed to the live server (2026-12-29; Google opens https://go-goride.com/delete-account)
 - [ ] Owner: Admin → Settings: real support phone and email. The app shows the sample number +91 98300 00000 as "GO-GO Ride Helpline", so users may be calling a stranger
 - [ ] Owner: open the developer account (US$25, identity check takes days)

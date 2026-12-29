@@ -110,13 +110,15 @@ function similarity(a, b) {
   if (!a || !b) return 0
   if (a === b) return 1
   const range = Math.max(0, Math.floor(Math.max(a.length, b.length) / 2) - 1)
-  const aHit = new Array(a.length).fill(false)
-  const bHit = new Array(b.length).fill(false)
+  const aHit = new Uint8Array(a.length)
+  const bHit = new Uint8Array(b.length)
   let matches = 0
   for (let i = 0; i < a.length; i++) {
-    for (let j = Math.max(0, i - range); j < Math.min(b.length, i + range + 1); j++) {
-      if (bHit[j] || a[i] !== b[j]) continue
-      aHit[i] = bHit[j] = true
+    const letter = a.charCodeAt(i)
+    const end = Math.min(b.length, i + range + 1)
+    for (let j = Math.max(0, i - range); j < end; j++) {
+      if (bHit[j] || letter !== b.charCodeAt(j)) continue
+      aHit[i] = bHit[j] = 1
       matches += 1
       break
     }
@@ -136,6 +138,18 @@ function similarity(a, b) {
   return jaro + prefix * 0.1 * (1 - jaro)
 }
 
+// Each stop name's sound, kept once worked out: thousands of names for every spoken guess took seconds.
+const sounds = new Map()
+function soundsOf(name) {
+  let known = sounds.get(name)
+  if (!known) {
+    known = { key: soundKey(name), core: soundKey(romanize(name).replace(FILLER, ' ')) }
+    if (sounds.size > 30_000) sounds.clear()
+    sounds.set(name, known)
+  }
+  return known
+}
+
 /** How well a spoken place matches a stop: the best of its full name, its name without "station"
  *  and similar words, and its second name. */
 function score(spoken, stop) {
@@ -143,8 +157,8 @@ function score(spoken, stop) {
   // The second name may list several, separated by commas ("Dharmatala, ধর্মতলা").
   const names = [stop.name, ...String(stop.otherName || '').split(/[,;]/)].map((n) => n.trim()).filter(Boolean)
   for (const name of names) {
-    const core = soundKey(romanize(name).replace(FILLER, ' '))
-    best = Math.max(best, similarity(spoken.key, soundKey(name)), core && spoken.core ? similarity(spoken.core, core) : 0)
+    const { key, core } = soundsOf(name)
+    best = Math.max(best, similarity(spoken.key, key), core && spoken.core ? similarity(spoken.core, core) : 0)
   }
   return best
 }
@@ -187,8 +201,11 @@ async function activeStops() {
   return all("SELECT id, name, other_name FROM bus_stops WHERE status = 'ACTIVE'")
 }
 
+const PLACE_MAX = 80 // a stop's name can't be longer
+
 export function bestStops(place, stops, limit = 3) {
   if (!place) return []
+  place = place.slice(0, PLACE_MAX)
   const spoken = { key: soundKey(place), core: soundKey(romanize(place).replace(FILLER, ' ')) }
   return stops
     .map((s) => ({ id: s.id, name: s.name, score: Math.round(score(spoken, s) * 100) / 100 }))
@@ -207,6 +224,7 @@ export async function understandTrip(guesses) {
     const parts = splitTrip(heard)
     const from = bestStops(parts.from, stops)
     const to = bestStops(parts.to, stops)
+    await new Promise(setImmediate) // other people's requests may go first
     const total = (from[0]?.score ?? (parts.from ? 0 : 1)) + (to[0]?.score ?? 0)
     if (!best || total > best.total) best = { total, heard, parts, from, to }
   }

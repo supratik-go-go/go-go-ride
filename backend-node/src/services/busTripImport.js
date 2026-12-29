@@ -92,6 +92,7 @@ function minutesOf(value) {
   if (typeof value === 'number') return value >= 0 && value < 1 ? Math.round(value * 1440) % 1440 : undefined
   let t = text(value)
   if (UNKNOWN.test(t)) return null
+  if (t.length > 60) return undefined
   // "10:30/10:35 AM", "8:55–9:00 AM", "7:30 AM (Approx)": the first time, with the AM/PM at the end.
   t = t.replace(/\(.*?\)/g, '').trim()
   const suffix = t.match(/[ap]\.?\s*m\.?$/i)?.[0] ?? ''

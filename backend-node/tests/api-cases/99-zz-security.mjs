@@ -73,6 +73,11 @@ export default [
     ignore: ['bus', ...IDS, 'bookingNumber', 'bookingRef'],
   },
 
+  // ------------------------------------------------------------ very long texts (each used to hold the server for seconds or minutes)
+  { name: 'long: an email of 900,000 letters', method: 'PATCH', path: '/users/me', as: 'driver', body: { email: `a@${'.'.repeat(900_000)}@` } },
+  { name: 'long: a rating of 6,000 digits', path: `/local-cars?minRating=${'1'.repeat(6000)}x` },
+  { name: 'long: a spoken trip', method: 'POST', path: '/stops/voice-trip', body: { heard: Array.from({ length: 5 }, () => 'howrah maidan to esplanade '.repeat(7).trim()) } },
+
   // ------------------------------------------------------------ deleting an account
   { name: 'delete: she sends a police number', method: 'POST', path: '/police-numbers', prepare: minaSignsIn, token: (ctx) => ctx.mina?.accessToken, body: { stationName: 'Mina Road PS', area: 'Mina Road', phone: '03222 255 001' }, ignore: IDS },
   { name: 'delete: the admin log names her', path: '/admin/activities?limit=100', as: 'admin', pick: named },

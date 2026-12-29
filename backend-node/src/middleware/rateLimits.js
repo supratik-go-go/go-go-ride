@@ -34,6 +34,9 @@ export function useRateLimits(app) {
   // Forms that work without signing in.
   app.post(['/api/support/tickets', '/api/rides/notify-me'], limited(HOUR, 20))
 
+  // Compares what was heard with every stop name.
+  app.post('/api/stops/voice-trip', limited(MINUTE, 60))
+
   // Each score adds a row.
   app.use('/api/games/pingball/score', limited(MINUTE, 30))
 

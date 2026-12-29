@@ -132,7 +132,7 @@ async function pagePicture(url) {
     const response = await fetch(url, { signal: AbortSignal.timeout(PAGE_TIMEOUT_MS), headers: { 'User-Agent': 'Mozilla/5.0 GO-GO-Ride' } })
     if (!response.ok) return null
     const html = await response.text()
-    const found = clean(html.match(/<meta[^>]*property="og:image"[^>]*content="([^"]+)"/i)?.[1] ?? '')
+    const found = clean(html.match(/<meta\b[^>]{0,300}?property="og:image"[^>]{0,300}?content="([^"]+)"/i)?.[1] ?? '')
     const image = /^https:\/\//i.test(found) ? smallCopy(found, html) : null
     if (pagePictures.size > 500) pagePictures.clear()
     pagePictures.set(url, image)

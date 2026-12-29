@@ -31,7 +31,7 @@ function readStops(raw) {
   if (parts.length < 2) return { error: 'Needs at least 2 stops, each with a time' }
   const stops = []
   for (const part of parts) {
-    const m = part.match(/^(.*?)[\s\-–@]*(\d{1,2})[:.](\d{2})\s*(am|pm)?$/i)
+    const m = part.length <= 200 && part.match(/^(.*?)[\s\-–@]*(\d{1,2})[:.](\d{2})\s*(am|pm)?$/i)
     if (!m || m[1].trim().length < 2) return { error: `Can't read "${part}". Write the stop name, then the time, like "Esplanade 07:35"` }
     let hour = Number(m[2])
     const minute = Number(m[3])

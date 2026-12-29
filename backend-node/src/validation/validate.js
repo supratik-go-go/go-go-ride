@@ -45,9 +45,10 @@ export const password = z.preprocess(
 )
 export const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use HH:mm (24-hour), e.g. 07:30')
 export const dateOnly = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD')
+export const EMAIL_MAX = 190 // the column's length
 export const email = z.preprocess(
   (v) => (typeof v === 'string' ? (v.trim() === '' ? null : v.trim()) : v),
-  z.string().email('Enter a valid email address').nullable(),
+  z.string().max(EMAIL_MAX, 'Enter a valid email address').email('Enter a valid email address').nullable(),
 )
 
 /** Optional + nullable shorthand. */

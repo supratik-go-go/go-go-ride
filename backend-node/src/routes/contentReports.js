@@ -128,8 +128,10 @@ router.patch('/admin/content-reports/:id', requireAdmin, async (req, res) => {
     } else if (removed || row.status === 'REMOVED') {
       await update('local_vehicles', row.localVehicleId, { status: removed ? 'INACTIVE' : 'ACTIVE', updatedAt: now })
     }
-    const same = row.reviewId ? ['review_id', row.reviewId] : ['local_vehicle_id', row.localVehicleId]
-    await run(`UPDATE content_reports SET status = ?, reviewed_by = ?, reviewed_at = ?, updated_at = ? WHERE id = ? OR (${same[0]} = ? AND status = 'NEW')`, b.status, req.user.id, at(now), at(now), row.id, same[1])
+    const settle = row.reviewId
+      ? "UPDATE content_reports SET status = ?, reviewed_by = ?, reviewed_at = ?, updated_at = ? WHERE id = ? OR (review_id = ? AND status = 'NEW')"
+      : "UPDATE content_reports SET status = ?, reviewed_by = ?, reviewed_at = ?, updated_at = ? WHERE id = ? OR (local_vehicle_id = ? AND status = 'NEW')"
+    await run(settle, b.status, req.user.id, at(now), at(now), row.id, row.reviewId ?? row.localVehicleId)
   })
   const what = row.reviewId ? 'review' : 'listing'
   await logActivity({ actorId: req.user.id, action: removed ? 'CONTENT_REMOVED' : 'CONTENT_KEPT', entityType: 'CONTENT_REPORT', entityId: row.id, message: `Reported ${what} ${removed ? 'removed' : 'kept'}` })

@@ -12,6 +12,7 @@ import { refreshRatings } from '../services/ratings.js'
 import { removeUpload, singleFile, saveUpload } from '../services/uploads.js'
 import { ENUMS } from '../validation/enums.js'
 import { pyBody, pyEnum, pyOpt, pyStr, QueryReader, z } from '../validation/pyvalidate.js'
+import { EMAIL_MAX } from '../validation/validate.js'
 
 const router = Router()
 
@@ -89,7 +90,8 @@ router.patch('/users/me', requireUser, async (req, res) => {
   // Every account keeps an email since v1.13: Forgot password sends its code there.
   if (set.includes('email')) {
     if (!updates.email) throw ApiError.badRequest('Email is required: Forgot password sends its code there')
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(updates.email)) throw ApiError.badRequest('Enter a valid email address')
+    // The length first: the pattern on a text of a million letters would stall the server for everyone.
+    if (updates.email.length > EMAIL_MAX || !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(updates.email)) throw ApiError.badRequest('Enter a valid email address')
   }
   if (updates.email) {
     const clash = await get('SELECT id FROM users WHERE email = ? AND id != ?', updates.email, user.id)
