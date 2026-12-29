@@ -1,7 +1,7 @@
 {
-  "version": "1.17",
-  "versionCode": 19,
-  "notes": "Play Chess, Ludo, Call Break, 29 and Carrom against the computer, even without internet. Daily News has photos and share market news. Clearer bus search, bus details and Add Bus pages.",
-  "sizeMB": 6.8,
-  "builtAt": "2026-12-26T18:32:09.030Z"
+  "version": "1.18",
+  "versionCode": 20,
+  "notes": "You can now report a review or a local vehicle listing, and block a person whose reviews you do not want to see. The Emergency Call List shows where its numbers come from. Take a Photo now opens the camera. The app no longer opens the Alarms & reminders setting by itself.",
+  "sizeMB": 6.9,
+  "builtAt": "2026-12-29T12:40:22.072Z"
 }

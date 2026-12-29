@@ -1,7 +1,13 @@
 // Device location + distance maths. Works in the browser and inside the
 // Android WebView (Capacitor exposes the same navigator.geolocation API).
 
-const LAST_KEY = 'gogo.lastLocation'
+// Kept only while the app is open: where someone is should not stay in the phone's storage.
+let last = null
+try {
+  localStorage.removeItem('gogo.lastLocation') // versions before v1.18 saved it
+} catch {
+  /* ignore */
+}
 
 /** Kolkata city centre - used when location is unavailable. */
 export const DEFAULT_CENTER = { lat: 22.5726, lng: 88.3639 }
@@ -30,11 +36,7 @@ export function stopPoint(stop) {
 }
 
 function remember(pos) {
-  try {
-    localStorage.setItem(LAST_KEY, JSON.stringify(pos))
-  } catch {
-    /* ignore */
-  }
+  last = pos
 }
 
 export const locationService = {
@@ -92,13 +94,7 @@ export const locationService = {
     return () => navigator.geolocation.clearWatch(id)
   },
 
-  lastKnown() {
-    try {
-      return JSON.parse(localStorage.getItem(LAST_KEY))
-    } catch {
-      return null
-    }
-  },
+  lastKnown: () => last,
 
   /** Sort items (with latitude/longitude or a `point`) by distance from `origin`. */
   sortByDistance(items, origin, getPoint = stopPoint) {

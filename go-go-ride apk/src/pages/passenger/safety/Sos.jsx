@@ -4,6 +4,7 @@ import { ChevronRight, Info, MapPinOff, MessageCircle, MessageSquareText, Phone,
 import { Avatar, Button, Card, ConfirmDialog, Input, PageHeader, Spinner, useToast } from '../../../components/ui'
 import { locationService } from '../../../services'
 import { formatPhone } from '../../../utils/format'
+import { safeLink } from '../../../utils/links'
 import '../passenger.css'
 import '../extras.css'
 
@@ -53,7 +54,8 @@ const whatsappUri = (text) => `https://wa.me/?text=${encodeURIComponent(text)}`
 
 // The Android app hands sms:, tel: and outside links to the matching phone app.
 const openExternal = (url) => {
-  window.location.href = url
+  const link = safeLink(url)
+  if (link) window.location.href = link
 }
 
 export default function Sos() {

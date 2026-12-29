@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { safeLink } from '../../utils/links'
 import { Spinner } from './LoadingSpinner'
 
 const cx = (...c) => c.filter(Boolean).join(' ')
@@ -37,9 +38,10 @@ export function Button({
       </Link>
     )
   }
-  if (href) {
+  const link = safeLink(href)
+  if (link) {
     return (
-      <a href={href} className={classes} {...rest}>
+      <a href={link} className={classes} {...rest}>
         {content}
       </a>
     )

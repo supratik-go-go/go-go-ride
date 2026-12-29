@@ -100,8 +100,11 @@ export const alarmNotifications = {
     }
   },
 
-  /** Schedule (or re-schedule) the phone reminder for one alarm. */
-  async schedule(alarm) {
+  /**
+   * Schedule (or re-schedule) the phone reminder for one alarm. With `exact`, Android opens its
+   * "Alarms & reminders" page when that isn't allowed yet: right for an alarm someone just set.
+   */
+  async schedule(alarm, { exact = true } = {}) {
     if (!alarm?.id || alarm.status !== 'ACTIVE') return
     const at = reminderTime(alarm)
     if (!at || at.getTime() <= Date.now()) return
@@ -117,6 +120,7 @@ export const alarmNotifications = {
           body,
           channelId: CHANNEL_ID,
           schedule: { at, allowWhileIdle: true },
+          isExactNotification: exact,
           extra: { alarmId: alarm.id, busId: alarm.busId, link: '/alarms' },
           smallIcon: 'ic_stat_notify',
           iconColor: '#0b2a7a',
@@ -147,7 +151,9 @@ export const alarmNotifications = {
     // The 5 AM morning quotes are scheduled apart from alarms and stay.
     const stale = pending.notifications.filter((n) => !wanted.has(n.id) && !isMorningQuote(n)).map((n) => ({ id: n.id }))
     if (stale.length) await LocalNotifications.cancel({ notifications: stale }).catch(() => {})
-    for (const alarm of alarms) await this.schedule(alarm).catch(() => {})
+    // This runs each time the app opens, so it must not send people who said no to Android's page again.
+    const exact = (await this.exactAlarmSetting()) !== 'denied'
+    for (const alarm of alarms) await this.schedule(alarm, { exact }).catch(() => {})
   },
 
   /** Remove every scheduled bus reminder (on logout). The morning quotes are for guests too, so they stay. */

@@ -17,19 +17,18 @@ echo  ===============================================
 echo.
 
 rem ------------------------------------------------------------ Java
-rem Use the Java that ships inside Android Studio (the project's Gradle 9.1 runs on it).
+rem The Java 21 that Gradle keeps on this PC, or the one inside Android Studio.
 set "STUDIO_JBR="
-rem Android Studio unpacked next to the project, e.g. D:\Go-Go-Ride\android-studio-rabbit1
-for /d %%D in ("%~dp0..\android-studio*") do (
-  if exist "%%~fD\jbr\bin\java.exe" if not defined STUDIO_JBR set "STUDIO_JBR=%%~fD\jbr"
+for /d %%D in ("%USERPROFILE%\.gradle\jdks\*-21-*") do (
+  if exist "%%~fD\bin\java.exe" if not defined STUDIO_JBR set "STUDIO_JBR=%%~fD"
 )
-for %%D in ("D:\Android\Android Studio\jbr" "%ProgramFiles%\Android\Android Studio\jbr" "%LOCALAPPDATA%\Programs\Android Studio\jbr") do (
+for %%D in ("%ProgramFiles%\Android\Android Studio\jbr" "%LOCALAPPDATA%\Programs\Android Studio\jbr") do (
   if exist "%%~D\bin\java.exe" if not defined STUDIO_JBR set "STUDIO_JBR=%%~D"
 )
 if defined STUDIO_JBR (
   set "JAVA_HOME=%STUDIO_JBR%"
 ) else (
-  echo  [ERROR] Android Studio was not found.
+  echo  [ERROR] No Java 21 and no Android Studio on this PC.
   echo          Install it from https://developer.android.com/studio
   echo          then open it once and finish the setup wizard - it downloads
   echo          the Android SDK. Run this script again afterwards.
@@ -40,10 +39,7 @@ echo  [ok]    Java: %JAVA_HOME%
 
 rem ------------------------------------------------------------ Android SDK
 set "SDK=%ANDROID_HOME%"
-if not defined SDK if exist "D:\Android\Sdk\platforms" set "SDK=D:\Android\Sdk"
 if not defined SDK set "SDK=%LOCALAPPDATA%\Android\Sdk"
-rem Keep Gradle's download cache (about 1 GB) on D: when the Android tools live there.
-if exist "D:\Android" if not defined GRADLE_USER_HOME set "GRADLE_USER_HOME=D:\Android\gradle"
 if not exist "%SDK%\platforms" (
   echo  [ERROR] Android SDK not found at %SDK%
   echo          Open Android Studio, finish the setup wizard, and accept the SDK licences.
@@ -93,21 +89,29 @@ if errorlevel 1 goto :fail
 rem ------------------------------------------------------------ packages
 if not exist "node_modules\@capacitor\android" (
   echo  [setup] Installing packages...
-  call npm install
+  call npm ci
   if errorlevel 1 goto :fail
 )
+rem The offline games run the server's own rules, which need its packages (chess.js).
+if not exist "..\backend-node\node_modules\chess.js" (
+  echo  [setup] Installing the server's packages...
+  pushd ..\backend-node
+  call npm ci
+  popd
+)
+if not exist "..\backend-node\node_modules\chess.js" goto :fail
 
 rem ------------------------------------------------------------ build
 echo.
 echo  [1/3] Building the app screens...
-call npx vite build
+call node node_modules\vite\bin\vite.js build
 if errorlevel 1 goto :fail
 
 echo  [2/3] Copying them into the Android project...
-call npx cap sync android
+call node node_modules\@capacitor\cli\bin\capacitor sync android
 if errorlevel 1 goto :fail
 
-echo  [3/3] Building the app file - the first build downloads Gradle and takes several minutes...
+echo  [3/3] Building the app file: 1 to 4 minutes...
 pushd android
 call "%~dp0android\gradlew.bat" %GRADLE_TASK%
 set "GRADLE_ERR=%errorlevel%"

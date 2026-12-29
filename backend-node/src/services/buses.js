@@ -169,12 +169,12 @@ export async function resolveStopId({ stopId, stopName }, status = 'ACTIVE') {
 
 const stopRef = (stop) => (stop ? { id: stop.id, name: stop.name ?? null } : null)
 
-const SORTERS = {
-  departure: (r) => r.departureTime ?? '99:99', // time not known: last
-  fare: (r) => r.fare ?? Infinity, // fare not known: last
-  duration: (r) => r.durationMinutes ?? Infinity,
-  rating: (r) => -r.rating.average,
-}
+const SORTERS = new Map([
+  ['departure', (r) => r.departureTime ?? '99:99'], // time not known: last
+  ['fare', (r) => r.fare ?? Infinity], // fare not known: last
+  ['duration', (r) => r.durationMinutes ?? Infinity],
+  ['rating', (r) => -r.rating.average],
+])
 
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0)
 
@@ -313,7 +313,7 @@ export async function searchBuses({
   if (!includeNotRunning) results = results.filter((r) => r.isRunning)
   if (time) results = results.filter((r) => r.departureTime !== null && r.departureTime >= time)
 
-  const key = SORTERS[sort] || SORTERS.departure
+  const key = SORTERS.get(sort) ?? SORTERS.get('departure')
   results.sort((a, b) => cmp(key(a), key(b))) // stable, like Python's sort
   // Running buses always come before the "Not Running" cards.
   results.sort((a, b) => Number(!a.isRunning) - Number(!b.isRunning))

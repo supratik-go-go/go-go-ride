@@ -1,1 +1,1 @@
-You can now report a review or a local vehicle listing, and block a person whose reviews you do not want to see. The Emergency Call List shows where its numbers come from. Take a Photo now opens the camera.
+You can now report a review or a local vehicle listing, and block a person whose reviews you do not want to see. The Emergency Call List shows where its numbers come from. Take a Photo now opens the camera. The app no longer opens the Alarms & reminders setting by itself.

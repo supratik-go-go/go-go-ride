@@ -94,6 +94,9 @@ export const morningQuotes = {
       return new Date(y, m - 1, d, HOUR, 0, 0, 0).getTime() > now
     })
     if (upcoming.length) {
+      // On the minute only where Android already allows it. Asking would open a settings page every day.
+      const setting = await LocalNotifications.checkExactNotificationSetting().catch(() => null)
+      const exact = setting?.exact_alarm === 'granted'
       await LocalNotifications.schedule({
         notifications: upcoming.map((q) => {
           const [y, m, d] = q.date.split('-').map(Number)
@@ -105,6 +108,7 @@ export const morningQuotes = {
             largeBody: body,
             channelId: CHANNEL_ID,
             schedule: { at: new Date(y, m - 1, d, HOUR, 0, 0, 0), allowWhileIdle: true },
+            isExactNotification: exact,
             extra: { kind: MORNING_KIND, date: q.date, link: `/home?quote=${q.date}` },
             smallIcon: 'ic_stat_notify',
             iconColor: '#0b2a7a',
