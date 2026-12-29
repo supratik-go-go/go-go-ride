@@ -1,21 +1,16 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## Supported versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Only the newest version of the GO-GO Ride app, and the server at https://go-goride.com, get security fixes.
+Please update the app first.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Reporting a vulnerability
 
-## Reporting a Vulnerability
+Please don't open a public issue: it would show the problem to everyone before it is fixed.
 
-Use this section to tell people how to report a vulnerability.
+Write to us through https://go-goride.com/contact, or in the app under **Help & Support**, and say it is about
+security. Tell us which screen or address it is, what you did, and what happened. Please don't look at, change or
+keep other people's data while testing.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+The rules the code follows are in [docs/SECURITY.md](docs/SECURITY.md).
