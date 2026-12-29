@@ -9,6 +9,34 @@ const appVersion = gradle.match(/versionName\s+"([^"]+)"/)[1]
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url))
 
+/**
+ * What the built app may load (Content-Security-Policy): its own files, our server, map pictures and
+ * news photos, and TradingView's price box. A script from anywhere else never runs. A build for a
+ * Wi-Fi test server (http) may talk to any address, so the server can be changed in Settings.
+ */
+function pageRules(apiUrl = '') {
+  const live = apiUrl.startsWith('https://')
+  const rules = [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline'",
+    `img-src 'self' data: blob: https:${live ? '' : ' http:'}`,
+    "font-src 'self' data:",
+    `connect-src 'self' ${live ? new URL(apiUrl).origin : 'http: https:'}`,
+    'frame-src https://www.tradingview-widget.com',
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ]
+  return {
+    name: 'gogo-page-rules',
+    apply: 'build',
+    transformIndexHtml: () => [
+      { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: rules.join('; ') }, injectTo: 'head-prepend' },
+    ],
+  }
+}
+
 // In development the browser talks to Vite only; /api and /uploads are
 // proxied to the FastAPI backend, so there is no CORS setup and the same
 // relative URLs work everywhere. Production / mobile builds set VITE_API_URL.
@@ -17,7 +45,7 @@ export default defineConfig(({ mode }) => {
   const backend = env.BACKEND_ORIGIN || 'http://localhost:8000'
 
   return {
-    plugins: [react()],
+    plugins: [react(), pageRules(env.VITE_API_URL)],
     define: { __APP_VERSION__: JSON.stringify(appVersion) },
     // Offline games use the server's own rules (src/games/offlineRules.js), so building the app needs
     // backend-node beside it with its packages installed (chess.js).

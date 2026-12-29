@@ -1,0 +1,590 @@
+{
+ "report: a review": {
+  "status": 201,
+  "body": {
+   "data": null,
+   "message": "Thank you. Our team will check this review.",
+   "success": true
+  }
+ },
+ "report: the same review again": {
+  "status": 200,
+  "body": {
+   "data": null,
+   "message": "Thank you. Our team will check this review.",
+   "success": true
+  }
+ },
+ "report: signed out": {
+  "status": 401,
+  "body": {
+   "code": "UNAUTHORIZED",
+   "message": "Authentication required",
+   "success": false
+  }
+ },
+ "report: your own review": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "message": "This is your own review",
+   "success": false
+  }
+ },
+ "report: a review that is not there": {
+  "status": 404,
+  "body": {
+   "code": "NOT_FOUND",
+   "message": "This review is no longer there",
+   "success": false
+  }
+ },
+ "report: without a reason": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "reason",
+     "message": "Field required"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "report: an unknown reason": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "reason",
+     "message": "Input should be 'SPAM', 'OFFENSIVE', 'PRIVATE', 'UNSAFE' or 'OTHER'"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "report: a listing": {
+  "status": 201,
+  "body": {
+   "data": null,
+   "message": "Thank you. Our team will check this listing.",
+   "success": true
+  }
+ },
+ "report: your own listing": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "message": "This is your own listing",
+   "success": false
+  }
+ },
+ "reports: list as passenger": {
+  "status": 403,
+  "body": {
+   "code": "FORBIDDEN"
+  }
+ },
+ "reports: waiting": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "details": "Not a nice thing to say",
+     "kind": "REVIEW",
+     "reason": "OFFENSIVE",
+     "reportedBy": {
+      "name": "Suvajit Dey",
+      "phone": "90********"
+     },
+     "reportedText": "On time and clean",
+     "review": {
+      "about": "S12 Howrah Express",
+      "comment": "On time and clean",
+      "hidden": false,
+      "rating": 5,
+      "user": {
+       "name": "Ritaban Guchait",
+       "phone": "91********"
+      }
+     },
+     "reviewedAt": null,
+     "status": "NEW",
+     "vehicle": null
+    },
+    {
+     "details": null,
+     "kind": "VEHICLE",
+     "reason": "OTHER",
+     "reportedBy": {
+      "name": "Ritaban Guchait",
+      "phone": "91********"
+     },
+     "reportedText": "Amit Mondal · Toyota Etios · Belur Area",
+     "review": null,
+     "reviewedAt": null,
+     "status": "NEW",
+     "vehicle": {
+      "area": "Belur Area",
+      "driverName": "Amit Mondal",
+      "status": "ACTIVE",
+      "vehicleNumber": "WB 22 EF 5566"
+     }
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 2,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "reports: admins are told": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "isRead": false,
+     "link": "/admin/content-reports",
+     "message": "Please check it in Reported Posts.",
+     "readAt": null,
+     "title": "A listing was reported",
+     "type": "SYSTEM",
+     "userId": "cmua7ig2h00022qtjqg7pglpb"
+    },
+    {
+     "isRead": false,
+     "link": "/admin/content-reports",
+     "message": "Please check it in Reported Posts.",
+     "readAt": null,
+     "title": "A review was reported",
+     "type": "SYSTEM",
+     "userId": "cmua7ig2h00022qtjqg7pglpb"
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 2,
+    "page": 1,
+    "total": 3,
+    "totalPages": 2,
+    "unread": 3
+   },
+   "success": true
+  }
+ },
+ "report: hide the review": {
+  "status": 200,
+  "body": {
+   "data": {
+    "details": "Not a nice thing to say",
+    "kind": "REVIEW",
+    "reason": "OFFENSIVE",
+    "reportedBy": {
+     "name": "Suvajit Dey",
+     "phone": "90********"
+    },
+    "reportedText": "On time and clean",
+    "review": {
+     "about": "S12 Howrah Express",
+     "comment": "On time and clean",
+     "hidden": true,
+     "rating": 5,
+     "user": {
+      "name": "Ritaban Guchait",
+      "phone": "91********"
+     }
+    },
+    "reviewedAt": "2026-09-22T04:30:00.000Z",
+    "status": "REMOVED",
+    "vehicle": null
+   },
+   "message": "The review no longer shows in the app",
+   "success": true
+  }
+ },
+ "reviews: the hidden one is gone": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "comment": null,
+     "rating": 3,
+     "user": {
+      "avatarUrl": null,
+      "email": null,
+      "name": "Operations Admin",
+      "phone": null
+     }
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 1,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "report: a hidden review": {
+  "status": 404,
+  "body": {
+   "code": "NOT_FOUND",
+   "message": "This review is no longer there",
+   "success": false
+  }
+ },
+ "report: put the review back": {
+  "status": 200,
+  "body": {
+   "data": {
+    "details": "Not a nice thing to say",
+    "kind": "REVIEW",
+    "reason": "OFFENSIVE",
+    "reportedBy": {
+     "name": "Suvajit Dey",
+     "phone": "90********"
+    },
+    "reportedText": "On time and clean",
+    "review": {
+     "about": "S12 Howrah Express",
+     "comment": "On time and clean",
+     "hidden": false,
+     "rating": 5,
+     "user": {
+      "name": "Ritaban Guchait",
+      "phone": "91********"
+     }
+    },
+    "reviewedAt": "2026-09-22T04:30:00.000Z",
+    "status": "KEPT",
+    "vehicle": null
+   },
+   "message": "The review stays in the app",
+   "success": true
+  }
+ },
+ "reviews: it is back": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "comment": "On time and clean",
+     "rating": 5,
+     "user": {
+      "avatarUrl": null,
+      "email": null,
+      "name": "Ritaban Guchait",
+      "phone": null
+     }
+    },
+    {
+     "comment": null,
+     "rating": 3,
+     "user": {
+      "avatarUrl": null,
+      "email": null,
+      "name": "Operations Admin",
+      "phone": null
+     }
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 2,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "report: switch the listing off": {
+  "status": 200,
+  "body": {
+   "data": {
+    "details": null,
+    "kind": "VEHICLE",
+    "reason": "OTHER",
+    "reportedBy": {
+     "name": "Ritaban Guchait",
+     "phone": "91********"
+    },
+    "reportedText": "Amit Mondal · Toyota Etios · Belur Area",
+    "review": null,
+    "reviewedAt": "2026-09-22T04:30:00.000Z",
+    "status": "REMOVED",
+    "vehicle": {
+     "area": "Belur Area",
+     "driverName": "Amit Mondal",
+     "status": "INACTIVE",
+     "vehicleNumber": "WB 22 EF 5566"
+    }
+   },
+   "message": "The listing no longer shows in the app",
+   "success": true
+  }
+ },
+ "local cars: the listing is gone": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "area": "Howrah Station",
+     "availabilityLabel": "06:00 AM - 10:00 PM",
+     "availableFrom": "06:00",
+     "availableTo": "22:00",
+     "carModel": "Maruti Dzire",
+     "carNumber": "WB 22 AB 1122",
+     "districts": [],
+     "driverName": "Suman Dey",
+     "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+     "phone": "91********",
+     "photoUrl": null,
+     "photos": [],
+     "pinCodes": [],
+     "places": [],
+     "ratingAvg": 4.8,
+     "ratingCount": 120,
+     "status": "ACTIVE",
+     "updatedAt": "2026-09-22T04:30:00.000Z",
+     "vehicleType": "TOTO_AUTO",
+     "verified": true
+    },
+    {
+     "area": "Shibpur Area",
+     "availabilityLabel": "05:30 AM - 11:00 PM",
+     "availableFrom": "05:30",
+     "availableTo": "23:00",
+     "carModel": "Hyundai Aura",
+     "carNumber": "WB 22 CD 3344",
+     "districts": [],
+     "driverName": "Raju Shaw",
+     "ownerId": "cmua7ig2h000djv5ejr1983md",
+     "phone": "98********",
+     "photoUrl": null,
+     "photos": [],
+     "pinCodes": [],
+     "places": [],
+     "ratingAvg": 4.6,
+     "ratingCount": 86,
+     "status": "ACTIVE",
+     "updatedAt": "2026-09-20T19:26:01.647Z",
+     "vehicleType": "CAR",
+     "verified": true
+    },
+    {
+     "area": "Salt Lake",
+     "availabilityLabel": "07:00 AM - 09:00 PM",
+     "availableFrom": "07:00",
+     "availableTo": "21:00",
+     "carModel": "Tata Tigor",
+     "carNumber": "WB 24 GH 7788",
+     "districts": [],
+     "driverName": "Kaushik Roy",
+     "ownerId": null,
+     "phone": "91********",
+     "photoUrl": null,
+     "photos": [],
+     "pinCodes": [],
+     "places": [],
+     "ratingAvg": 4.3,
+     "ratingCount": 29,
+     "status": "ACTIVE",
+     "updatedAt": "2026-09-20T19:26:01.648Z",
+     "vehicleType": "CAR",
+     "verified": false
+    },
+    {
+     "area": "Esplanade",
+     "availabilityLabel": "06:00 AM - 10:00 PM",
+     "availableFrom": "06:00",
+     "availableTo": "22:00",
+     "carModel": "Force Traveller",
+     "carNumber": null,
+     "districts": [],
+     "driverName": "Test Tours",
+     "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+     "phone": "90********",
+     "photoUrl": null,
+     "photos": [],
+     "pinCodes": [],
+     "places": [],
+     "ratingAvg": 0,
+     "ratingCount": 0,
+     "status": "ACTIVE",
+     "updatedAt": "2026-09-22T04:30:00.000Z",
+     "vehicleType": "TOURIST_BUS",
+     "verified": false
+    },
+    {
+     "area": "Esplanade",
+     "availabilityLabel": "06:00 AM - 10:00 PM",
+     "availableFrom": "06:00",
+     "availableTo": "22:00",
+     "carModel": "Force Traveller",
+     "carNumber": null,
+     "districts": [],
+     "driverName": "Test Tours",
+     "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+     "phone": "90********",
+     "photoUrl": null,
+     "photos": [],
+     "pinCodes": [],
+     "places": [],
+     "ratingAvg": 0,
+     "ratingCount": 0,
+     "status": "ACTIVE",
+     "updatedAt": "2026-09-22T04:30:00.000Z",
+     "vehicleType": "CAR",
+     "verified": false
+    },
+    {
+     "area": "Esplanade",
+     "availabilityLabel": "06:00 AM - 10:00 PM",
+     "availableFrom": "06:00",
+     "availableTo": "22:00",
+     "carModel": null,
+     "carNumber": null,
+     "districts": [
+      "Kolkata",
+      "Howrah"
+     ],
+     "driverName": "Test Tours",
+     "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+     "phone": "90********",
+     "photoUrl": null,
+     "photos": [],
+     "pinCodes": [],
+     "places": [],
+     "ratingAvg": 0,
+     "ratingCount": 0,
+     "status": "ACTIVE",
+     "updatedAt": "2026-09-22T04:30:00.000Z",
+     "vehicleType": "TOURIST_BUS",
+     "verified": false
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 50,
+    "page": 1,
+    "total": 6,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "report: switch the listing on again": {
+  "status": 200,
+  "body": {
+   "data": {
+    "details": null,
+    "kind": "VEHICLE",
+    "reason": "OTHER",
+    "reportedBy": {
+     "name": "Ritaban Guchait",
+     "phone": "91********"
+    },
+    "reportedText": "Amit Mondal · Toyota Etios · Belur Area",
+    "review": null,
+    "reviewedAt": "2026-09-22T04:30:00.000Z",
+    "status": "KEPT",
+    "vehicle": {
+     "area": "Belur Area",
+     "driverName": "Amit Mondal",
+     "status": "ACTIVE",
+     "vehicleNumber": "WB 22 EF 5566"
+    }
+   },
+   "message": "The listing stays in the app",
+   "success": true
+  }
+ },
+ "report: unknown report": {
+  "status": 404,
+  "body": {
+   "code": "NOT_FOUND",
+   "message": "Report not found",
+   "success": false
+  }
+ },
+ "reports: kept": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "details": "Not a nice thing to say",
+     "kind": "REVIEW",
+     "reason": "OFFENSIVE",
+     "reportedBy": {
+      "name": "Suvajit Dey",
+      "phone": "90********"
+     },
+     "reportedText": "On time and clean",
+     "review": {
+      "about": "S12 Howrah Express",
+      "comment": "On time and clean",
+      "hidden": false,
+      "rating": 5,
+      "user": {
+       "name": "Ritaban Guchait",
+       "phone": "91********"
+      }
+     },
+     "status": "KEPT",
+     "vehicle": null
+    },
+    {
+     "details": null,
+     "kind": "VEHICLE",
+     "reason": "OTHER",
+     "reportedBy": {
+      "name": "Ritaban Guchait",
+      "phone": "91********"
+     },
+     "reportedText": "Amit Mondal · Toyota Etios · Belur Area",
+     "review": null,
+     "status": "KEPT",
+     "vehicle": {
+      "area": "Belur Area",
+      "driverName": "Amit Mondal",
+      "status": "ACTIVE",
+      "vehicleNumber": "WB 22 EF 5566"
+     }
+    }
+   ],
+   "message": "Success",
+   "meta": {
+    "limit": 20,
+    "page": 1,
+    "total": 2,
+    "totalPages": 1
+   },
+   "success": true
+  }
+ },
+ "reports: unknown status": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "status",
+     "message": "Input should be 'NEW', 'REMOVED' or 'KEPT'"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ }
+}

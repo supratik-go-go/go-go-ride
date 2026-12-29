@@ -625,3 +625,5 @@ a.pub-contact-row:hover { background: var(--surface-2); color: var(--text); }
 @media (max-width: 420px) {
   .pub-404-actions > .btn { flex: 1; }
 }
+
+.pub-splash-terms { margin: 0; text-align: center; font-size: 11px; color: var(--muted); }

@@ -271,3 +271,26 @@ SET @make_time_optional = IF(@time_required, "ALTER TABLE bus_timetable MODIFY a
 PREPARE make_time_optional FROM @make_time_optional;
 EXECUTE make_time_optional;
 DEALLOCATE PREPARE make_time_optional;
+
+-- v1.18: reports of a review or a local vehicle listing (needed for Google Play). An admin hides the
+-- review / switches the listing off, or keeps it, at /admin/content-reports.
+CREATE TABLE IF NOT EXISTS content_reports (
+  id               VARCHAR(32)  NOT NULL PRIMARY KEY,
+  kind             ENUM('REVIEW','VEHICLE') NOT NULL,
+  review_id        VARCHAR(32)  NULL,
+  local_vehicle_id VARCHAR(32)  NULL,
+  reason           ENUM('SPAM','OFFENSIVE','PRIVATE','UNSAFE','OTHER') NOT NULL,
+  details          VARCHAR(500) NULL COMMENT 'What the person who reported it wrote',
+  reported_text    TEXT         NULL COMMENT 'The text when it was reported; the writer can change it later',
+  status           ENUM('NEW','REMOVED','KEPT') NOT NULL DEFAULT 'NEW',
+  reported_by      VARCHAR(32)  NULL,
+  reviewed_by      VARCHAR(32)  NULL,
+  reviewed_at      DATETIME(3)  NULL,
+  created_at       DATETIME(3)  NOT NULL,
+  updated_at       DATETIME(3)  NOT NULL,
+  KEY ix_content_reports_status (status, created_at),
+  CONSTRAINT fk_content_reports_review FOREIGN KEY (review_id) REFERENCES reviews (id) ON DELETE CASCADE,
+  CONSTRAINT fk_content_reports_vehicle FOREIGN KEY (local_vehicle_id) REFERENCES local_vehicles (id) ON DELETE CASCADE,
+  CONSTRAINT fk_content_reports_sender FOREIGN KEY (reported_by) REFERENCES users (id) ON DELETE SET NULL,
+  CONSTRAINT fk_content_reports_reviewer FOREIGN KEY (reviewed_by) REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Reviews and listings people reported';

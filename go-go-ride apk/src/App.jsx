@@ -5,6 +5,7 @@ import { GuestOnly, RequireAuth, RequireRole } from './layouts/guards'
 import { LoadingSpinner } from './components/ui/LoadingSpinner'
 import { NativeBridge } from './native/NativeBridge'
 import { UpdatePrompt } from './native/UpdatePrompt'
+import { PLAY_BUILD } from './native/platform'
 
 // Every page is code-split so the first load (and the Android app start) stays small.
 const p = (loader) => lazy(loader)
@@ -15,43 +16,48 @@ const About = p(() => import('./pages/public/About'))
 const Contact = p(() => import('./pages/public/Contact'))
 const NotFound = p(() => import('./pages/public/NotFound'))
 
-// auth
+// signing in
 const Login = p(() => import('./pages/auth/Login'))
 const ForgotPassword = p(() => import('./pages/auth/ForgotPassword'))
-const DailyNews = p(() => import('./pages/passenger/DailyNews'))
-const Game = p(() => import('./pages/passenger/Game'))
-const OnlineRoom = p(() => import('./pages/passenger/OnlineRoom'))
-const OfflineGame = p(() => import('./pages/passenger/OfflineGame'))
-const Emergency = p(() => import('./pages/passenger/Emergency'))
-const Sos = p(() => import('./pages/passenger/Sos'))
-const LiveLocation = p(() => import('./pages/passenger/LiveLocation'))
-const MyBus = p(() => import('./pages/passenger/MyBus'))
-const HowToUse = p(() => import('./pages/passenger/HowToUse'))
-const PingBallGame = p(() => import('./pages/passenger/PingBallGame'))
-const AddRouteInfo = p(() => import('./pages/passenger/AddRouteInfo'))
-const AddBusInfo = p(() => import('./pages/passenger/AddBusInfo'))
-const AddBusTicket = p(() => import('./pages/passenger/AddBusTicket'))
-const TicketPhotos = p(() => import('./pages/admin/TicketPhotos'))
-const RouteRequests = p(() => import('./pages/admin/RouteRequests'))
-const PoliceNumbers = p(() => import('./pages/admin/PoliceNumbers'))
-const MorningQuotes = p(() => import('./pages/admin/MorningQuotes'))
 const Register = p(() => import('./pages/auth/Register'))
 const AdminLogin = p(() => import('./pages/auth/AdminLogin'))
 
 // passenger app
+const HowToUse = p(() => import('./pages/passenger/HowToUse'))
 const Home = p(() => import('./pages/passenger/Home'))
-const SearchResults = p(() => import('./pages/passenger/SearchResults'))
-const BusDetails = p(() => import('./pages/passenger/BusDetails'))
-const SetAlarm = p(() => import('./pages/passenger/SetAlarm'))
-const LiveTracking = p(() => import('./pages/passenger/LiveTracking'))
-const NearbyStops = p(() => import('./pages/passenger/NearbyStops'))
-const StopDetails = p(() => import('./pages/passenger/StopDetails'))
-const RoutesList = p(() => import('./pages/passenger/RoutesList'))
-const RouteDetails = p(() => import('./pages/passenger/RouteDetails'))
-const RunningCar = p(() => import('./pages/passenger/RunningCar'))
-const LocalCars = p(() => import('./pages/passenger/LocalCars'))
-const LocalCarDetails = p(() => import('./pages/passenger/LocalCarDetails'))
-const ServerSettings = p(() => import('./native/AppSettings'))
+
+// passenger: buses, stops, routes
+const MyBus = p(() => import('./pages/passenger/buses/MyBus'))
+const AddRouteInfo = p(() => import('./pages/passenger/buses/AddRouteInfo'))
+const AddBusInfo = p(() => import('./pages/passenger/buses/AddBusInfo'))
+const AddBusTicket = p(() => import('./pages/passenger/buses/AddBusTicket'))
+const SearchResults = p(() => import('./pages/passenger/buses/SearchResults'))
+const BusDetails = p(() => import('./pages/passenger/buses/BusDetails'))
+const SetAlarm = p(() => import('./pages/passenger/buses/SetAlarm'))
+const LiveTracking = p(() => import('./pages/passenger/buses/LiveTracking'))
+const NearbyStops = p(() => import('./pages/passenger/buses/NearbyStops'))
+const StopDetails = p(() => import('./pages/passenger/buses/StopDetails'))
+const RoutesList = p(() => import('./pages/passenger/buses/RoutesList'))
+const RouteDetails = p(() => import('./pages/passenger/buses/RouteDetails'))
+
+// passenger: local vehicles
+const RunningCar = p(() => import('./pages/passenger/vehicles/RunningCar'))
+const LocalCars = p(() => import('./pages/passenger/vehicles/LocalCars'))
+const LocalCarDetails = p(() => import('./pages/passenger/vehicles/LocalCarDetails'))
+
+// passenger: games
+const Game = p(() => import('./pages/passenger/games/Game'))
+const OnlineRoom = p(() => import('./pages/passenger/games/OnlineRoom'))
+const OfflineGame = p(() => import('./pages/passenger/games/OfflineGame'))
+const PingBallGame = p(() => import('./pages/passenger/games/PingBallGame'))
+
+// passenger: safety
+const Emergency = p(() => import('./pages/passenger/safety/Emergency'))
+const Sos = p(() => import('./pages/passenger/safety/Sos'))
+const LiveLocation = p(() => import('./pages/passenger/safety/LiveLocation'))
+
+// passenger: news
+const DailyNews = p(() => import('./pages/passenger/news/DailyNews'))
 
 // signed-in account area
 const Profile = p(() => import('./pages/account/Profile'))
@@ -71,6 +77,11 @@ const BusForm = p(() => import('./pages/owner/BusForm'))
 const MyCars = p(() => import('./pages/owner/MyCars'))
 
 // admin
+const TicketPhotos = p(() => import('./pages/admin/TicketPhotos'))
+const RouteRequests = p(() => import('./pages/admin/RouteRequests'))
+const PoliceNumbers = p(() => import('./pages/admin/PoliceNumbers'))
+const ContentReports = p(() => import('./pages/admin/ContentReports'))
+const MorningQuotes = p(() => import('./pages/admin/MorningQuotes'))
 const Dashboard = p(() => import('./pages/admin/Dashboard'))
 const AdminBuses = p(() => import('./pages/admin/Buses'))
 const AdminBusImport = p(() => import('./pages/admin/BusImport'))
@@ -88,6 +99,9 @@ const AdminSupport = p(() => import('./pages/admin/SupportAdmin'))
 const AdminSettings = p(() => import('./pages/admin/SettingsAdmin'))
 const AdminProfile = p(() => import('./pages/admin/AdminProfile'))
 
+// phone settings
+const ServerSettings = p(() => import('./native/AppSettings'))
+
 const ADMIN_ROLES = ['ADMIN', 'SUPER_ADMIN']
 
 export default function App() {
@@ -95,7 +109,7 @@ export default function App() {
     <>
       <ScrollToTop />
       <NativeBridge />
-      <UpdatePrompt />
+      {!PLAY_BUILD && <UpdatePrompt />}
       <Suspense fallback={<LoadingSpinner fullPage label="" />}>
         <Routes>
           {/* public website */}
@@ -173,6 +187,7 @@ export default function App() {
               <Route path="bus-requests" element={<BusRequests />} />
               <Route path="route-requests" element={<RouteRequests />} />
               <Route path="police-numbers" element={<PoliceNumbers />} />
+              <Route path="content-reports" element={<ContentReports />} />
               <Route path="morning-quotes" element={<MorningQuotes />} />
               <Route path="ticket-photos" element={<TicketPhotos />} />
               <Route path="routes" element={<AdminRoutes />} />

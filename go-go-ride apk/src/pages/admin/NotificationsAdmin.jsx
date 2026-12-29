@@ -30,7 +30,7 @@ import { adminService, notificationService } from '../../services'
 import { exportCsv } from '../../utils/csv'
 import { formatDateTime, formatNumber, formatPhone, label, timeAgo, todayISO } from '../../utils/format'
 import './admin.css'
-import './admin-ops.css'
+import '../../components/admin-ops/admin-ops.css'
 
 const TAB_KEYS = ['activity', 'broadcast', 'mine']
 

@@ -11,7 +11,7 @@ import { adminService, rideService, routeService } from '../../services'
 import { exportCsv } from '../../utils/csv'
 import { formatCurrency, formatDateTime, formatNumber, formatPhone, label, LABELS, todayISO } from '../../utils/format'
 import './admin.css'
-import './admin-ops.css'
+import '../../components/admin-ops/admin-ops.css'
 
 const STATUSES = ['SCHEDULED', 'RUNNING', 'COMPLETED', 'CANCELLED']
 const VEHICLE_ICON = { CAR: Car, AUTO: CarTaxiFront, BIKE: Bike }

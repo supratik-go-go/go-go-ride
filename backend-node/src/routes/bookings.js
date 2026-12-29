@@ -1,10 +1,10 @@
 // Bus, ride and local car bookings (port of app/api/bookings.py).
 import { Router } from 'express'
-import { isAdmin, requireAdmin, requireUser } from '../auth.js'
+import { isAdmin, requireAdmin, requireUser } from '../middleware/auth.js'
 import { all, byId, day, get, insert, scalar, tx, update } from '../db.js'
-import { ApiError } from '../errors.js'
-import { ok, okPage } from '../http.js'
-import { newId, randomRef } from '../ids.js'
+import { ApiError } from '../utils/errors.js'
+import { ok, okPage } from '../utils/http.js'
+import { newId, randomRef } from '../utils/ids.js'
 import {
   DATE_ONLY,
   Query,
@@ -17,12 +17,12 @@ import {
   saveChanges,
   startOfDayStrict,
   str,
-} from '../pyfields.js'
+} from '../validation/pyfields.js'
 import { bookingOut } from '../serialize.js'
-import { notify } from '../services/common.js'
+import { notify } from '../services/notifications.js'
 import { publicBus, publicRide } from '../services/privacy.js'
-import { todayMs } from '../time.js'
-import { ENUMS } from '../validate.js'
+import { todayMs } from '../utils/time.js'
+import { ENUMS } from '../validation/enums.js'
 
 const router = Router()
 
@@ -165,7 +165,8 @@ router.post('/bookings', requireUser, async (req, res) => {
       seats: b.seats,
       amount,
       paymentMethod: b.paymentMode,
-      paymentStatus: b.paymentMode === 'CASH' ? 'PENDING' : 'PAID',
+      // The app takes no payments, so nothing is paid until an admin says so.
+      paymentStatus: 'PENDING',
       status: 'CONFIRMED',
       cancelReason: null,
       createdAt: now,

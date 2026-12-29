@@ -3,8 +3,8 @@ import { ArrowRight, Mail } from 'lucide-react'
 import { Button, Input } from '../../components/ui'
 import { useAuth } from '../../context/AuthContext'
 import { profileService } from '../../services'
-import { isValidEmail } from './formUtils'
-import './phone-check.css'
+import { isValidEmail } from '../../components/auth/formUtils'
+import '../../components/auth/phone-check.css'
 
 /**
  * Every account needs an email since v1.13: Forgot password sends its code there (no SMS).

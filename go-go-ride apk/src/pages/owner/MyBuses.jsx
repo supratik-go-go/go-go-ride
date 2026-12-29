@@ -34,7 +34,7 @@ import { VerificationSteps } from '../../components/owner/OwnerParts'
 import { DocumentsModal, ExceptionsModal } from '../../components/owner/BusModals'
 import { formatServiceDays } from '../../components/owner/ownerUtils'
 import { busBadge, formatDate } from '../../utils/format'
-import './owner.css'
+import '../../components/owner/owner.css'
 
 const cx = (...c) => c.filter(Boolean).join(' ')
 

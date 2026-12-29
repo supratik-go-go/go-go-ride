@@ -1,7 +1,7 @@
 // Online games and the points leaderboard.
 import { Router } from 'express'
-import { optionalUser, requireUser } from '../auth.js'
-import { ok } from '../http.js'
+import { optionalUser, requireUser } from '../middleware/auth.js'
+import { ok } from '../utils/http.js'
 import * as games from '../services/games.js'
 import * as pingball from '../services/pingball.js'
 

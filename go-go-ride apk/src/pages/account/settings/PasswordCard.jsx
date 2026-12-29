@@ -4,8 +4,8 @@ import { Button, Card, Input, Spinner, useToast } from '../../../components/ui'
 import { useAuth } from '../../../context/AuthContext'
 import { authService } from '../../../services'
 import { formatPhone } from '../../../utils/format'
-import { PhoneCheck } from '../../auth/PhoneCheck'
-import { serverFieldErrors } from '../../auth/formUtils'
+import { PhoneCheck } from '../../../components/auth/PhoneCheck'
+import { serverFieldErrors } from '../../../components/auth/formUtils'
 
 export function PasswordCard() {
   const { user, logout } = useAuth()

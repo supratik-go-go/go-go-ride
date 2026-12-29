@@ -6,8 +6,8 @@ import { useAuth } from '../../context/AuthContext'
 import { useAsync } from '../../hooks/useAsync'
 import { bookingService } from '../../services'
 import { busBadge, formatCurrency, formatDate, label, relativeDayLabel } from '../../utils/format'
-import { AccountPage, LoadMore } from './accountShared'
-import { BOOKING_ICON, BOOKING_TONE, bookingSubtitle, bookingTitle, isPayDriver } from './accountUtils'
+import { AccountPage, LoadMore } from '../../components/account/accountShared'
+import { BOOKING_ICON, BOOKING_TONE, bookingSubtitle, bookingTitle, isPayDriver } from '../../components/account/accountUtils'
 
 const PAGE_SIZE = 10
 

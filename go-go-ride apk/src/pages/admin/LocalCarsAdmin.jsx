@@ -13,7 +13,7 @@ import { localCarService } from '../../services'
 import { exportCsv } from '../../utils/csv'
 import { LABELS, formatDate, formatPhone, label, timeAgo, todayISO } from '../../utils/format'
 import './admin.css'
-import './admin-ops.css'
+import '../../components/admin-ops/admin-ops.css'
 
 const TABS = [
   { value: '', label: 'All Vehicles' },

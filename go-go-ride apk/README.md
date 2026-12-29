@@ -1,77 +1,33 @@
-# GO-GO Ride — Android App
+# GO-GO Ride: the Android app
 
-The GO-GO Ride passenger app for Android, built with [Capacitor](https://capacitorjs.com/).
-A React app packaged as a native app with Capacitor, plus phone-only features:
+A React app packaged as a phone app with [Capacitor](https://capacitorjs.com/). App id: `com.gogoride.app` (permanent).
+How the code is organised: [`../README.md`](../README.md) and [`CONVENTIONS.md`](CONVENTIONS.md). iPhone: [`IOS.md`](IOS.md).
 
-| Feature | Where |
+| Phone-only feature | Where |
 | --- | --- |
-| App icon, name, splash screen from the GO-GO Ride logo | `android/app/src/main/res/` |
-| Bus alarms ring on the phone even when the app is closed (local notifications) | `src/native/alarmNotifications.js`, hooked into `src/services/alarmService.js` |
-| Android back button walks back through screens, exits from Home | `src/native/NativeBridge.jsx` |
-| Navy status bar, signed-in users skip the welcome screen | `src/native/NativeBridge.jsx` |
-| Server address set at build time and changeable in the app (Profile → Settings → Server, or "Server settings" on the login screen) | `src/api/client.js`, `src/native/AppSettings.jsx` |
-| Location for "Bus stops near you" and tracking | `AndroidManifest.xml` permissions |
+| App icon, name, splash screen | `android/app/src/main/res/` |
+| Bus alarms ring even when the app is closed; the 5 AM quote | `src/native/alarmNotifications.js`, `src/native/morningQuotes.js` |
+| Back button, status bar, start screen | `src/native/NativeBridge.jsx` |
+| Voice typing, Sign in with Google, the phone's location settings | `GoGoDevicePlugin.java`, `src/native/device.js` |
+| Update popup (not in the Google Play build) | `src/native/UpdatePrompt.jsx` |
+| Server address: fixed for the live app, changeable in Wi-Fi test builds | `src/api/client.js`, `src/native/AppSettings.jsx` |
 
-App id: `com.gogoride.app` (this is permanent once published on the Play Store — change it in
-`capacitor.config.json` and `android/app/build.gradle` *before* the first upload if you want a different one).
+## See it on this PC
 
-## 0. See it on your PC right now (no Android tools needed)
+Double-click **`start-gogo-ride.bat`** in the main folder (or `preview-app.bat` here). It opens the app in a phone-sized
+window. Phone-only features need the real app.
 
-Double-click **`preview-app.bat`**. It starts the API (if needed) and the app screens on port 5174 and opens them in a
-phone-sized Chrome/Edge window. Phone-only features (alarm notifications, back button, splash screen) need the real APK.
+## Build it
 
-## 1. One-time setup
+Needs Android Studio (opened once, so it downloads the Android SDK) and Node.js 24.
 
-1. Install **Android Studio**: <https://developer.android.com/studio>. Open it once and finish the setup wizard
-   (it downloads the Android SDK; you accept Google's SDK licence there).
-2. Node.js 20+ (already used by the website).
+| For | How |
+| --- | --- |
+| A new version for everyone | `release-app.bat` in the main folder |
+| Google Play | `build-play.bat` in the main folder, then [`play-store/1-STEPS.md`](../play-store/1-STEPS.md) |
+| The live app, by hand | `build-apk.bat https://go-goride.com/api` |
+| Testing against this PC on the same Wi-Fi | `build-apk.bat http://192.168.1.9:8000/api` with this PC's address, which `start-gogo-ride.bat phone` prints |
 
-## 2. Build the APK
-
-```bat
-build-apk.bat
-```
-
-This builds the screens, copies them into the Android project and produces **`GO-GO-Ride.apk`** in this folder.
-The first build downloads Gradle and takes several minutes; later builds are quick.
-
-The server address the app uses comes from `.env.production` (`VITE_API_URL`). Pass a different one as an argument:
-
-```bat
-build-apk.bat http://192.168.1.9:8000/api
-build-apk.bat https://api.yourdomain.com/api
-```
-
-## 3. Try it on your phone (same Wi-Fi as this PC)
-
-1. In `D:\Go-Go-Ride`, start the server in phone mode: `start-gogo-ride.bat phone`
-   (if Windows Firewall asks, allow Node.js on **Private** networks). It prints the address to use.
-2. Copy `GO-GO-Ride.apk` to the phone and open it; allow "Install unknown apps" when Android asks.
-3. If the app says it can't reach the server, open **Server settings** on the login screen and enter
-   the address printed by the launcher, e.g. `http://192.168.1.9:8000/api`.
-4. Log in with a demo account (passwords in `backend-node/seed/demo-logins.txt`), set an alarm, and allow notifications.
-   For reminders exactly on time, allow **Alarms & reminders** when the app's Settings screen asks.
-
-## 4. Publish on the Play Store
-
-1. **Put the backend online over HTTPS** (e.g. a Hostinger VPS). Phones outside your Wi-Fi cannot reach your PC.
-   Add `https://localhost` to `CORS_ORIGINS` in the server's `.env` (already done for this PC).
-2. Build against it: `build-apk.bat https://api.yourdomain.com/api`.
-3. For release, remove the testing-only settings in `capacitor.config.json` — `"cleartext": true` and
-   `"allowMixedContent": true` exist only so the app can talk to a plain-http server on your Wi-Fi.
-4. Open the project in Android Studio (`npx cap open android`) → **Build → Generate Signed App Bundle** (.aab).
-   Create an upload key and keep it safe: you need the same key for every future update.
-5. Raise `versionCode` / `versionName` in `android/app/build.gradle` for every update.
-6. In the Play Console you will need: the 512×512 icon (`play-store-icon-512.png`), screenshots, a privacy
-   policy URL, the Data safety form (the app stores name, phone, location use, bookings), and — because the
-   app uses exact alarms for bus reminders — the exact-alarm permission declaration.
-
-## Day-to-day development
-
-```bat
-npm run dev          :: open http://localhost:5173 in a browser (phone-sized window)
-npm run cap:sync     :: rebuild + copy into the Android project
-npm run cap:open     :: open in Android Studio (run on an emulator or a USB-connected phone)
-```
-
-Native-only code lives in `src/native/`. How the code is organised: see `../README.md`.
+The app file is `GO-GO-Ride.apk` in this folder. The version is in `android/app/build.gradle`. Live builds are signed with
+the private key in `android/keystore/`: without that key nobody can update the app any more, so keep a copy elsewhere.
+Plain `http` works only in Wi-Fi test builds (`scripts/set-cap-config.mjs` switches it).

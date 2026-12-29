@@ -33,6 +33,8 @@ export const routeService = {
 export const communityService = {
   policeNumbers: (search) => http.page('/police-numbers', { search: search || undefined, limit: 100 }).then((r) => r.data),
   sendPoliceNumber: (body) => http.post('/police-numbers', body),
+  /** { kind: 'REVIEW' | 'VEHICLE', id, reason, details? } for the admins to check. */
+  report: (body) => http.post('/content-reports', body),
   /**
    * A photo (already shrunk) of the bus ticket (kind TICKET) or of the bus (BUS), and an optional
    * note, for the team to add the bus. busId links it to a bus the sender just added in the form.

@@ -5,9 +5,9 @@
 import crypto from 'node:crypto'
 import { config } from '../config.js'
 import { at, byId, get, insert, placeholders, run, scalar } from '../db.js'
-import { ApiError } from '../errors.js'
-import { hashToken } from '../auth.js'
-import { generateOtp, newId } from '../ids.js'
+import { ApiError } from '../utils/errors.js'
+import { hashToken } from './credentials.js'
+import { generateOtp, newId } from '../utils/ids.js'
 
 const VALID_MS = 15 * 60 * 1000 // to send the SMS and then type the new password
 export const SMS_PREFIX = 'GOGO'

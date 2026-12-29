@@ -4,7 +4,7 @@
 // milliseconds, 0/1 for yes/no) and returns the old API field names, so installed phones keep
 // working. Nested relations are loaded with small indexed queries, so most functions are async.
 import { all, byId, get } from './db.js'
-import { isoZ, to12h, toHHMM, toMinutes } from './time.js'
+import { isoZ, to12h, toHHMM, toMinutes } from './utils/time.js'
 
 const bool = (v) => Boolean(v)
 const num = (v) => (v === null || v === undefined ? v : Number(v))
@@ -208,7 +208,7 @@ export async function alarmOut(a) {
 // ---------------------------------------------------------------- local vehicles & rides
 
 /**
- * `areas` (from routes/cars.js): { places, districts, pinCodes, photos } - where the driver works and
+ * `areas` (from services/localCars.js): { places, districts, pinCodes, photos } - where the driver works and
  * up to 4 photos. Left out where a vehicle is only mentioned (a booking).
  */
 export const localCarOut = (c, areas = null) =>

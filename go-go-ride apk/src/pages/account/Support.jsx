@@ -34,9 +34,9 @@ import { useAsync } from '../../hooks/useAsync'
 import { usePagedQuery } from '../../hooks/usePagedQuery'
 import { platformService, supportService } from '../../services'
 import { LABELS, formatDateTime, label, statusTone, timeAgo } from '../../utils/format'
-import { PhoneInput } from '../auth/PhoneInput'
-import { cleanPhone, serverFieldErrors, validateTicket } from '../auth/formUtils'
-import { AccountPage } from './accountShared'
+import { PhoneInput } from '../../components/auth/PhoneInput'
+import { cleanPhone, serverFieldErrors, validateTicket } from '../../components/auth/formUtils'
+import { AccountPage } from '../../components/account/accountShared'
 
 const FAQS = [
   {

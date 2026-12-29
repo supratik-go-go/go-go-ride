@@ -1,7 +1,7 @@
 // Online ludo for two. A token's position is its step count along its own path, so the rules
 // need no board maths: -1 base, 0-50 the shared ring, 51-55 the home stretch, 56 home.
 import { randomInt } from 'node:crypto'
-import { ApiError } from '../errors.js'
+import { ApiError } from '../utils/errors.js'
 
 const BASE = -1
 const RING_END = 50

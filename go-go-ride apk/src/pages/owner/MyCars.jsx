@@ -35,7 +35,7 @@ import { CarFormModal } from '../../components/owner/CarFormModal'
 import { LOCAL_VEHICLE_TYPES } from '../../components/passenger'
 import { IMAGE_ACCEPT, cleanMessage, validateUpload } from '../../components/owner/ownerUtils'
 import { formatPhone, label } from '../../utils/format'
-import './owner.css'
+import '../../components/owner/owner.css'
 
 function CarsSkeleton() {
   return (

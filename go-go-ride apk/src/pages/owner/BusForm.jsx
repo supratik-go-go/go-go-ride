@@ -54,7 +54,7 @@ import {
 } from '../../components/owner/BusFormParts'
 import { DEFAULT_DAYS, focusFirstError, serverFieldErrors } from '../../components/owner/ownerUtils'
 import { formatDate, splitDays, to12h } from '../../utils/format'
-import './owner.css'
+import '../../components/owner/owner.css'
 
 const cx = (...c) => c.filter(Boolean).join(' ')
 

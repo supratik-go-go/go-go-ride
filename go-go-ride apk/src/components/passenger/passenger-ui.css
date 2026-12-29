@@ -330,6 +330,20 @@ a.px-tl-content:hover .px-tl-name { color: var(--primary-600); }
 .px-review-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
 .px-review-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .px-review-comment { color: var(--text-2); font-size: var(--fs-sm); white-space: pre-line; overflow-wrap: anywhere; }
+.px-review-report {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+.px-report-form { display: flex; flex-direction: column; gap: 14px; }
+.px-report-form fieldset { display: flex; flex-direction: column; margin: 0; padding: 0; border: 0; }
+.px-report-form .checkbox { min-height: 40px; }
 .px-review-form { display: flex; flex-direction: column; gap: 12px; }
 .px-review-form .textarea { min-height: 84px; }
 .px-stars-input { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }

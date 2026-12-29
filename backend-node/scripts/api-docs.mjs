@@ -16,7 +16,7 @@ const realLog = console.log
 console.log = () => {}
 
 const load = async (rel) => import(pathToFileURL(path.join(root, rel)).href)
-const auth = await load('src/auth.js')
+const auth = await load('src/middleware/auth.js')
 const { config } = await load('src/config.js')
 const ACCESS = new Map([
   [auth.requireUser, 'signed in'],
@@ -26,24 +26,7 @@ const ACCESS = new Map([
   [auth.requireOwner, 'bus owner or admin'],
 ])
 
-// What each route file covers, in the order app.js mounts them.
-const FILES = [
-  ['platform', 'App version, stats, settings, news, public pages'],
-  ['auth', 'Sign up, sign in, OTP, tokens, password'],
-  ['profile', 'Profile, favourites, recent searches, delete account'],
-  ['buses', 'Bus search, bus details, reviews, owner bus listings'],
-  ['network', 'Routes, stops, nearby stops'],
-  ['alarms', 'Arrival alarms'],
-  ['cars', 'Local Vehicle listings and Running Car shared rides'],
-  ['bookings', 'Bookings'],
-  ['messaging', 'Notifications and support tickets'],
-  ['admin', 'Admin panel'],
-  ['contributions', 'Add Bus / Add Route Information from users, admin review'],
-  ['games', 'Online games, Ping Ball, leaderboard'],
-  ['community', 'Local police numbers and bus ticket photos from users, admin review'],
-  ['morningQuotes', 'The 5 AM morning quote: the next days for the phone to schedule, and the admin list'],
-  ['myRides', 'Rides a passenger took, for "How was your ride?" (ratings come after a ride)'],
-]
+const { API_ROUTES } = await load('src/routes/index.js')
 
 let md = `# GO-GO Ride API
 
@@ -54,8 +37,7 @@ Send \`Authorization: Bearer <accessToken>\` for anything that needs a signed-in
 
 `
 let total = 0
-for (const [file, about] of FILES) {
-  const router = (await load(`src/routes/${file}.js`)).default
+for (const { file, title, router } of API_ROUTES) {
   const rows = []
   for (const layer of router.stack) {
     const route = layer.route
@@ -65,7 +47,7 @@ for (const [file, about] of FILES) {
     for (const method of methods) rows.push(`| ${method} | \`${route.path}\` | ${route.path.startsWith('/internal/') ? 'the server timer (needs the CRON_KEY secret)' : guards[0] || 'anyone'} |`)
   }
   total += rows.length
-  md += `## ${file} (${rows.length})\n\n${about}. Code: \`backend-node/src/routes/${file}.js\`\n\n| Method | Path | Who can call it |\n| --- | --- | --- |\n${rows.join('\n')}\n\n`
+  md += `## ${title} (${rows.length})\n\nCode: \`backend-node/src/routes/${file}.js\`\n\n| Method | Path | Who can call it |\n| --- | --- | --- |\n${rows.join('\n')}\n\n`
 }
 
 fs.mkdirSync(path.dirname(out), { recursive: true })

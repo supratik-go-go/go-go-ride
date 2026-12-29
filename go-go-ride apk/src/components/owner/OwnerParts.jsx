@@ -1,6 +1,6 @@
 import { BadgeCheck, FileSearch, Hourglass, ShieldCheck, XCircle } from 'lucide-react'
 import busSide from '../../assets/brand/bus-side.jpg'
-import '../../pages/owner/owner.css'
+import './owner.css'
 
 const cx = (...c) => c.filter(Boolean).join(' ')
 

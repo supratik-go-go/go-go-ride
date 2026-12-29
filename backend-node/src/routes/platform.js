@@ -4,13 +4,14 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { Router } from 'express'
 import { config } from '../config.js'
-import { insert, scalar } from '../db.js'
-import { ApiError } from '../errors.js'
-import { ok } from '../http.js'
-import { processDueAlarms } from '../scheduler.js'
-import { cleanUpHourly } from '../services/cleanup.js'
+import { scalar } from '../db.js'
+import { ApiError } from '../utils/errors.js'
+import { ok } from '../utils/http.js'
+import { processDueAlarms } from '../jobs/alarmScheduler.js'
+import { cleanUpHourly } from '../jobs/cleanup.js'
 import { latestNews } from '../services/news.js'
-import { loadSettings, settingsOut } from '../serialize.js'
+import { settingsOut } from '../serialize.js'
+import { getSettingsRow } from '../services/settings.js'
 
 const router = Router()
 const startedAt = Date.now()
@@ -32,7 +33,7 @@ router.get('/news', async (req, res) => {
 })
 
 /** Homepage counters: buses, routes, stops, users. */
-export const platformCounters = async () => {
+const platformCounters = async () => {
   const [buses, routes, stops, users] = await Promise.all([
     scalar('SELECT COUNT(id) FROM buses WHERE status = ?', 'APPROVED'),
     scalar('SELECT COUNT(id) FROM bus_routes WHERE status = ?', 'ACTIVE'),
@@ -43,23 +44,6 @@ export const platformCounters = async () => {
 }
 
 router.get('/stats', async (req, res) => ok(res, await platformCounters()))
-
-/** The single settings row, created with defaults on first use. */
-export async function getSettingsRow() {
-  let row = await loadSettings()
-  if (!row) {
-    await insert('app_settings', {
-      id: 'global',
-      appName: 'GO-GO Ride',
-      supportEmail: 'support@gogoride.com',
-      contactNumber: '+91 12345 43210',
-      address: '123, Transport Office Road, Kolkata, West Bengal - 700001',
-      updatedAt: Date.now(),
-    })
-    row = await loadSettings()
-  }
-  return row
-}
 
 router.get('/settings', async (req, res) => ok(res, settingsOut(await getSettingsRow())))
 

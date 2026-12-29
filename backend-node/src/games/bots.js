@@ -1,6 +1,6 @@
 // Computer players for offline games (owner, 2026-12-26). The phone runs these together with the same
 // rules as the server, so an offline game follows exactly the online rules. They live here, beside the
-// rules, so scripts/check-bots.mjs can play them against each other in Node.
+// rules, so tests/check-bots.mjs can play them against each other in Node.
 // Each one returns an input for the game's move(). In card games a bot is given only what a player in
 // that seat would see; it never looks at the other hands or at a secret trump.
 import { Chess } from 'chess.js'

@@ -1,6 +1,6 @@
 // Online chess. The server holds the board and checks every move, so points can be trusted.
 import { Chess } from 'chess.js'
-import { ApiError } from '../errors.js'
+import { ApiError } from '../utils/errors.js'
 
 const seatToMove = (fen) => (fen.split(' ')[1] === 'w' ? 0 : 1)
 

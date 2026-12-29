@@ -26,7 +26,7 @@ export const authService = {
   changePassword: (currentPassword, newPassword, check) =>
     http.post('/auth/change-password', { currentPassword, newPassword, ...check }),
 
-  // Mobile number check by SMS (pages/auth/PhoneCheck.jsx): sign-up and password changes need one
+  // Mobile number check by SMS (components/auth/PhoneCheck.jsx): sign-up and password changes need one
   // once the server has it switched on.
   phoneCheckRequired: () => http.get('/auth/phone-check').then((d) => Boolean(d?.required)),
   /** purpose: REGISTER | RESET | CHANGE (the signed-in account) -> { checkId, checkToken, sendTo, message } */

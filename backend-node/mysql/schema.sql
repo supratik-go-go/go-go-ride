@@ -1,4 +1,4 @@
--- GO-GO Ride database for MySQL / MariaDB, designed with the owner in docs/mysql-plan.md.
+-- GO-GO Ride database for MySQL / MariaDB, designed with the owner in docs/database/mysql-plan.md.
 -- Names are lowercase with underscores. Dates and times are readable (stored in India time),
 -- money is exact, fixed choices are checked by the database. Every table uses utf8mb4,
 -- so names can be in Bengali or any other language.

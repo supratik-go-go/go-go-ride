@@ -3,7 +3,8 @@ import express from 'express'
 import { app } from './src/app.js'
 import { config } from './src/config.js'
 import { connect, ensureSchema } from './src/db.js'
-import { startScheduler } from './src/scheduler.js'
+import { startScheduler } from './src/jobs/alarmScheduler.js'
+import { securityHeaders } from './src/middleware/securityHeaders.js'
 import { checkMailbox, mailStatus } from './src/services/mail.js'
 import { linkSmsPhone, smsStatus } from './src/services/sms.js'
 
@@ -46,8 +47,12 @@ const wakeWaiting = (ready) => {
   waiting = []
 }
 const server = express()
+server.disable('x-powered-by')
+server.use(securityHeaders)
 server.get(`${config.apiPrefix}/health`, (req, res) => {
   const ok = database === 'ok'
+  // Answered here, before the app's own CORS: Settings > Server in the app reads it to test an address.
+  res.set('Access-Control-Allow-Origin', '*')
   res.status(ok ? 200 : 503).json({ success: ok, status: ok ? 'ok' : 'starting', database, sms: smsStatus(), mail: mailStatus(), uptime: process.uptime(), timestamp: new Date().toISOString() })
 })
 server.use(async (req, res, next) =>
@@ -61,6 +66,7 @@ server.listen(config.port, () => {
 
 async function startDatabase() {
   try {
+    if (config.problem) throw new Error(config.problem)
     if (!config.mysql.user || !config.mysql.database) throw new Error('MYSQL_USER or MYSQL_DATABASE is not set (hPanel > Environment variables)')
     const host = await connect()
     await ensureSchema()

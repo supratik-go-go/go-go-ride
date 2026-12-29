@@ -1,4 +1,4 @@
-import '../../pages/admin/admin-ops.css'
+import './admin-ops.css'
 
 const cx = (...c) => c.filter(Boolean).join(' ')
 

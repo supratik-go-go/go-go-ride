@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copies the old SQLite database into the new MySQL design (mysql/schema.sql, docs/mysql-plan.md),
+// Copies the old SQLite database into the new MySQL design (mysql/schema.sql, docs/database/mysql-plan.md),
 // converting as it goes: readable India-time dates, real dates and times, AC as Yes / No, one trip
 // per bus, support replies as messages. Every row is checked: the copy fails if any count differs.
 //

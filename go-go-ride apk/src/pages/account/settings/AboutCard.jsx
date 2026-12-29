@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight, CircleHelp, FileText, Info, Mail, ShieldCheck } from 'lucide-react'
 import { Badge, Button, Card, Modal } from '../../../components/ui'
+import { NOT_GOVERNMENT } from '../../../utils/legal'
 
 const APP_VERSION = __APP_VERSION__
 
@@ -12,7 +13,8 @@ const LEGAL = {
       'GO-GO Ride helps you find local buses, set arrival reminders, book seats and contact local drivers in West Bengal.',
       'Timetables come from bus operators and are reviewed by our team, but traffic and operator changes mean buses can run early or late. Estimated positions are not live GPS.',
       'Local car fares are agreed directly between you and the driver. Shared ride and bus fares shown at booking are calculated by GO-GO Ride.',
-      'Please use the service lawfully and do not post false listings or reviews. We may suspend accounts that misuse the platform.',
+      "Please use the service lawfully and do not post false listings or reviews. Reviews, listings, names and photos must not be hateful, sexual, threatening or misleading, or show another person's private details. You can report a review or a listing in the app; we remove what breaks these rules and may suspend accounts that misuse the platform.",
+      NOT_GOVERNMENT,
     ],
   },
 }

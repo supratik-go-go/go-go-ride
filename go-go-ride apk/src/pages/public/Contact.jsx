@@ -6,9 +6,9 @@ import { useAuth } from '../../context/AuthContext'
 import { useAsync } from '../../hooks/useAsync'
 import { platformService, supportService } from '../../services'
 import { LABELS } from '../../utils/format'
-import { PhoneInput } from '../auth/PhoneInput'
-import { cleanPhone, serverFieldErrors, validateTicket } from '../auth/formUtils'
-import { ContactDetails } from './publicShared'
+import { PhoneInput } from '../../components/auth/PhoneInput'
+import { cleanPhone, serverFieldErrors, validateTicket } from '../../components/auth/formUtils'
+import { ContactDetails } from '../../components/public/publicShared'
 import './public.css'
 
 const EMPTY = { name: '', phone: '', email: '', category: 'GENERAL', subject: '', message: '' }

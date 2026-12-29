@@ -130,6 +130,7 @@ export function PingBall({ onFinish }) {
 
   const fit = useCallback(() => {
     const el = canvas.current
+    if (!el) return // the last resize arrives after leaving the page
     const ratio = window.devicePixelRatio || 1
     el.width = Math.round(el.clientWidth * ratio)
     el.height = Math.round(el.clientHeight * ratio)

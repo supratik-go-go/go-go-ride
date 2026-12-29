@@ -6,11 +6,11 @@
 // hiding them.
 import { config } from '../config.js'
 import { all, byId, day, get, insert, like, placeholders, run, scalar, update } from '../db.js'
-import { ApiError } from '../errors.js'
-import { newId } from '../ids.js'
+import { ApiError } from '../utils/errors.js'
+import { newId } from '../utils/ids.js'
 import { busColumns, busDocumentOut, busExceptionOut, busStopages, reviewOut, routeBrief, timetableRows, userBriefById } from '../serialize.js'
-import { dateOnly, durationMinutes, formatDuration, minutesUntil, runsOnDay, startOfDay, to12h, todayMs } from '../time.js'
-import { pyRound2 } from './pydantic.js'
+import { dateOnly, durationMinutes, formatDuration, minutesUntil, runsOnDay, startOfDay, to12h, todayMs } from '../utils/time.js'
+import { pyRound2 } from '../validation/pydantic.js'
 
 const DAY_MS = 86400000
 
@@ -456,7 +456,7 @@ export async function addException(busId, { date, reason, enforceNotice }) {
 
 /** Average + count of a bus's reviews onto the bus row (updatedAt moves only when they change). */
 export async function recomputeRating(bus) {
-  const row = await get('SELECT AVG(rating) AS avg, COUNT(id) AS count FROM reviews WHERE bus_id = ?', bus.id)
+  const row = await get('SELECT AVG(rating) AS avg, COUNT(id) AS count FROM reviews WHERE bus_id = ? AND is_hidden = 0', bus.id)
   const ratingAverage = pyRound2(Number(row?.avg || 0))
   const ratingCount = Number(row?.count || 0)
   if (ratingAverage !== Number(bus.ratingAverage) || ratingCount !== bus.ratingCount) {

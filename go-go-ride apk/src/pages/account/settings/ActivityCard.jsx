@@ -3,7 +3,7 @@ import { Globe, Monitor, ShieldCheck, Smartphone, Terminal } from 'lucide-react'
 import { Badge, Card, ErrorState, Skeleton } from '../../../components/ui'
 import { profileService } from '../../../services'
 import { formatDateTime, parseTimestamp, timeAgo } from '../../../utils/format'
-import { LoadMore } from '../accountShared'
+import { LoadMore } from '../../../components/account/accountShared'
 
 const WEEK_MS = 7 * 86400000
 const isThisWeek = (ts) => Date.now() - parseTimestamp(ts).getTime() < WEEK_MS

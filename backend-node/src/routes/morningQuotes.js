@@ -3,14 +3,14 @@
 // app opens and schedules them itself. A dated quote (a festival) wins on its day; other days take
 // turns between Bengali and English. Admins keep the list at /admin/morning-quotes.
 import { Router } from 'express'
-import { requireAdmin } from '../auth.js'
+import { requireAdmin } from '../middleware/auth.js'
 import { all, byId, insert, like, run, scalar, update } from '../db.js'
-import { ApiError } from '../errors.js'
-import { ok, okPage } from '../http.js'
-import { newId } from '../ids.js'
-import { logActivity } from '../services/common.js'
-import { bool, enumOf, int, model, optional, pageParams, parseBody, q, raise, str } from '../services/pydantic.js'
-import { addDays, dateOnly, isoZ, startOfDay, todayMs } from '../time.js'
+import { ApiError } from '../utils/errors.js'
+import { ok, okPage } from '../utils/http.js'
+import { newId } from '../utils/ids.js'
+import { logActivity } from '../services/activityLog.js'
+import { bool, enumOf, int, model, optional, pageParams, parseBody, q, raise, str } from '../validation/pydantic.js'
+import { addDays, dateOnly, isoZ, startOfDay, todayMs } from '../utils/time.js'
 
 const router = Router()
 

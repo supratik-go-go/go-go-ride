@@ -9,7 +9,7 @@ import { supportService } from '../../services'
 import { exportCsv } from '../../utils/csv'
 import { formatDateTime, formatNumber, formatPhone, label, LABELS, timeAgo, todayISO } from '../../utils/format'
 import './admin.css'
-import './admin-ops.css'
+import '../../components/admin-ops/admin-ops.css'
 
 const STATUS_CHIPS = [
   { value: '', label: 'All Tickets', icon: Inbox, tone: 'primary' },

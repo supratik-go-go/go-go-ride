@@ -1,12 +1,12 @@
 // "How was your ride?" - the rides a passenger took (services/ridesTaken.js). Alarms note bus
 // rides by themselves; the app notes Track Live trips and Call Driver taps here.
 import { Router } from 'express'
-import { requireUser } from '../auth.js'
+import { requireUser } from '../middleware/auth.js'
 import { byId, get, run } from '../db.js'
-import { ApiError } from '../errors.js'
-import { ok } from '../http.js'
-import { optional, parseBody, str } from '../pyfields.js'
-import { isoZ, todayMs } from '../time.js'
+import { ApiError } from '../utils/errors.js'
+import { ok } from '../utils/http.js'
+import { optional, parseBody, str } from '../validation/pyfields.js'
+import { isoZ, todayMs } from '../utils/time.js'
 import { noteBusRide, noteVehicleRide, ridesToRate } from '../services/ridesTaken.js'
 
 const router = Router()

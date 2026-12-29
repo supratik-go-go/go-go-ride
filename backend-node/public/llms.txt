@@ -11,3 +11,4 @@ The website only offers the app and the pages below. Bus search, alarms and loca
 - [Contact](https://go-goride.com/contact): how to reach us and how to report a wrong timetable
 - [Terms of use](https://go-goride.com/terms)
 - [Privacy policy](https://go-goride.com/privacy): what the app collects and why
+- [Delete your account](https://go-goride.com/delete-account): in the app, or by writing to us

@@ -1,15 +1,17 @@
 // Profile, favourites, recent searches and login history (port of app/api/profile.py).
 import { Router } from 'express'
 import { all, byId, get, insert, placeholders, run, scalar, tx, update } from '../db.js'
-import { ApiError } from '../errors.js'
-import { meta, ok } from '../http.js'
-import { newId } from '../ids.js'
-import { isAdmin, requireUser, verifyPassword } from '../auth.js'
+import { ApiError } from '../utils/errors.js'
+import { meta, ok } from '../utils/http.js'
+import { newId } from '../utils/ids.js'
+import { clientContext, isAdmin, requireUser } from '../middleware/auth.js'
 import { loginActivityOut, recentSearchOut, userOut } from '../serialize.js'
 import { leaveActiveRooms } from '../services/games.js'
-import { removeUpload, singleFile, saveUpload } from '../uploads.js'
-import { ENUMS } from '../validate.js'
-import { pyBody, pyEnum, pyOpt, pyStr, QueryReader, z } from '../pyvalidate.js'
+import { passwordMatches } from '../services/passwordCheck.js'
+import { refreshRatings } from '../services/ratings.js'
+import { removeUpload, singleFile, saveUpload } from '../services/uploads.js'
+import { ENUMS } from '../validation/enums.js'
+import { pyBody, pyEnum, pyOpt, pyStr, QueryReader, z } from '../validation/pyvalidate.js'
 
 const router = Router()
 
@@ -21,20 +23,10 @@ router.get('/users/me', requireUser, (req, res) => ok(res, userOut(req.user)))
 
 const DeleteAccountBody = z.object({ password: pyOpt(pyStr()) })
 
-/** Recalculate the ratings of the buses and cars a deleted person had reviewed. */
-async function refreshRatings(reviewed) {
-  for (const r of reviewed) {
-    const [table, column, id] = r.busId ? ['buses', 'bus_id', r.busId] : ['local_vehicles', 'local_vehicle_id', r.localVehicleId]
-    if (!id) continue
-    const agg = await get(`SELECT AVG(rating) AS avg, COUNT(id) AS count FROM reviews WHERE ${column} = ?`, id)
-    await update(table, id, { ratingAverage: Math.round(Number(agg.avg || 0) * 100) / 100, ratingCount: Number(agg.count || 0) })
-  }
-}
-
 /** Personal rows that go with the account. Bookings and tickets stay, without a name attached. */
 const PERSONAL_TABLES = [
   'alarms', 'arcade_scores', 'favorites', 'leaderboard', 'login_history', 'notifications', 'notification_reads', 'recent_searches',
-  'sign_in_sessions', 'reviews', 'ride_waitlist', 'helper_points', 'user_logins', 'reset_codes', 'email_codes',
+  'sign_in_sessions', 'reviews', 'ride_waitlist', 'rides_taken', 'helper_points', 'user_logins', 'reset_codes', 'email_codes',
 ]
 
 // Required by the App Store and Google Play. The row itself stays because old bookings point at it,
@@ -43,7 +35,7 @@ router.delete('/users/me', requireUser, async (req, res) => {
   const { data } = pyBody(req, DeleteAccountBody)
   const user = req.user
   if (isAdmin(user)) throw ApiError.badRequest('Admin accounts must be removed by a super admin')
-  if (user.password && !(data.password && verifyPassword(data.password, user.password))) {
+  if (user.password && !(data.password && (await passwordMatches(user, data.password, clientContext(req))))) {
     throw ApiError.badRequest('Password is incorrect')
   }
   const listed = async (table) => Number((await scalar(`SELECT COUNT(id) FROM ${table} WHERE owner_id = ?`, user.id)) || 0)
@@ -58,6 +50,9 @@ router.delete('/users/me', requireUser, async (req, res) => {
     await run('DELETE FROM phone_checks WHERE phone = ?', user.phone)
     await run('DELETE FROM ride_waitlist WHERE phone = ?', user.phone)
     await run('UPDATE support_tickets SET name = ?, phone = ?, email = NULL WHERE user_id = ?', 'Deleted user', '', user.id)
+    await run('UPDATE content_reports SET reported_by = NULL, details = NULL WHERE reported_by = ?', user.id)
+    // The admin log's sentences name the person ("Ria sent Ghatal PS"); what was done stays in its other columns.
+    await run('UPDATE activity_log SET message = ? WHERE done_by = ?', 'Done from an account that was deleted later', user.id)
     await refreshRatings(rated)
     await update('users', user.id, {
       name: 'Deleted user',
@@ -120,7 +115,7 @@ function avatarFile(req, res, next) {
 }
 
 router.post('/users/me/avatar', requireUser, avatarFile, async (req, res) => {
-  const url = saveUpload(req.file, 'avatars')
+  const url = saveUpload(req.file, 'avatars', { photosOnly: true })
   await update('users', req.user.id, { pictureUrl: url, updatedAt: Date.now() })
   // The old photo goes, or every change would keep another file on the disk.
   removeUpload(req.user.pictureUrl, 'avatars')

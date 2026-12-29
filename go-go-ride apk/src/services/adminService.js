@@ -24,6 +24,9 @@ export const adminService = {
   deleteMorningQuote: (id) => http.del(`/admin/morning-quotes/${id}`),
   reviewPoliceNumber: (id, body) => http.patch(`/admin/police-numbers/${id}`, body),
   deletePoliceNumber: (id) => http.del(`/admin/police-numbers/${id}`),
+  contentReports: (params) => http.page('/admin/content-reports', params),
+  /** REMOVED hides the review or switches the listing off, KEPT leaves it or puts it back. */
+  settleContentReport: (id, status) => http.patch(`/admin/content-reports/${id}`, { status }),
   ticketPhotos: (params) => http.page('/admin/ticket-photos', params),
   reviewTicketPhoto: (id, body) => http.patch(`/admin/ticket-photos/${id}`, body),
   users: (params) => http.page('/admin/users', params),

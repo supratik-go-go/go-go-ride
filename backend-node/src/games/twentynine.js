@@ -1,7 +1,7 @@
 // 29, the Bengali trick-taking card game. Seats 0 and 2 play seats 1 and 3, over as many
 // rounds as it takes. Team numbers are seat % 2, so `scores` and `taken` have two entries.
 import { randomInt } from 'node:crypto'
-import { ApiError } from '../errors.js'
+import { ApiError } from '../utils/errors.js'
 
 const SEATS = [0, 1, 2, 3]
 const SUITS = ['S', 'H', 'D', 'C']

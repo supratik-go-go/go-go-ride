@@ -6,7 +6,7 @@ import { useAsync } from '../../hooks/useAsync'
 import { Button, EmptyState, ErrorState, Input, Modal, Select, Skeleton, optionsFrom, useToast } from '../ui'
 import { LABELS, addDays, formatDate, formatDateLong, label, todayISO } from '../../utils/format'
 import { DOC_ACCEPT, formatBytes, serverFieldErrors, validateUpload } from './ownerUtils'
-import '../../pages/owner/owner.css'
+import './owner.css'
 
 const OWNER_NOTICE_DAYS = 5
 

@@ -4,8 +4,8 @@ import { Button, Card, Spinner, useToast } from '../../../components/ui'
 import { useAuth } from '../../../context/AuthContext'
 import { authService } from '../../../services'
 import { formatPhone, isValidPhone } from '../../../utils/format'
-import { PhoneCheck } from '../../auth/PhoneCheck'
-import { PhoneInput } from '../../auth/PhoneInput'
+import { PhoneCheck } from '../../../components/auth/PhoneCheck'
+import { PhoneInput } from '../../../components/auth/PhoneInput'
 
 /**
  * The account's mobile number. After a Google sign-in there is none yet: it is added here, proved

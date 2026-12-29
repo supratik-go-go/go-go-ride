@@ -19,8 +19,9 @@ import {
 } from 'lucide-react'
 import { Button } from '../../components/ui'
 import { useAuth } from '../../context/AuthContext'
+import { NOT_GOVERNMENT } from '../../utils/legal'
 import busSide from '../../assets/brand/bus-side.jpg'
-import { PlatformStats } from './publicShared'
+import { PlatformStats } from '../../components/public/publicShared'
 import './public.css'
 
 const OFFERS = [
@@ -212,6 +213,9 @@ export default function About() {
         </div>
         <p className="text-sm text-muted" style={{ textAlign: 'center', marginTop: 16 }}>
           Questions? <Link to="/contact">Contact our team</Link>
+        </p>
+        <p className="text-xs text-muted" style={{ textAlign: 'center', marginTop: 10 }}>
+          {NOT_GOVERNMENT}
         </p>
       </section>
     </div>

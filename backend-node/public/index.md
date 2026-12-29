@@ -25,3 +25,4 @@ There is no iPhone version yet.
 - [Contact](https://go-goride.com/contact)
 - [Terms of use](https://go-goride.com/terms)
 - [Privacy policy](https://go-goride.com/privacy)
+- [Delete your account](https://go-goride.com/delete-account)

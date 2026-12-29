@@ -11,7 +11,9 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "check": "node scripts/api-check.mjs",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "check": "node tests/api-check.mjs",
+    "check:games": "node tests/check-bots.mjs",
     "docs": "node scripts/api-docs.mjs"
   },
   "dependencies": {

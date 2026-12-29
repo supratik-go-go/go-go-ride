@@ -6,7 +6,7 @@ import { updateFavoriteCache } from '../../components/passenger/FavoriteButton'
 import { useAsync } from '../../hooks/useAsync'
 import { profileService } from '../../services'
 import { busBadge, formatCurrency, label } from '../../utils/format'
-import { AccountPage } from './accountShared'
+import { AccountPage } from '../../components/account/accountShared'
 
 const GROUPS = [
   { key: 'buses', type: 'BUS', title: 'Buses', icon: BusFront, empty: 'Tap the heart on a bus to keep its timetable one tap away.' },

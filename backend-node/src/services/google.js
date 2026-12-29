@@ -4,7 +4,7 @@
 import crypto from 'node:crypto'
 import jwt from 'jsonwebtoken'
 import { config } from '../config.js'
-import { ApiError } from '../errors.js'
+import { ApiError } from '../utils/errors.js'
 
 const ISSUERS = ['accounts.google.com', 'https://accounts.google.com']
 const KEYS_FOR_MS = 60 * 60 * 1000 // Google changes its keys every few weeks

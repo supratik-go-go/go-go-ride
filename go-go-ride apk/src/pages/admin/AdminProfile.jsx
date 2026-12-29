@@ -8,8 +8,8 @@ import { useToast } from '../../context/ToastContext'
 import { usePagedQuery } from '../../hooks/usePagedQuery'
 import { authService, profileService } from '../../services'
 import { formatDateTime, formatPhone } from '../../utils/format'
-import { EmailConfirmCard } from '../account/EmailConfirmCard'
-import { PhoneCheck } from '../auth/PhoneCheck'
+import { EmailConfirmCard } from '../../components/account/EmailConfirmCard'
+import { PhoneCheck } from '../../components/auth/PhoneCheck'
 import './admin.css'
 
 const AVATAR_TYPES = ['image/jpeg', 'image/png', 'image/webp']

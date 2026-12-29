@@ -1,5 +1,5 @@
 // Helpers for the admin operations screens (Routes, Stops, Rides, Local Cars,
-// Notifications, Support, Settings). Styles live in src/pages/admin/admin-ops.css
+// Notifications, Support, Settings). Styles live in src/components/admin-ops/admin-ops.css
 // (classes prefixed `ops-`), imported by each component.
 
 export { StopField } from './StopField'

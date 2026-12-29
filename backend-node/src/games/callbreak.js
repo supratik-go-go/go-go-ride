@@ -1,6 +1,6 @@
 // Call Break for four players. Spades are always trump. Hands stay on the server; a phone sees only its own.
 import { randomInt } from 'node:crypto'
-import { ApiError } from '../errors.js'
+import { ApiError } from '../utils/errors.js'
 
 const SEATS = 4
 const ROUNDS = 5

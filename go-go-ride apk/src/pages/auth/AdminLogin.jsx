@@ -5,9 +5,9 @@ import { Button, Input, LoadingSpinner, Logo, useToast } from '../../components/
 import { useAuth } from '../../context/AuthContext'
 import { authService } from '../../services'
 import { isAdminRole, isValidPhone, label } from '../../utils/format'
-import { PhoneInput } from './PhoneInput'
-import { safeNext, serverFieldErrors } from './formUtils'
-import './auth.css'
+import { PhoneInput } from '../../components/auth/PhoneInput'
+import { safeNext, serverFieldErrors } from '../../components/auth/formUtils'
+import '../../components/auth/auth.css'
 
 export default function AdminLogin() {
   const { ready, user, isAdmin, setUser, logout } = useAuth()

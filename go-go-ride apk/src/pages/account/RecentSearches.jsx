@@ -5,8 +5,8 @@ import { Button, Card, ConfirmDialog, DataState, useToast } from '../../componen
 import { useAsync } from '../../hooks/useAsync'
 import { profileService } from '../../services'
 import { parseTimestamp, relativeDayLabel, timeAgo, toISODate } from '../../utils/format'
-import { AccountPage } from './accountShared'
-import { searchHref } from './accountUtils'
+import { AccountPage } from '../../components/account/accountShared'
+import { searchHref } from '../../components/account/accountUtils'
 
 const TYPE_META = {
   ROUTE: { icon: Waypoints, label: 'Route search', tone: '' },

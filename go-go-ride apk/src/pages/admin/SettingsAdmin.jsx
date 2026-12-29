@@ -8,7 +8,7 @@ import { adminService } from '../../services'
 // .adm-card / .adm-soon live in the shared admin widget stylesheet.
 import '../../components/admin/admin-ui.css'
 import './admin.css'
-import './admin-ops.css'
+import '../../components/admin-ops/admin-ops.css'
 
 const NAV = [
   { key: 'general', label: 'General Settings', icon: Settings },

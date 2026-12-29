@@ -5,8 +5,8 @@
 //
 // (Python's reports.platform_counters lives in routes/platform.js here.)
 import { all, at, byId, scalar } from '../db.js'
-import { ApiError } from '../errors.js'
-import { addDays, dateOnly, startOfDay, todayMs } from '../time.js'
+import { ApiError } from '../utils/errors.js'
+import { addDays, dateOnly, startOfDay, todayMs } from '../utils/time.js'
 
 // ---------------------------------------------------------------- Python-compatible number helpers
 

@@ -36,8 +36,8 @@ import {
   relativeDayLabel,
   todayISO,
 } from '../../utils/format'
-import { AccountPage } from './accountShared'
-import { BOOKING_ICON, BOOKING_TONE, bookingSubtitle, bookingTitle, canCancelBooking, isPayDriver } from './accountUtils'
+import { AccountPage } from '../../components/account/accountShared'
+import { BOOKING_ICON, BOOKING_TONE, bookingSubtitle, bookingTitle, canCancelBooking, isPayDriver } from '../../components/account/accountUtils'
 
 const REASONS = ['Change of plans', 'Booked by mistake', 'Found another option', 'Bus timing changed']
 

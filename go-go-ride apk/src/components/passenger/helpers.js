@@ -104,7 +104,7 @@ export function servesText(car, shown = 3) {
   return `${all.slice(0, shown).join(', ')}${more > 0 ? ` +${more} more` : ''}`
 }
 
-/** West Bengal's 23 districts, spelt as the server keeps them (routes/cars.js WB_DISTRICTS). */
+/** West Bengal's 23 districts, spelt as the server keeps them (services/localCars.js WB_DISTRICTS). */
 export const WB_DISTRICTS = [
   'Alipurduar', 'Bankura', 'Birbhum', 'Cooch Behar', 'Dakshin Dinajpur', 'Darjeeling', 'Hooghly', 'Howrah',
   'Jalpaiguri', 'Jhargram', 'Kalimpong', 'Kolkata', 'Malda', 'Murshidabad', 'Nadia', 'North 24 Parganas',

@@ -1,27 +1,11 @@
-// Express application: middleware, routes, uploads, errors.
-// The API serves the Android app only (no website is hosted here).
+// Express application: middleware, web pages, files, API routes, errors.
 import cors from 'cors'
 import express from 'express'
-import rateLimit from 'express-rate-limit'
 import { config } from './config.js'
-import { errorHandler, notFoundHandler } from './errors.js'
-
-import platform from './routes/platform.js'
-import auth from './routes/auth.js'
-import profile from './routes/profile.js'
-import buses from './routes/buses.js'
-import network from './routes/network.js'
-import alarms from './routes/alarms.js'
-import cars from './routes/cars.js'
-import bookings from './routes/bookings.js'
-import messaging from './routes/messaging.js'
-import admin from './routes/admin.js'
-import contributions from './routes/contributions.js'
-import games from './routes/games.js'
-import community from './routes/community.js'
-import myRides from './routes/myRides.js'
-import morningQuotes from './routes/morningQuotes.js'
+import { useRateLimits } from './middleware/rateLimits.js'
+import { API_ROUTES } from './routes/index.js'
 import site from './routes/site.js'
+import { errorHandler, notFoundHandler } from './utils/errors.js'
 
 export const app = express()
 
@@ -42,27 +26,7 @@ app.use(
 )
 
 app.use(express.json({ limit: '1mb' }))
-
-// Rate limits (enforced in production): sign-in endpoints 20 per 15 min per IP,
-// Ping Ball scores 30 per minute because each one adds a row, photo and document uploads 30 an
-// hour (each keeps up to 5 MB on the disk), everything else 300 per minute.
-const limited = (windowMs, limit) =>
-  rateLimit({
-    windowMs,
-    limit,
-    standardHeaders: 'draft-7',
-    legacyHeaders: false,
-    skip: () => !config.isProd,
-    handler: (req, res) =>
-      res.status(429).json({ success: false, message: 'Too many requests, please slow down', code: 'TOO_MANY_REQUESTS' }),
-  })
-app.use(['/api/auth/login', '/api/auth/register', '/api/auth/otp', '/api/auth/password', '/api/auth/phone-check/start', '/api/auth/google'], limited(15 * 60 * 1000, 20))
-app.use('/api/games/pingball/score', limited(60 * 1000, 30))
-const uploadLimit = limited(60 * 60 * 1000, 30)
-app.use(['/api/users/me/avatar', '/api/local-cars/:id/photo', '/api/local-cars/:id/photos', '/api/buses/:busId/documents', '/api/ticket-photos'], (req, res, next) =>
-  req.method === 'POST' ? uploadLimit(req, res, next) : next(),
-)
-app.use('/api', limited(60 * 1000, 300))
+useRateLimits(app)
 
 // Uploaded documents / photos.
 app.use('/uploads', express.static(config.uploadDir, { fallthrough: false, maxAge: '7d' }))
@@ -90,11 +54,7 @@ app.use(express.static(config.publicDir, { index: false, maxAge: '1h' }))
 app.get(config.apiPrefix, (req, res) =>
   res.json({ name: 'GO-GO Ride API', tagline: 'Smart local transport for West Bengal', version: '1.0.0' }),
 )
+for (const { router } of API_ROUTES) app.use(config.apiPrefix, router)
 
-for (const router of [platform, auth, profile, buses, network, alarms, cars, bookings, messaging, admin, contributions, games, community, myRides, morningQuotes]) {
-  app.use(config.apiPrefix, router)
-}
-
-app.use(config.apiPrefix, notFoundHandler)
 app.use(notFoundHandler)
 app.use(errorHandler)

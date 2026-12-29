@@ -24,7 +24,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useUnreadCount } from '../../hooks/useUnreadCount'
 import { authService } from '../../services'
 import { formatPhone, label } from '../../utils/format'
-import { AccountPage } from './accountShared'
+import { AccountPage } from '../../components/account/accountShared'
 
 function MenuRow({ to, icon: Icon, children, hint, count }) {
   return (

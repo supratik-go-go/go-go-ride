@@ -4,9 +4,9 @@ import { AlertCircle, ArrowRight, AtSign, KeyRound, PencilLine } from 'lucide-re
 import { Button, Input, useToast } from '../../components/ui'
 import { useAuth } from '../../context/AuthContext'
 import { authService } from '../../services'
-import { AuthShell } from './AuthShell'
-import { OtpInput } from './OtpInput'
-import { serverFieldErrors } from './formUtils'
+import { AuthShell } from '../../components/auth/AuthShell'
+import { OtpInput } from '../../components/auth/OtpInput'
+import { serverFieldErrors } from '../../components/auth/formUtils'
 
 // Answers that mean "this account can't be reset by email": shown with a way forward instead.
 const DEAD_ENDS = {

@@ -1,8 +1,8 @@
 // Ping Ball is played alone on the phone because live play needs a connection the host forbids.
 // The phone reports its own score and can fake it, so a run is worth little and few runs pay.
 import { at, get, insert, run, tx } from '../db.js'
-import { ApiError } from '../errors.js'
-import { newId } from '../ids.js'
+import { ApiError } from '../utils/errors.js'
+import { newId } from '../utils/ids.js'
 
 const GAME = 'pingball'
 const MAX_SCORE = 500

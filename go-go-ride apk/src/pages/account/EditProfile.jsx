@@ -5,9 +5,9 @@ import { Avatar, Button, Card, Input, useToast } from '../../components/ui'
 import { useAuth } from '../../context/AuthContext'
 import { profileService } from '../../services'
 import { formatPhone, label } from '../../utils/format'
-import { isValidEmail, serverFieldErrors } from '../auth/formUtils'
-import { AccountPage } from './accountShared'
-import { EmailConfirmCard } from './EmailConfirmCard'
+import { isValidEmail, serverFieldErrors } from '../../components/auth/formUtils'
+import { AccountPage } from '../../components/account/accountShared'
+import { EmailConfirmCard } from '../../components/account/EmailConfirmCard'
 
 const MAX_BYTES = 5 * 1024 * 1024
 const TYPES = ['image/jpeg', 'image/png', 'image/webp']

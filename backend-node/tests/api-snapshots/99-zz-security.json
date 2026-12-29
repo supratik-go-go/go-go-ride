@@ -1,0 +1,586 @@
+{
+ "taxi: added": {
+  "status": 201,
+  "body": {
+   "data": {
+    "area": "Ghatal",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 S 0001",
+    "districts": [],
+    "driverName": "Safe Taxi",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photoUrl": null,
+    "photos": [],
+    "pinCodes": [],
+    "places": [],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "CAR",
+    "verified": false
+   },
+   "message": "Submitted - our team will verify your details",
+   "success": true
+  }
+ },
+ "taxi: verified": {
+  "status": 200,
+  "body": {
+   "data": {
+    "area": "Ghatal",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 S 0001",
+    "districts": [],
+    "driverName": "Safe Taxi",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photoUrl": null,
+    "photos": [],
+    "pinCodes": [],
+    "places": [],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "CAR",
+    "verified": true
+   },
+   "message": "Driver verified",
+   "success": true
+  }
+ },
+ "taxi: a new area keeps the badge": {
+  "status": 200,
+  "body": {
+   "data": {
+    "area": "Daspur",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 S 0001",
+    "districts": [],
+    "driverName": "Safe Taxi",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photoUrl": null,
+    "photos": [],
+    "pinCodes": [],
+    "places": [],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "CAR",
+    "verified": true
+   },
+   "message": "Local car updated",
+   "success": true
+  }
+ },
+ "taxi: the same number keeps the badge": {
+  "status": 200,
+  "body": {
+   "data": {
+    "area": "Daspur",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 S 0001",
+    "districts": [],
+    "driverName": "Safe Taxi",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photoUrl": null,
+    "photos": [],
+    "pinCodes": [],
+    "places": [],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "CAR",
+    "verified": true
+   },
+   "message": "Local car updated",
+   "success": true
+  }
+ },
+ "taxi: another phone number takes the badge away": {
+  "status": 200,
+  "body": {
+   "data": {
+    "area": "Daspur",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 S 0001",
+    "districts": [],
+    "driverName": "Safe Taxi",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photoUrl": null,
+    "photos": [],
+    "pinCodes": [],
+    "places": [],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "CAR",
+    "verified": false
+   },
+   "message": "Saved - our team will verify the new details",
+   "success": true
+  }
+ },
+ "taxi: not a phone number": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "phone",
+     "message": "Value error, Enter a valid 10-digit mobile number"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "taxi: a vehicle number that is too long": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "carNumber",
+     "message": "String should have at most 20 characters"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "taxi: removed after a report": {
+  "status": 200,
+  "body": {
+   "data": {
+    "details": null,
+    "kind": "VEHICLE",
+    "reason": "UNSAFE",
+    "reportedBy": {
+     "name": "Rakesh Sharma",
+     "phone": "98********"
+    },
+    "reportedText": "Safe Taxi · Daspur",
+    "review": null,
+    "status": "REMOVED",
+    "vehicle": {
+     "area": "Daspur",
+     "driverName": "Safe Taxi",
+     "status": "INACTIVE",
+     "vehicleNumber": "WB 33 S 0001"
+    }
+   },
+   "message": "The listing no longer shows in the app",
+   "success": true
+  }
+ },
+ "taxi: the driver cannot switch it on again": {
+  "status": 403,
+  "body": {
+   "code": "FORBIDDEN",
+   "message": "Our team removed this listing after a report. Contact GO-GO Ride support.",
+   "success": false
+  }
+ },
+ "taxi: the driver can still edit it": {
+  "status": 200,
+  "body": {
+   "data": {
+    "area": "Ghatal",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 S 0001",
+    "districts": [],
+    "driverName": "Safe Taxi",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photoUrl": null,
+    "photos": [],
+    "pinCodes": [],
+    "places": [],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "INACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "CAR",
+    "verified": false
+   },
+   "message": "Local car updated",
+   "success": true
+  }
+ },
+ "taxi: an admin can switch it on": {
+  "status": 200,
+  "body": {
+   "data": {
+    "area": "Ghatal",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 S 0001",
+    "districts": [],
+    "driverName": "Safe Taxi",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photoUrl": null,
+    "photos": [],
+    "pinCodes": [],
+    "places": [],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "CAR",
+    "verified": false
+   },
+   "message": "Local car updated",
+   "success": true
+  }
+ },
+ "taxi: then the driver can pause it": {
+  "status": 200,
+  "body": {
+   "data": {
+    "area": "Ghatal",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 S 0001",
+    "districts": [],
+    "driverName": "Safe Taxi",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photoUrl": null,
+    "photos": [],
+    "pinCodes": [],
+    "places": [],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "INACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "CAR",
+    "verified": false
+   },
+   "message": "Local car updated",
+   "success": true
+  }
+ },
+ "taxi: and switch it on": {
+  "status": 200,
+  "body": {
+   "data": {
+    "area": "Ghatal",
+    "availabilityLabel": "06:00 AM - 10:00 PM",
+    "availableFrom": "06:00",
+    "availableTo": "22:00",
+    "carModel": null,
+    "carNumber": "WB 33 S 0001",
+    "districts": [],
+    "driverName": "Safe Taxi",
+    "ownerId": "cmua7ig2h000cny9i5kx90ffw",
+    "phone": "90********",
+    "photoUrl": null,
+    "photos": [],
+    "pinCodes": [],
+    "places": [],
+    "ratingAvg": 0,
+    "ratingCount": 0,
+    "status": "ACTIVE",
+    "updatedAt": "2026-09-22T04:30:00.000Z",
+    "vehicleType": "CAR",
+    "verified": false
+   },
+   "message": "Local car updated",
+   "success": true
+  }
+ },
+ "taxi: an eleventh listing is refused": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "message": "You can list up to 10 vehicles. Remove one first, or contact GO-GO Ride support.",
+   "success": false
+  }
+ },
+ "files: a web page named .jpg as a car photo": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "message": "Only JPG, PNG or WEBP photos are allowed",
+   "success": false
+  }
+ },
+ "files: a web page named .jpg as a profile photo": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "message": "Only JPG, PNG or WEBP photos are allowed",
+   "success": false
+  }
+ },
+ "files: a web page named .jpg as a ticket": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "message": "Only JPG, PNG or WEBP photos are allowed",
+   "success": false
+  }
+ },
+ "book: choosing UPI does not make it paid": {
+  "status": 201,
+  "body": {
+   "data": {
+    "amount": 20,
+    "cancelReason": null,
+    "localCar": null,
+    "paymentMode": "UPI",
+    "paymentStatus": "PENDING",
+    "ride": null,
+    "seats": 1,
+    "status": "CONFIRMED",
+    "travelDate": "2026-12-01T00:00:00.000Z",
+    "type": "BUS",
+    "user": {
+     "avatarUrl": null,
+     "email": null,
+     "name": "Suvajit Dey",
+     "phone": "90********"
+    },
+    "userId": "cmua7ig2h000cny9i5kx90ffw"
+   },
+   "message": "Booking confirmed",
+   "success": true
+  }
+ },
+ "delete: she sends a police number": {
+  "status": 201,
+  "body": {
+   "data": {
+    "area": "Mina Road",
+    "phone": "03222255001",
+    "reviewedAt": null,
+    "sentBy": {
+     "name": "Mina Das",
+     "phone": null
+    },
+    "stationName": "Mina Road PS",
+    "status": "PENDING"
+   },
+   "message": "Thank you! It will show once our team checks it.",
+   "success": true
+  }
+ },
+ "delete: the admin log names her": {
+  "status": 200,
+  "body": {
+   "deletedLater": 0,
+   "withHerName": 1
+  }
+ },
+ "delete: her account": {
+  "status": 200,
+  "body": {
+   "data": null,
+   "message": "Your account has been deleted",
+   "success": true
+  }
+ },
+ "delete: the admin log no longer names her": {
+  "status": 200,
+  "body": {
+   "deletedLater": 1,
+   "withHerName": 0
+  }
+ },
+ "password: wrong one for a confirmation code (1)": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "password",
+     "message": "Password is incorrect"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "password: wrong one for a confirmation code (2)": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "password",
+     "message": "Password is incorrect"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "password: wrong one for a confirmation code (3)": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "password",
+     "message": "Password is incorrect"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "password: wrong one for a confirmation code (4)": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "password",
+     "message": "Password is incorrect"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "password: wrong one for a confirmation code (5)": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "password",
+     "message": "Password is incorrect"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "password: wrong one for a confirmation code (6)": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "password",
+     "message": "Password is incorrect"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "password: wrong one for a confirmation code (7)": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "password",
+     "message": "Password is incorrect"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "password: wrong one for a confirmation code (8)": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "password",
+     "message": "Password is incorrect"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "password: wrong one for a confirmation code (9)": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "password",
+     "message": "Password is incorrect"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "password: wrong one for a confirmation code (10)": {
+  "status": 400,
+  "body": {
+   "code": "BAD_REQUEST",
+   "details": [
+    {
+     "field": "password",
+     "message": "Password is incorrect"
+    }
+   ],
+   "message": "Validation failed",
+   "success": false
+  }
+ },
+ "password: wrong one for a confirmation code (11)": {
+  "status": 429,
+  "body": {
+   "code": "TOO_MANY_REQUESTS",
+   "message": "Too many wrong passwords. Wait 15 minutes and try again.",
+   "success": false
+  }
+ },
+ "password: deleting the account is locked too": {
+  "status": 429,
+  "body": {
+   "code": "TOO_MANY_REQUESTS",
+   "message": "Too many wrong passwords. Wait 15 minutes and try again.",
+   "success": false
+  }
+ },
+ "password: and so is signing in": {
+  "status": 429,
+  "body": {
+   "code": "TOO_MANY_REQUESTS",
+   "message": "Too many wrong passwords. Wait 15 minutes and try again.",
+   "success": false
+  }
+ }
+}

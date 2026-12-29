@@ -3,7 +3,7 @@ import { Button } from '../ui/Button'
 import { StopField } from './StopField'
 import { newRouteStopRow } from './opsUtils'
 import '../admin/admin-ui.css' // .adm-act buttons
-import '../../pages/admin/admin-ops.css'
+import './admin-ops.css'
 
 function Endpoint({ seq, stop, km, end, missing }) {
   return (

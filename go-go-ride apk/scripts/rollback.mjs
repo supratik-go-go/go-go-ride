@@ -22,8 +22,8 @@ const stop = (message) => {
 }
 
 // Code that goes back. Build numbers, the signing key and published APKs are left alone.
-const APP_PATHS = ['go-go-ride apk/src', 'go-go-ride apk/index.html', 'go-go-ride apk/public', 'go-go-ride apk/package.json', 'go-go-ride apk/package-lock.json']
-const SERVER_PATHS = ['backend-node/src', 'backend-node/package.json', 'backend-node/package-lock.json', 'backend-node/public/index.html', 'backend-node/public/privacy.html', 'backend-node/public/assets']
+const APP_PATHS = ['go-go-ride apk/src', 'go-go-ride apk/index.html', 'go-go-ride apk/public', 'go-go-ride apk/vite.config.js', 'go-go-ride apk/package.json', 'go-go-ride apk/package-lock.json']
+const SERVER_PATHS = ['backend-node/server.js', 'backend-node/src', 'backend-node/scripts', 'backend-node/tests', 'backend-node/package.json', 'backend-node/package-lock.json', 'backend-node/public/index.html', 'backend-node/public/privacy.html', 'backend-node/public/assets']
 
 const changed = (tag, paths) => git('diff', '--name-only', tag, 'HEAD', '--', ...paths) !== ''
 

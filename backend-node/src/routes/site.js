@@ -1,4 +1,4 @@
-// The public pages of go-goride.com: the download page, About, Contact, Terms and Privacy.
+// The public pages of go-goride.com: the download page, About, Contact, Terms, Privacy and Delete account.
 // Contact details and the facts for search engines and AI tools (JSON-LD) are written into the page
 // here, because those readers don't run the page's scripts.
 import { Router } from 'express'
@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { config } from '../config.js'
+import { PAGE_POLICY } from '../middleware/securityHeaders.js'
 import { loadSettings } from '../serialize.js'
 
 const SITE = 'https://go-goride.com'
@@ -14,10 +15,12 @@ const page = (name) => readFileSync(join(config.publicDir, name), 'utf8')
 // With the day each page's text last changed, for the sitemap.
 const PAGES = {
   '/': [page('index.html'), '2026-12-27'],
-  '/about': [page('about.html'), '2026-12-27'],
+  '/about': [page('about.html'), '2026-12-29'],
   '/contact': [page('contact.html'), '2026-12-27'],
-  '/terms': [page('terms.html'), '2026-12-27'],
-  '/privacy': [page('privacy.html'), '2026-12-27'],
+  '/terms': [page('terms.html'), '2026-12-29'],
+  '/privacy': [page('privacy.html'), '2026-12-29'],
+  // Google Play asks for a page about deleting the account that works without the app.
+  '/delete-account': [page('delete-account.html'), '2026-12-29'],
 }
 const HOME_MARKDOWN = page('index.md')
 
@@ -97,6 +100,7 @@ for (const [path, [html]] of Object.entries(PAGES)) {
   router.get(path, async (req, res) => {
     // Hostinger's cache keeps one copy per address, so it could hand the Markdown copy to a browser.
     res.set('Cache-Control', 'private, no-cache')
+    res.set('Content-Security-Policy', PAGE_POLICY)
     if (path === '/') {
       res.set('Link', '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"')
       res.vary('Accept')

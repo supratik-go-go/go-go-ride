@@ -1,5 +1,5 @@
 // Online carrom. The server plays out every shot itself, so neither phone can fake where the coins went.
-import { ApiError } from '../errors.js'
+import { ApiError } from '../utils/errors.js'
 
 const SIZE = 1000
 const CENTRE = SIZE / 2

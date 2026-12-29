@@ -12,7 +12,7 @@ import {
 import { StopInput } from '../navigation/SearchBar'
 import { DAY_ORDER } from './ownerUtils'
 import { LABELS, to12h } from '../../utils/format'
-import '../../pages/owner/owner.css'
+import './owner.css'
 
 const cx = (...c) => c.filter(Boolean).join(' ')
 

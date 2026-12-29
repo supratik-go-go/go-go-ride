@@ -3,8 +3,8 @@ setlocal EnableExtensions
 title GO-GO Ride - make Hostinger API package
 cd /d "%~dp0"
 
-rem Creates gogoride-api.zip: the Node.js API + a copy of the current database,
-rem ready to upload to Hostinger (Websites - Create Website - Web App - Upload).
+rem Creates gogoride-api.zip: the Node.js API and the download page, ready to upload to Hostinger
+rem (Websites - the app - Settings and Redeploy). The live data stays in MySQL and is not touched.
 
 set "API=%~dp0..\backend-node"
 set "STAGE=%~dp0build\gogoride-api"
@@ -17,19 +17,10 @@ echo.
 
 where node >nul 2>nul || (echo  Node.js is not installed. & goto :fail)
 
-echo  [1/3] Copying today's database and uploads as the starter data...
-pushd "%API%"
-call node scripts\make-starter.mjs
-if errorlevel 1 (
-  popd
-  goto :fail
-)
-popd
-
-echo  [2/3] Collecting the app files (without node_modules, local data and .env)...
+echo  [1/2] Collecting the app files (without node_modules, tests, local data and .env)...
 if exist "%~dp0build" rmdir /s /q "%~dp0build"
 mkdir "%STAGE%" || goto :fail
-robocopy "%API%" "%STAGE%" /E /XD node_modules data .git /XF .env *.log /NFL /NDL /NJH /NJS /NP >nul
+robocopy "%API%" "%STAGE%" /E /XD node_modules data seed tests .git /XF .env *.env *.log /NFL /NDL /NJH /NJS /NP >nul
 if errorlevel 8 goto :fail
 
 rem ------------------------------------------------------------ the app for the download page
@@ -52,7 +43,7 @@ if exist "%APK%" (
   echo  [info]  No GO-GO-Ride.apk yet - the download page will say "coming soon".
 )
 
-echo  [3/3] Creating gogoride-api.zip...
+echo  [2/2] Creating gogoride-api.zip...
 if exist "gogoride-api.zip" del /q "gogoride-api.zip"
 rem tar writes forward-slash paths, which the Linux server expects.
 tar -a -c -f "gogoride-api.zip" -C "%STAGE%" .

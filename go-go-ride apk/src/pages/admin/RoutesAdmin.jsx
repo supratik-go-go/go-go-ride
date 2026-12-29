@@ -12,7 +12,7 @@ import { stopPoint } from '../../services/locationService'
 import { exportCsv } from '../../utils/csv'
 import { label, todayISO } from '../../utils/format'
 import './admin.css'
-import './admin-ops.css'
+import '../../components/admin-ops/admin-ops.css'
 
 const TABS = [
   { value: '', label: 'All Routes' },

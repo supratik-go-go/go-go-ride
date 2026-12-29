@@ -24,9 +24,9 @@ import heroBus from '../../assets/brand/hero-bus.jpg'
 import heroCity from '../../assets/brand/hero-city.jpg'
 import logoWordmark from '../../assets/brand/logo-wordmark.png'
 import logoFull from '../../assets/brand/logo-full.png'
-import { PlatformStats } from './publicShared'
-import { GoogleButton } from '../auth/GoogleButton'
-import { useMediaQuery } from './useMediaQuery'
+import { PlatformStats } from '../../components/public/publicShared'
+import { GoogleButton } from '../../components/auth/GoogleButton'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 import './public.css'
 
 /** Phones get the app splash (design 02); tablets and desktops get the website home (design 09). */
@@ -324,6 +324,7 @@ function MobileSplash() {
             </Link>
           </div>
         )}
+        {!isAuthenticated && <p className="pub-splash-terms">By signing in you agree to our terms of use and privacy policy.</p>}
         <div className="pub-modes" aria-hidden="true">
           {MODES.map(({ label, icon: Icon, tone }) => (
             <span key={label} className={`pub-mode ${tone}`}>

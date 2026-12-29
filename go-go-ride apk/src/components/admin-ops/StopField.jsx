@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 import { StopInput } from '../navigation/SearchBar'
-import '../../pages/admin/admin-ops.css'
+import './admin-ops.css'
 
 const cx = (...c) => c.filter(Boolean).join(' ')
 

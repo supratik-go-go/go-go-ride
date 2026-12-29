@@ -7,6 +7,20 @@ Tick a box by changing `- [ ]` to `- [x]`, then run `push-to-github.bat`.
 
 ---
 
+## Google Play (from 2026-12-29)
+
+Everything for Google Play is in `play-store/`; start with `play-store/1-STEPS.md`. Made by Claude: app v1.18 (`GO-GO-Ride.aab`), store texts, form answers, pictures, the delete-account page.
+
+- [ ] **Owner, first: copy the signing key and `production-secrets.txt` off the D: pen drive** (it is failing; see "Now" below for the two paths). Without the key the app can never be updated again
+- [x] Security review of the server and the app, holes closed and tested (2026-12-29); folders tidied
+- [x] "Take a Photo" opens the camera on Android 11 and newer (it opened the gallery)
+- [x] v1.18 pushed to the live server (2026-12-29; Google opens https://go-goride.com/delete-account)
+- [ ] Owner: Admin → Settings: real support phone and email. The app shows the sample number +91 98300 00000 as "GO-GO Ride Helpline", so users may be calling a stranger
+- [ ] Owner: open the developer account (US$25, identity check takes days)
+- [ ] Owner: 15 to 20 people with Gmail addresses for the 14-day test (at least 12 must stay)
+- [ ] Owner: at "App signing" in Play Console, stop and send Claude a screenshot
+- [ ] Owner: check Admin → Reported Posts every day or two once v1.18 is live
+
 ## App v1.17 (2026-12-26)
 
 - [x] New Game page: Play Zone and Scoreboard tabs; Chess, Ludo, Call Break, 29 and Carrom each with Offline (computer), Online and Create room
@@ -31,7 +45,7 @@ Tick a box by changing `- [ ]` to `- [x]`, then run `push-to-github.bat`.
 - [x] SOS 1 Click Help: smaller SOS button, no Call 112 button, the contact form opens only on "Add contact"
 - [x] The 23 left-out buses (5,867 became 5,890)
 - [x] Owner: tried v1.17 on a real phone (2026-12-27): works well
-- [x] Owner: hPanel > AI readiness > Scan again: 89 on 2026-12-27 (was 36). Next: dates in the sitemap (done in the same update); real phone, email and address in Admin > Settings; links to social pages if there are any
+- [x] Owner: hPanel > AI readiness > Scan again: 92 on 2026-12-27 (was 36). Left: real phone, email and address in Admin > Settings; links to social pages if there are any
 
 ## New bus list (2026-12-26)
 
@@ -55,7 +69,7 @@ Tick a box by changing `- [ ]` to `- [x]`, then run `push-to-github.bat`.
 - [ ] Back up the app signing key to USB / Google Drive (NOT GitHub):
   `go-go-ride apk\android\keystore\` and `go-go-ride apk\android\keystore.properties`
 - [ ] Back up `deploy-hostinger-cloud\production-secrets.txt` the same way
-- [ ] Check both GitHub repos are **Private** (repo → Settings)
+- [ ] **Make both GitHub repos Private** (they are public, checked 2026-12-29): github.com → the repo → Settings → bottom of the page → Change visibility → Make private. Old versions of the notes hold the owner's own number. Hostinger keeps deploying if its GitHub connection has access; check https://go-goride.com/api/health after the next push
 - [x] Demo accounts blocked on the live server (2026-11-25); deleted at the MySQL switch
 - [x] Live server moved to MySQL (2026-11-25): demo data removed, 1,092 buses from the Excel file loaded
 - [ ] Owner: sign in with your own number and your password, check it works, then delete `backend-node\data\YOUR-TEMPORARY-PASSWORD.txt`
@@ -76,15 +90,15 @@ Auto-deploy is connected to `supratik-go-go/go-go-ride`, branch **main**, root d
 
 ## Decisions — owner
 
-- [ ] Google Play Store? If yes: create a developer account at play.google.com/console (US$25, identity check takes days)
+- [x] Google Play Store: yes (2026-12-29), see "Google Play" at the top
 - [ ] iPhone launch: the project is ready, see `go-go-ride apk\IOS.md`. Needs a Mac and an Apple Developer account (US$99 per year)
 - [x] OTP: decided 2026-11-28: no phone of the owner's may be involved and it must be free, so Forgot password sends a code by **email** (v1.13). An SMS OTP to the user's number always costs the sender (receiving is free in India), so it would need a paid SMS company; Truecaller (free missed-call check) is the option if many users have no email. The v1.12 SMS check (user texts the owner's phone) stays built but switched off
 
 ## Track Live map (2026-12-11)
 
 - "Map not available for this route" came from the stops: only 17 of 701 had a map location. Claude looked up the rest on OpenStreetMap and kept only places that fit the bus times to the stops next to them
-- [ ] Owner: run `docs/stop-locations-2026-12-11.sql` in hPanel → Databases → phpMyAdmin → SQL (paste all, press Go). It adds 382 stop locations and never changes one an admin set. Safe to run twice. Works for v1.14 phones right away
-- [ ] Owner or admins: add the stops OpenStreetMap doesn't know, busiest first, from `docs/stop-locations-to-check.md` (Mechogram, Goura and Sultannagar are on almost 500 buses): Admin → Bus Stops → Edit → click the place on the map → Save
+- [ ] Owner: run `docs/bus-stops/stop-locations-2026-12-11.sql` in hPanel → Databases → phpMyAdmin → SQL (paste all, press Go). It adds 382 stop locations and never changes one an admin set. Safe to run twice. Works for v1.14 phones right away
+- [ ] Owner or admins: add the stops OpenStreetMap doesn't know, busiest first, from `docs/bus-stops/stop-locations-to-check.md` (Mechogram, Goura and Sultannagar are on almost 500 buses): Admin → Bus Stops → Edit → click the place on the map → Save
 - Came with app v1.15 (released 2026-12-11; test it on a phone): Bus Details, Track Live and Set Alarm follow the searched direction (Howrah → Chandrakona Town lists Howrah first); Bus Details marks where the bus should be now (green on the road, red not running); Track Live moves the bus dot between the nearest stops that are on the map; the orange "Your trip" chip and the "Next: 06:27 AM" chip are gone from the search results, and View Details sits on the line of the three times (owner: they took too much space on a phone); a known fare shows under the rating. Local Vehicle (owner's design): a green "Book my TOTO / CAR / TOURIST BUS" box with REGISTER NOW for each type, search by Area or Driver Name (or by voice with the mic) and PIN Code with a red Search button, all in a tighter, smarter look; the "Drive a toto... Join" box and the Verified / 4★ filters are gone. Service areas (owner's plan): a Toto/Auto driver lists the places and PIN codes they serve, a Car driver localities, bus stops or districts, a Tourist Bus its districts; passengers find them by any of those (and by vehicle number), with nearby PIN codes shown when nobody is in the exact one. Drivers add up to 4 photos. Admins have Add Driver and Edit in Admin → Local Vehicles. Ratings come after the ride: after an alarm or Track Live (bus) or Call Driver (toto, car, tourist bus) the app asks "How was your ride?" with stars out of 5 and optional feedback; the rating shows on the cards ("4.7/5"), the feedback on Details, best rated first. Morning quote: every phone shows a good-morning quote at 5 AM (Bengali and English take turns; festivals and special days on their date), silently, and tapping it opens the quote with a WhatsApp share; it can be turned off in Settings → Notifications; admins keep the list in Admin → Morning Quotes. Four new database tables, added on their own when the server starts
 - Real GPS (a phone on the bus sending its position) is not built; everything is worked out from the timetable
 - Came with app v1.15 build 17 (a patch of v1.15, same name, released 2026-12-11; phones on build 16 get the update popup): smaller bus result cards (no "Bus route" word, no "Schedules shown for" box, smaller Add Bus button); Add Bus on the results opens the bus form directly, with an optional Bus & Ticket Photos part (Bus Photo and Bus Ticket: Take a Photo or From Gallery). The photos show in Admin → Ticket & Bus Photos with the bus they came with, and a link to Bus Requests. A new `kind` column on `ticket_photos`, added on its own when the server starts
@@ -96,7 +110,7 @@ Auto-deploy is connected to `supratik-go-go/go-go-ride`, branch **main**, root d
 - [ ] Owner: after updating, stay signed in overnight and check the app is still signed in the next morning
 - Search with only "To" filled in showed every bus; now only buses that stop there. "Only one bus" for a place is usually two stop names for one place: join them with Same place (e.g. Chandrakona into Chandrakona Town)
 - Home: "Use my location" (target) moved to the left of From, in place of the blue pin; more space between From and To so the swap button no longer covers the icons (rebuilt as 1.14, versionCode 15)
-- [x] Owner ran `docs/join-stops-2026-12-07.sql` in phpMyAdmin on 2026-12-07 (Sultan Nagar, Kharagpur, Bisnupur, Chandrakona, Howrah Station, Bankura, Khargapur ST joined into the names the owner chose; old names still find them). Checked live: 701 stops
+- [x] Owner ran `docs/bus-stops/join-stops-2026-12-07.sql` in phpMyAdmin on 2026-12-07 (Sultan Nagar, Kharagpur, Bisnupur, Chandrakona, Howrah Station, Bankura, Khargapur ST joined into the names the owner chose; old names still find them). Checked live: 701 stops
 - Home: "From" / "To" beside the boxes ("Enter Start Point" / "Enter End Point"), a "Quick Service :-" heading, a new box (আপনার দেওয়া তথ্য সাহায্য করবে হাজারো যাত্রীকে।, Missing Bus Info.. / Missing Bus Route Info.. with green + Add, Just Upload your Ticket photo); the Local Vehicle section removed from Home (the bottom tab stays)
 - Bus Details: the bus name in the badge and its number as a number plate under the route (nothing when it has none); the six-square facts box and the owner notice removed; "+ Add Alarm" (red bell, এখন যাত্রা হবে নিশ্চিন্তে) in the contact card; a "ভায়া :-" box with every stop on the way; User Rating moved under it
 
@@ -116,7 +130,7 @@ Auto-deploy is connected to `supratik-go-go/go-go-ride`, branch **main**, root d
 7. Fixes from the security and code review (2026-11-28, notes in the git-ignored `private/` folder): only an admin picks a ride's driver (any user's phone and email could be read), public bus pages hide who added the bus, emails are confirmed with a code before Forgot password uses them (`POST /users/me/email/code`, `/users/me/email/confirm`, column `users.email_confirmed_at`, table `email_codes`), reset codes capped per hour and day and each guess counted first, 10 wrong passwords per account per 15 minutes, the photo address can only be removed (old photos deleted on replace, uploads 30 an hour), game rooms locked while they change (points were sometimes counted twice), a typed stop name prefers the exact name and the busiest stop, the stop page reads its buses in 2 queries
 8. Home: the app version (e.g. v1.13) shows next to the notification bell
 9. Same place: Admin > Bus Stops > "Same place as..." joins two names for one place (Chandrakona into Chandrakona Town); the joined name stays as an other name for search, voice search and the Excel import
-- [ ] Owner: go through `docs/stop-pairs-to-check.md` (39 possible pairs) and join the ones that are really one place
+- [ ] Owner: go through `docs/bus-stops/stop-pairs-to-check.md` (39 possible pairs) and join the ones that are really one place
 
 ## App v1.12 — mobile number check by SMS (2026-11-27)
 
@@ -147,17 +161,18 @@ v1.9 released 2026-11-25 (1, 6, 7, 8 and the search-card fixes). v1.10 and v1.11
 
 ## Development backlog — Claude
 
-- [ ] Merge the request-checking code into one module: `validate.js`, `pyfields.js`, `pyvalidate.js`, `services/pydantic.js` and the copy inside `routes/admin.js` (about 1,000 lines). `node scripts/api-check.mjs` guards every message
-- [ ] Split the largest route files (`admin.js`, `buses.js`, `network.js`, `cars.js`) into routes (addresses) + services (logic) + data (SQL)
+- [ ] Merge the request-checking code into one module: `validate.js`, `pyfields.js`, `pyvalidate.js`, `pydantic.js` and `adminFields.js` in `src/validation` (about 1,000 lines). `node tests/api-check.mjs` guards every message
+- [x] Split the largest route files (2026-12-29: 16 files became 28, one per job; `routes/buses.js` is the longest left)
 - [ ] Serve the API at `/api/v1` as well as `/api` (installed phones keep using `/api`)
 - [ ] Fix whatever the phone test finds
-- [ ] Play Store release: signed app bundle (.aab), listing text, screenshots, data-safety answers
+- [x] Play Store release: signed app bundle (.aab), listing text, screenshots, data-safety answers (2026-12-29, `play-store/`)
 - [ ] Computer players for empty seats, so Call Break and 29 can start without 4 people online
 - [ ] Bengali language for the whole app (owner to decide how much)
 - [ ] How to Use video: owner to record it, then set `VIDEO_URL` in `go-go-ride apk/src/pages/passenger/HowToUse.jsx`
 - [ ] Hold the app's first release of a new game until phones have updated: an old app opening a new game's friend code will fail
 - [ ] Check the server alarm scheduler: Hostinger stops idle apps, so background timers can miss their time. Phone reminders are not affected
-- [ ] When the app moves to Google Play: send the update popup to the Play listing instead of the APK download
+- [ ] When the app is live on Google Play: in the APK version, send the update popup to the Play listing instead of the APK download (the Play version has no popup)
+- [ ] Bus Details: a one-word bus name of 8 letters or more breaks in the blue badge on a narrow phone ("LALPARU / L")
 - [ ] Running Car shows "Live" when only past rides exist — count future rides only
 - [ ] Review phase 3 (the phone app) and phase 4 (look and ease of use); phases 1-2 are in `private/`, and their nice-to-have items are still open there
 - [ ] Owners cannot resubmit a rejected bus — move it back to "Under review" when edited
@@ -167,7 +182,8 @@ v1.9 released 2026-11-25 (1, 6, 7, 8 and the search-card fixes). v1.10 and v1.11
 
 ## Routine — owner
 
-- [ ] Weekly: hPanel → File Manager → `gogoride-data/gogoride.db` → Download (database backup)
+- [ ] Weekly: hPanel → Databases → phpMyAdmin → the database → **Export** → Go (this is the live data since 2026-11-25; the old `gogoride.db` file is **not** updated any more). Keep the file private
+- [ ] Monthly: hPanel → File Manager → `gogoride-data/uploads` → Download (people's photos)
 
 ---
 
@@ -178,7 +194,7 @@ Hostinger deploys automatically from GitHub (`main` branch, folder `backend-node
 **Backend change** (`backend-node/`):
 1. Make the change and test locally.
 2. `push-to-github.bat` → describe the change. Hostinger rebuilds and restarts the API by itself (1–3 minutes).
-3. Check https://go-goride.com/api/health. Live data in `~/gogoride-data` is never touched.
+3. Check https://go-goride.com/api/health. Live data (MySQL and `~/gogoride-data`) is never touched.
 
 **App change** (`go-go-ride apk/`): double-click **`release-app.bat`**. It asks for the new version number and one line for users, builds the APK (15–25 minutes), then publishes when you type YES. If the build fails, run it again: it reuses the same version.
 

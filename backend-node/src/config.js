@@ -26,12 +26,14 @@ const resolve = (p) => {
   return path.isAbsolute(p) ? p : path.resolve(ROOT, p)
 }
 
-const environment = env('ENVIRONMENT', 'development')
-const isProd = environment === 'production'
+// Local runs say so (ENVIRONMENT, or the test database file). Everything else, a typing mistake in
+// hPanel included, counts as the live server: codes are never shown and the limits are on.
+const environment = env('ENVIRONMENT', process.env.MYSQL_ENV_FILE ? 'development' : 'production').trim().toLowerCase()
+const isProd = !['development', 'test'].includes(environment)
 
 export const config = {
   environment,
-  isProd: environment === 'production',
+  isProd,
   port: num('PORT', 8000),
   apiPrefix: '/api',
   corsOrigins: env('CORS_ORIGINS', 'https://localhost,capacitor://localhost,http://localhost:5173')
@@ -65,7 +67,7 @@ export const config = {
   otpExpiryMinutes: num('OTP_EXPIRY_MINUTES', 5),
   otpMaxAttempts: num('OTP_MAX_ATTEMPTS', 5),
   // Never leak the OTP in production, whatever the flag says.
-  echoOtp: bool('OTP_DEV_ECHO', 'true') && environment !== 'production',
+  echoOtp: bool('OTP_DEV_ECHO', 'true') && !isProd,
 
   // Mobile number checks cost GO-GO Ride nothing: the person texts a code from their own number to
   // the owner's phone (receiveNumber), whose free "SMS Gateway for Android" app (cloud mode,
@@ -110,6 +112,12 @@ export const config = {
 // The secret part of the address the SMS phone posts to: made from the JWT secret unless set.
 config.sms.webhookKey ||= createHmac('sha256', config.jwtAccessSecret).update('sms-webhook').digest('hex').slice(0, 32)
 
-if (config.isProd && config.jwtAccessSecret.startsWith('change-me')) {
-  console.warn('[config] WARNING: set JWT_ACCESS_SECRET / JWT_REFRESH_SECRET to long random values in production')
+/** Why the live server must not take calls, or null: with a secret anyone can read here, anyone could sign in as an admin. */
+config.problem = null
+if (config.isProd) {
+  const secrets = { JWT_ACCESS_SECRET: config.jwtAccessSecret, JWT_REFRESH_SECRET: config.jwtRefreshSecret }
+  for (const [key, value] of Object.entries(secrets)) {
+    if (value.startsWith('change-me')) config.problem ??= `${key} is not set (hPanel > Environment variables)`
+    else if (value.length < 32) console.warn(`[config] WARNING: ${key} is short; use at least 32 random letters`)
+  }
 }

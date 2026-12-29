@@ -3,9 +3,9 @@
 // Driver. Once the ride should be over the app asks for a rating, and only people with a finished
 // ride can rate (owner, 2026-12-11: ratings come after the ride, so they can be trusted).
 import { all, at, day, get, insert, run, scalar } from '../db.js'
-import { newId } from '../ids.js'
-import { isAdmin } from '../auth.js'
-import { dateOnly, isoZ, toMinutes, todayMs } from '../time.js'
+import { newId } from '../utils/ids.js'
+import { isAdmin } from '../middleware/auth.js'
+import { dateOnly, isoZ, toMinutes, todayMs } from '../utils/time.js'
 import { findLeg, tripsOf } from './buses.js'
 
 const IST_MINUTES = 330

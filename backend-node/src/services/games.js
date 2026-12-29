@@ -3,13 +3,13 @@
 // noticed on the next request instead of by a timer.
 import crypto from 'node:crypto'
 import { all, at, byId, get, insert, like, run, scalar, tx, update } from '../db.js'
-import { ApiError } from '../errors.js'
+import { ApiError } from '../utils/errors.js'
 import { callbreak } from '../games/callbreak.js'
 import { carrom } from '../games/carrom.js'
 import { chess } from '../games/chess.js'
 import { ludo } from '../games/ludo.js'
 import { twentynine } from '../games/twentynine.js'
-import { newId } from '../ids.js'
+import { newId } from '../utils/ids.js'
 
 export const GAMES = { chess, ludo, callbreak, twentynine, carrom }
 

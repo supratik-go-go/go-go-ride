@@ -8,7 +8,7 @@ import { Input } from '../ui/Input'
 import { useToast } from '../../context/ToastContext'
 import { DEFAULT_CENTER, locationService } from '../../services/locationService'
 import { roundCoord, toNumber } from './opsUtils'
-import '../../pages/admin/admin-ops.css'
+import './admin-ops.css'
 
 const pinIcon = L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 30], html: '<div class="ops-pin"></div>' })
 

@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, BusFront, ChevronRight, Hash, Search, Waypoints, X } from 'lucide-react'
 import { useToast } from '../ui'
 import { profileService } from '../../services'
-import { searchHref } from '../../pages/account/accountUtils'
+import { searchHref } from '../account/accountUtils'
 import { parseTimestamp, relativeDayLabel, timeAgo, toISODate } from '../../utils/format'
 import { localSearches, removeLocalSearch } from '../../utils/localSearches'
 

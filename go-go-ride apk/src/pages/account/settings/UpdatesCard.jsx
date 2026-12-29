@@ -2,19 +2,21 @@ import { useCallback, useEffect, useState } from 'react'
 import { CheckCircle2, Download, Globe, RefreshCw, Smartphone } from 'lucide-react'
 import { assetUrl } from '../../../api/client'
 import { Button, Card, ErrorState, Spinner } from '../../../components/ui'
-import { platform } from '../../../native/platform'
+import { PLAY_BUILD, PLAY_URL, platform } from '../../../native/platform'
 import { checkForUpdate } from '../../../native/UpdatePrompt'
 
 const APP_VERSION = __APP_VERSION__
 
 /**
  * Installed version and, on Android, a check against the server (same check as the update popup).
- * iPhones update from the App Store, and the web version is always the newest.
+ * The Google Play version and iPhones update from their store, and the web version is always the newest.
  */
 export function UpdatesCard() {
   const os = platform()
   const android = os === 'android'
-  const [state, setState] = useState({ checking: android, result: null, error: null })
+  const play = android && PLAY_BUILD
+  const checks = android && !play
+  const [state, setState] = useState({ checking: checks, result: null, error: null })
 
   const load = useCallback(async () => {
     try {
@@ -25,8 +27,8 @@ export function UpdatesCard() {
   }, [])
 
   useEffect(() => {
-    if (android) load()
-  }, [android, load])
+    if (checks) load()
+  }, [checks, load])
 
   const check = () => {
     setState((s) => ({ ...s, checking: true, error: null }))
@@ -47,7 +49,14 @@ export function UpdatesCard() {
         </div>
       </div>
 
-      {!android ? (
+      {play ? (
+        <div className="stack" style={{ '--gap': '12px' }}>
+          <p className="text-sm text-2">Updates come from Google Play. Your phone installs them by itself, or you can look for a new version there.</p>
+          <Button href={PLAY_URL} target="_blank" rel="noopener noreferrer" variant="outline" icon={<RefreshCw size={16} />} style={{ alignSelf: 'flex-start' }}>
+            Open Google Play
+          </Button>
+        </div>
+      ) : !android ? (
         <p className="text-sm text-2">
           {os === 'ios'
             ? 'Updates for iPhone come from the App Store. Open the App Store and check Updates to get the newest version.'

@@ -2,7 +2,7 @@
 // forgot-password codes.
 import nodemailer from 'nodemailer'
 import { config } from '../config.js'
-import { ApiError } from '../errors.js'
+import { ApiError } from '../utils/errors.js'
 
 export const mailReady = () => Boolean(config.mail.host && config.mail.user && config.mail.password)
 

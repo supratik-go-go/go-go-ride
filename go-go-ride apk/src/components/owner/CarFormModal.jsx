@@ -8,7 +8,7 @@ import { Button, Input, Modal, useToast } from '../ui'
 import { isValidPhone } from '../../utils/format'
 import { IMAGE_ACCEPT, cleanMessage, serverFieldErrors, validateUpload } from './ownerUtils'
 import { TagInput } from './TagInput'
-import '../../pages/owner/owner.css'
+import './owner.css'
 
 const MAX_PHOTOS = 4
 const PIN_CODE = /^[1-9]\d{5}$/

@@ -18,7 +18,7 @@ import {
 import { useAsync } from '../../hooks/useAsync'
 import { alarmService } from '../../services'
 import { busBadge, formatDate, formatDateTime, relativeDayLabel } from '../../utils/format'
-import { AccountPage } from './accountShared'
+import { AccountPage } from '../../components/account/accountShared'
 
 const LEADS = [
   { value: 30, label: '30 min' },

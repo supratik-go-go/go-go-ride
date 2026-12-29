@@ -1,17 +1,20 @@
 import { useEffect, useState } from 'react'
-import { LogIn, MessageSquareText, Send } from 'lucide-react'
+import { Flag, LogIn, MessageSquareText, Send } from 'lucide-react'
 import { Avatar, StarRating } from '../ui/Misc'
 import { Button } from '../ui/Button'
 import { Textarea } from '../ui/Input'
 import { EmptyState } from '../ui/States'
 import { timeAgo } from '../../utils/format'
+import { blockedPeople, blockPerson, unblockPeople } from '../../utils/blockedPeople'
 import { useAuth } from '../../context/AuthContext'
-import { useRequireLogin } from './helpers'
+import { useToast } from '../../context/ToastContext'
+import { firstName, useRequireLogin } from './helpers'
+import { ReportModal } from './ReportModal'
 import './passenger-ui.css'
 
 const RATING_WORDS = ['', 'Poor', 'Below average', 'Good', 'Very good', 'Excellent']
 
-export function ReviewItem({ review, mine }) {
+export function ReviewItem({ review, mine, reported, onReport }) {
   const name = review.user?.name || 'GO-GO Ride user'
   return (
     <li className="px-review">
@@ -26,23 +29,68 @@ export function ReviewItem({ review, mine }) {
         </div>
         <StarRating value={review.rating} size={14} />
         {review.comment && <p className="px-review-comment">{review.comment}</p>}
+        {reported ? (
+          <span className="px-review-report">Reported. Our team will check it.</span>
+        ) : (
+          onReport && (
+            <button type="button" className="px-review-report" onClick={() => onReport(review)}>
+              <Flag size={13} aria-hidden="true" /> Report or block
+            </button>
+          )
+        )}
       </div>
     </li>
   )
 }
 
-/** Plain list of reviews with an empty state. */
+/** List of reviews with an empty state. Reviews by people blocked on this phone are left out. */
 export function ReviewList({ reviews, emptyMessage = 'Be the first to share your experience.' }) {
   const { user } = useAuth()
+  const toast = useToast()
+  const [blocked, setBlocked] = useState(blockedPeople)
+  const [reporting, setReporting] = useState(null)
+  const [reported, setReported] = useState([])
   if (!reviews?.length) {
     return <EmptyState compact icon={<MessageSquareText size={24} />} title="No reviews yet" message={emptyMessage} />
   }
+  const mine = (r) => Boolean(user && r.user?.id === user.id)
+  const isHidden = (r) => blocked.includes(r.user?.id) && !mine(r)
+  const hidden = reviews.filter(isHidden)
+  const block = () => {
+    setBlocked(blockPerson(reporting.user.id))
+    setReporting(null)
+    toast.success("Blocked. You won't see this person's reviews on this phone.")
+  }
+
   return (
-    <ul className="list" style={{ margin: 0, padding: 0, listStyle: 'none' }}>
-      {reviews.map((r) => (
-        <ReviewItem key={r.id} review={r} mine={user && r.user?.id === user.id} />
-      ))}
-    </ul>
+    <>
+      <ul className="list" style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+        {reviews
+          .filter((r) => !isHidden(r))
+          .map((r) => (
+            <ReviewItem key={r.id} review={r} mine={mine(r)} reported={reported.includes(r.id)} onReport={mine(r) ? null : setReporting} />
+          ))}
+      </ul>
+      {hidden.length > 0 && (
+        <p className="text-xs text-muted">
+          {hidden.length} {hidden.length === 1 ? 'review' : 'reviews'} hidden, by people you blocked.{' '}
+          <button type="button" className="link-btn" onClick={() => setBlocked(unblockPeople(hidden.map((r) => r.user.id)))}>
+            Unblock
+          </button>
+        </p>
+      )}
+      {reporting && (
+        <ReportModal
+          kind="REVIEW"
+          id={reporting.id}
+          title="Report this review"
+          name={firstName(reporting.user?.name) || 'this person'}
+          onClose={() => setReporting(null)}
+          onReported={() => setReported((ids) => [...ids, reporting.id])}
+          onBlock={reporting.user?.id ? block : null}
+        />
+      )}
+    </>
   )
 }
 

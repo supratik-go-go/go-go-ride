@@ -1,7 +1,7 @@
 # GO-GO Ride frontend — developer conventions
 
 React 19 + Vite 8 (JavaScript/JSX), React Router 7, Leaflet maps, Recharts, lucide-react icons.
-Everything is wired to the real FastAPI backend — **there is no mock data anywhere**.
+Everything is wired to the real API (`backend-node`) — **there is no mock data anywhere**.
 
 ## Running
 
@@ -33,7 +33,9 @@ Vite proxies `/api` and `/uploads` to `localhost:8000`, so code always calls rel
 | `src/components/navigation` | `Navbar`, `BottomNavigation`, `Sidebar`, `UserMenu`, `SearchBar`, `StopInput` (stop autocomplete) |
 | `src/components/map/MapView.jsx` | `MapView, BusMarker, StopMarker, UserMarker, RouteLine, FitBounds, FollowPoint` |
 | `src/layouts` | `PublicLayout`, `AppLayout` (bottom nav on phones), `AuthLayout`, `AdminLayout`; guards `RequireAuth`, `RequireRole`, `GuestOnly` |
-| `src/App.jsx` | All routes (lazy-loaded) |
+| `src/App.jsx` | All routes (lazy-loaded), in the order of the folders |
+| `src/pages/<area>/` | Screens only. Passenger screens are grouped: `buses`, `vehicles`, `games`, `safety`, `news` |
+| `src/components/<area>/` | Pieces of screens with their stylesheet. Components never import from `src/pages` |
 | `src/styles/global.css` | Design tokens + utility classes (`.card`, `.btn-*`, `.badge-*`, `.stack`, `.row`, `.grid-*`, `.alert-*`, `.table`, `.list-item`, `.icon-tile`, `.chip`, `.segmented`, `.soft-panel`, `.text-muted` …) |
 
 ## Rules
@@ -43,8 +45,9 @@ Vite proxies `/api` and `/uploads` to `localhost:8000`, so code always calls rel
 3. **Every data view handles loading, error and empty** (`DataState`, `DataTable`, `EmptyState`, `ErrorState`, skeletons).
 4. **Errors:** `ApiError.message` is user-facing; show it with `toast.error(err)`. For forms, map `err.fieldErrors` (`{ field: message }`) onto inputs.
 5. **Mobile first.** Phones are the primary target (this becomes the Play Store app). Test at 375 px. `AppLayout` already pads for the bottom nav. Desktop gets wider grids.
-6. **Styling:** use CSS variables from `global.css`. Each page area has its own stylesheet (`src/pages/<area>/<area>.css`) imported by its pages; class names are prefixed by area to avoid collisions.
+6. **Styling:** use CSS variables from `global.css`. Each area has its own stylesheet, beside its pages (`passenger.css`, `admin.css`, `public.css`) or its components (`auth.css`, `account.css`, `owner.css`); class names are prefixed by area to avoid collisions.
 7. **Uploaded files** come back as `/uploads/...` — wrap in `assetUrl()` before using as `src`/`href`.
 8. **Role gating** is UI-only (`useAuth().user.role`); the API re-checks every call.
 9. **OTP `devCode`** may only be shown when `import.meta.env.DEV` is true.
-10. `routeNumber` can be `null` (owner-submitted buses) — use `busBadge(bus)`.
+10. **Nothing from other websites** (scripts, fonts, frames) unless it is added to `pageRules` in `vite.config.js`; the built app blocks the rest.
+11. `routeNumber` can be `null` (owner-submitted buses) — use `busBadge(bus)`.

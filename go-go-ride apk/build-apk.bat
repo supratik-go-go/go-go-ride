@@ -7,6 +7,8 @@ rem Usage:
 rem   build-apk.bat                         uses the server in .env.production
 rem   build-apk.bat http://192.168.1.9:8000/api
 rem   build-apk.bat https://api.yourdomain.com/api
+rem For Google Play use build-play.bat in the main folder: it sets GOGO_STORE=play, which makes an
+rem .aab file for Play Console instead of the APK and leaves the download page alone.
 
 echo.
 echo  ===============================================
@@ -74,6 +76,16 @@ if /i "%VITE_ENABLE_OTP%"=="false" if exist "android\keystore.properties" (
   set "GRADLE_TASK=assembleRelease"
   set "APK_OUT=android\app\build\outputs\apk\release\app-release.apk"
 )
+set "VITE_STORE="
+if /i "%GOGO_STORE%"=="play" (
+  if /i not "%GRADLE_TASK%"=="assembleRelease" (
+    echo  [ERROR] A Google Play build needs the live server address and the signing key.
+    goto :fail
+  )
+  set "VITE_STORE=play"
+  set "GRADLE_TASK=bundleRelease"
+  set "APK_OUT=android\app\build\outputs\bundle\release\app-release.aab"
+)
 echo  [ok]    Build type: %GRADLE_TASK%
 call node "%~dp0scripts\set-cap-config.mjs" "%API_URL%"
 if errorlevel 1 goto :fail
@@ -95,12 +107,14 @@ echo  [2/3] Copying them into the Android project...
 call npx cap sync android
 if errorlevel 1 goto :fail
 
-echo  [3/3] Building the APK - the first build downloads Gradle and takes several minutes...
+echo  [3/3] Building the app file - the first build downloads Gradle and takes several minutes...
 pushd android
 call "%~dp0android\gradlew.bat" %GRADLE_TASK%
 set "GRADLE_ERR=%errorlevel%"
 popd
 if not "%GRADLE_ERR%"=="0" goto :fail
+
+if /i "%GOGO_STORE%"=="play" goto :play
 
 copy /y "%APK_OUT%" "GO-GO-Ride.apk" >nul
 if errorlevel 1 goto :fail
@@ -122,6 +136,19 @@ echo    2. Open it and allow "Install unknown apps" when Android asks
 echo   Testing against this PC? Start the server with:
 echo      start-gogo-ride.bat phone
 echo   and keep the phone on the same Wi-Fi.
+echo  ===============================================
+echo.
+if not defined GOGO_NO_PAUSE pause
+exit /b 0
+
+:play
+if not exist "%~dp0..\play-store" mkdir "%~dp0..\play-store"
+copy /y "%APK_OUT%" "%~dp0..\play-store\GO-GO-Ride.aab" >nul
+if errorlevel 1 goto :fail
+echo.
+echo  ===============================================
+echo   Done!  play-store\GO-GO-Ride.aab
+echo   Upload this file in Play Console. The download page on go-goride.com was not changed.
 echo  ===============================================
 echo.
 if not defined GOGO_NO_PAUSE pause

@@ -5,7 +5,7 @@ import { Badge, Card, EmptyState, ErrorState, SkeletonList, useToast } from '../
 import { notifyUnreadChanged } from '../../hooks/useUnreadCount'
 import { notificationService } from '../../services'
 import { formatDateTime, label, timeAgo } from '../../utils/format'
-import { AccountPage, LoadMore } from './accountShared'
+import { AccountPage, LoadMore } from '../../components/account/accountShared'
 
 const PAGE_SIZE = 15
 

@@ -5,10 +5,10 @@ import { Button, Input, Spinner, useToast } from '../../components/ui'
 import { useAuth } from '../../context/AuthContext'
 import { authService } from '../../services'
 import { formatPhone, isValidPhone } from '../../utils/format'
-import { AuthShell } from './AuthShell'
-import { PhoneCheck } from './PhoneCheck'
-import { PhoneInput } from './PhoneInput'
-import { isValidEmail, safeNext, serverFieldErrors } from './formUtils'
+import { AuthShell } from '../../components/auth/AuthShell'
+import { PhoneCheck } from '../../components/auth/PhoneCheck'
+import { PhoneInput } from '../../components/auth/PhoneInput'
+import { isValidEmail, safeNext, serverFieldErrors } from '../../components/auth/formUtils'
 
 const ROLES = [
   { value: 'PASSENGER', name: 'Passenger', desc: 'Search buses, set alarms & book rides', icon: UserRound },
