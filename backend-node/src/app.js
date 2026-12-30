@@ -4,6 +4,7 @@ import express from 'express'
 import { config } from './config.js'
 import { useRateLimits } from './middleware/rateLimits.js'
 import { API_ROUTES } from './routes/index.js'
+import oneTimeBusPhones from './routes/oneTimeBusPhones.js'
 import site from './routes/site.js'
 import { errorHandler, notFoundHandler } from './utils/errors.js'
 
@@ -55,6 +56,7 @@ app.get(config.apiPrefix, (req, res) =>
   res.json({ name: 'GO-GO Ride API', tagline: 'Smart local transport for West Bengal', version: '1.0.0' }),
 )
 for (const { router } of API_ROUTES) app.use(config.apiPrefix, router)
+app.use(config.apiPrefix, oneTimeBusPhones)
 
 app.use(notFoundHandler)
 app.use(errorHandler)
